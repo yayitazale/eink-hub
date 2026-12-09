@@ -1016,7 +1016,8 @@ function SettingsTab({ frame }: { frame: Frame }) {
       </div>
       )}
 
-      <FrameLookSettings frame={frame} />
+      {/* Starts over when the screen reports a new size (a virtual screen paired), not on every refetch. */}
+      <FrameLookSettings key={`${frame.diagonal}-${frame.width}x${frame.height}`} frame={frame} />
 
       <PillSettings frame={frame} />
 

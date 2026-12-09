@@ -73,6 +73,25 @@ describe('Virtual frames', () => {
     expect((await addVirtual()).name).toBe('Virtual frame 2');
   });
 
+  it('forgets the screen size set for the old screen when a new one pairs', async () => {
+    const { f, s } = await paired();
+    await s.display('w=1000&h=700');
+    expect((await app.inject({ method: 'PATCH', url: `/api/frames/${f.id}`, payload: { diagonal: 32 } })).statusCode).toBe(200);
+    expect(row(f.id).diagonal).toBe(32);
+
+    // The same screen pairing again keeps what was set for it.
+    expect((await s.pair()).statusCode).toBe(200);
+    expect(row(f.id).diagonal).toBe(32);
+
+    // A different browser takes over: its window matches no known panel, so the size is unknown.
+    await app.inject({ method: 'POST', url: `/api/frames/${f.id}/pair` });
+    const next = screen(f.upstreamToken);
+    expect((await next.pair()).statusCode).toBe(200);
+    expect((await next.display('w=1875&h=3838')).statusCode).toBe(200);
+    const shown = (await app.inject({ url: '/api/frames' })).json().find((x: { id: number }) => x.id === f.id);
+    expect(shown).toMatchObject({ diagonal: null, diagonalSource: null, width: 1875, height: 3838, resolutionReported: true });
+  });
+
   it('pairs the first browser only, and serves nobody else', async () => {
     const f = await addVirtual({ name: 'Kitchen <tablet>' });
     const a = screen(f.upstreamToken);
