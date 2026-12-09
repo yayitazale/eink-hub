@@ -29,6 +29,7 @@ export const gl: Catalogue = {
   public_url_localhost: 'A URL pública non pode ser localhost: o Canvas debe poder acceder a ela',
   no_photos_selected: 'Sen fotos seleccionadas',
   bad_hash: 'Hash non válido',
+  crop_invalid: 'Recorte non válido',
   render_not_found: 'Render non atopado',
   name_missing: 'Falta o nome',
   collection_type_invalid: 'Tipo de colección non válido',

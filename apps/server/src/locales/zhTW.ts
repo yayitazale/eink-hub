@@ -29,6 +29,7 @@ export const zhTW: Catalogue = {
   public_url_localhost: '公開網址不能是 localhost：Canvas 必須能夠連線到它',
   no_photos_selected: '未選取照片',
   bad_hash: '無效的雜湊值',
+  crop_invalid: '裁切無效',
   render_not_found: '找不到轉譯結果',
   name_missing: '缺少名稱',
   collection_type_invalid: '無效的相簿類型',

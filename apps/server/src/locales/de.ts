@@ -29,6 +29,7 @@ export const de: Catalogue = {
   public_url_localhost: 'Die öffentliche URL darf nicht localhost sein: Das Canvas muss sie erreichen können',
   no_photos_selected: 'Keine Fotos ausgewählt',
   bad_hash: 'Ungültiger Hash',
+  crop_invalid: 'Ungültiger Zuschnitt',
   render_not_found: 'Render nicht gefunden',
   name_missing: 'Der Name fehlt',
   collection_type_invalid: 'Ungültiger Sammlungstyp',

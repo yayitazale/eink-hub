@@ -29,6 +29,7 @@ export const cs: Catalogue = {
   public_url_localhost: 'Veřejná URL nesmí být localhost: Canvas se na ni musí dostat',
   no_photos_selected: 'Nejsou vybrány žádné fotky',
   bad_hash: 'Neplatný hash',
+  crop_invalid: 'Neplatný ořez',
   render_not_found: 'Render nebyl nalezen',
   name_missing: 'Chybí název',
   collection_type_invalid: 'Neplatný typ kolekce',

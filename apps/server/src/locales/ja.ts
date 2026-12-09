@@ -29,6 +29,7 @@ export const ja: Catalogue = {
   public_url_localhost: '公開URLにlocalhostは使えません。Canvasからアクセスできる必要があります',
   no_photos_selected: '写真が選択されていません',
   bad_hash: '無効なハッシュです',
+  crop_invalid: '無効なトリミングです',
   render_not_found: 'レンダリング結果が見つかりません',
   name_missing: '名前がありません',
   collection_type_invalid: '無効なコレクションの種類です',

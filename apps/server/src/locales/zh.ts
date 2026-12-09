@@ -29,6 +29,7 @@ export const zh: Catalogue = {
   public_url_localhost: '公网地址不能是 localhost：Canvas 必须能够访问它',
   no_photos_selected: '未选择照片',
   bad_hash: '无效的哈希值',
+  crop_invalid: '裁剪无效',
   render_not_found: '未找到渲染结果',
   name_missing: '缺少名称',
   collection_type_invalid: '无效的图集类型',

@@ -29,6 +29,7 @@ export const ca: Catalogue = {
   public_url_localhost: 'L’URL pública no pot ser localhost: el Canvas hi ha de poder arribar',
   no_photos_selected: 'Cap foto seleccionada',
   bad_hash: 'Hash no vàlid',
+  crop_invalid: 'Retall no vàlid',
   render_not_found: 'No s’ha trobat el render',
   name_missing: 'Falta el nom',
   collection_type_invalid: 'Tipus de col·lecció no vàlid',

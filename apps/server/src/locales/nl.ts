@@ -29,6 +29,7 @@ export const nl: Catalogue = {
   public_url_localhost: 'De openbare URL mag niet localhost zijn: het Canvas moet hem kunnen bereiken',
   no_photos_selected: 'Geen foto’s geselecteerd',
   bad_hash: 'Ongeldige hash',
+  crop_invalid: 'Ongeldige uitsnede',
   render_not_found: 'Render niet gevonden',
   name_missing: 'De naam ontbreekt',
   collection_type_invalid: 'Ongeldig collectietype',
