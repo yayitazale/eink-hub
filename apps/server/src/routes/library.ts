@@ -11,7 +11,7 @@ import { HttpError, type Ctx } from '../lib/context.js';
 import { firstAssignment, getAssignmentById, getAssignments, getFrame } from '../lib/display.js';
 import { checkSchedule, overview } from '../lib/plan.js';
 import { DEFAULT_SCHEDULE, MEMORIES_SCHEDULE, firstRun, isFrequent, parseSchedule, upcoming, type Schedule } from '../lib/schedule.js';
-import { deleteImage, frameAspect, getCrop, getImage, imageThumbnail, loadSource, readRender, renderFor, saveLocalUpload, setCrop } from '../lib/images.js';
+import { deleteImage, frameAspect, getCrop, getImage, imageThumbnail, isCropRect, loadSource, readRender, renderFor, saveLocalUpload, setCrop } from '../lib/images.js';
 import { formatMime, thumbnail } from '../imaging/pipeline.js';
 import { cleanWeatherLabel } from '../lib/weather/caption.js';
 import { renderTarget } from '../device/drivers/index.js';
@@ -94,6 +94,8 @@ export function libraryRoutes(app: FastifyInstance, ctx: Ctx) {
   app.put<{ Params: { id: string }; Body: { frameId: number; crop: { x: number; y: number; w: number; h: number } | null } }>(
     '/api/images/:id/crop',
     async (req) => {
+      // A crop the web cropper measured before it had a size arrives as NaN (null in JSON): don't keep it (#78).
+      if (req.body.crop !== null && !isCropRect(req.body.crop)) throw new HttpError(400, 'crop_invalid');
       const frame = getFrame(db, req.body.frameId);
       setCrop(db, getImage(db, +req.params.id).id, frameAspect(frame), req.body.crop);
       return { ok: true };

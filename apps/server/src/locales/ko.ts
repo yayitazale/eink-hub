@@ -29,6 +29,7 @@ export const ko: Catalogue = {
   public_url_localhost: '공개 URL은 localhost일 수 없습니다. Canvas가 접근할 수 있어야 합니다',
   no_photos_selected: '선택한 사진이 없습니다',
   bad_hash: '잘못된 해시입니다',
+  crop_invalid: '잘못된 자르기 영역입니다',
   render_not_found: '렌더링 결과를 찾을 수 없습니다',
   name_missing: '이름이 없습니다',
   collection_type_invalid: '잘못된 컬렉션 유형입니다',

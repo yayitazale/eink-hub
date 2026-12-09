@@ -29,6 +29,7 @@ export const ru: Catalogue = {
   public_url_localhost: 'Публичный URL не может быть localhost: Canvas должен иметь к нему доступ',
   no_photos_selected: 'Фото не выбраны',
   bad_hash: 'Недопустимый хеш',
+  crop_invalid: 'Недопустимая обрезка',
   render_not_found: 'Рендер не найден',
   name_missing: 'Не указано название',
   collection_type_invalid: 'Недопустимый тип коллекции',

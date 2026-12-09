@@ -192,6 +192,17 @@ export function getCrop(db: DB, imageId: number, aspect: string): CropRect | nul
   return row ? { x: row.x, y: row.y, w: row.w, h: row.h } : null;
 }
 
+/** A crop inside the picture, as fractions of its size (a little slack for rounding). */
+export function isCropRect(v: unknown): v is CropRect {
+  if (!v || typeof v !== 'object') return false;
+  const { x, y, w, h } = v as Record<string, unknown>;
+  const nums = [x, y, w, h];
+  if (!nums.every((n) => typeof n === 'number' && Number.isFinite(n))) return false;
+  const [cx, cy, cw, ch] = nums as number[];
+  const slack = 1e-3;
+  return cx >= -slack && cy >= -slack && cw > 0 && ch > 0 && cx + cw <= 1 + slack && cy + ch <= 1 + slack;
+}
+
 export function setCrop(db: DB, imageId: number, aspect: string, crop: CropRect | null) {
   db.delete(schema.imageCrops)
     .where(and(eq(schema.imageCrops.imageId, imageId), eq(schema.imageCrops.aspect, aspect)))
