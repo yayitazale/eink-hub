@@ -874,7 +874,7 @@ export const ko: Catalogue = {
   'unsplash.batch': "하루 사진 수",
   'unsplash.batch_hint': "매일 이만큼의 무작위 사진(1~30장)을 Unsplash에 한 번 요청해서 추가합니다.",
   'unsplash.plate_hint': "각 사진에는 설명, 촬영 장소, 사진작가가 함께 있으며 Unsplash는 사진작가 표기를 요청합니다. Canvas에서 보려면 Canvas로 이미지를 보낼 때나 이 컬렉션의 일정을 만들 때 “제목과 텍스트”를 켜세요.",
-  'unsplash.settings_hint': "Unsplash 컬렉션에는 액세스 키(Access Key)가 필요합니다. {link}에서 무료 앱을 만들고 Access Key를 여기에 붙여 넣으세요. 데모 앱은 시간당 50회 요청할 수 있어 하루 한 묶음에는 충분합니다.",
+  'unsplash.settings_hint': "Unsplash 컬렉션에는 액세스 키(Access Key)가 필요합니다. {link}에서 앱을 만들고 Access Key를 여기에 붙여 넣으세요. 데모 앱은 시간당 50회 요청할 수 있어 하루 한 묶음에는 충분합니다.",
   'unsplash.key': "액세스 키(Access Key)",
   'unsplash.key_saved': "키를 저장했습니다",
   'unsplash.key_removed': "키를 삭제했습니다",

@@ -874,7 +874,7 @@ export const nl: Catalogue = {
   'unsplash.batch': "Foto's per dag",
   'unsplash.batch_hint': "Elke dag komen er zoveel willekeurige foto's bij (1 tot 30), in één verzoek aan Unsplash.",
   'unsplash.plate_hint': "Elke foto heeft een beschrijving, de plek waar hij gemaakt is en de fotograaf, die Unsplash vraagt te vermelden. Zet „Titel en tekst” aan als je een afbeelding naar het Canvas stuurt of een planning voor deze collectie maakt om ze op het Canvas te zien.",
-  'unsplash.settings_hint': "Unsplash-collecties hebben een toegangssleutel (Access Key) nodig. Maak een gratis app op {link} en plak hier de Access Key. Een demo-app mag 50 verzoeken per uur doen, ruim genoeg voor één reeks per dag.",
+  'unsplash.settings_hint': "Unsplash-collecties hebben een toegangssleutel (Access Key) nodig. Maak een app op {link} en plak hier de Access Key. Een demo-app mag 50 verzoeken per uur doen, ruim genoeg voor één reeks per dag.",
   'unsplash.key': "Toegangssleutel (Access Key)",
   'unsplash.key_saved': "Sleutel opgeslagen",
   'unsplash.key_removed': "Sleutel verwijderd",

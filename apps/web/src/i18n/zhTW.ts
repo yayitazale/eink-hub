@@ -874,7 +874,7 @@ export const zhTW: Catalogue = {
   'unsplash.batch': "每天照片數",
   'unsplash.batch_hint': "每天隨機新增這麼多張照片（1 到 30），只向 Unsplash 發一次請求。",
   'unsplash.plate_hint': "每張照片都附有描述、拍攝地點和攝影師，Unsplash 要求註明攝影師。要在 Canvas 上顯示，請在傳送圖片到 Canvas 或為此合集建立排程時開啟「標題和文字」。",
-  'unsplash.settings_hint': "Unsplash 合集需要存取金鑰（Access Key）。請在 {link} 建立一個免費應用程式，並把它的 Access Key 貼到這裡。示範應用程式每小時可發 50 次請求，每天一批綽綽有餘。",
+  'unsplash.settings_hint': "Unsplash 合集需要存取金鑰（Access Key）。請在 {link} 建立一個應用程式，並把它的 Access Key 貼到這裡。示範應用程式每小時可發 50 次請求，每天一批綽綽有餘。",
   'unsplash.key': "存取金鑰（Access Key）",
   'unsplash.key_saved': "金鑰已儲存",
   'unsplash.key_removed': "金鑰已刪除",

@@ -874,7 +874,7 @@ export const ca: Catalogue = {
   'unsplash.batch': "Fotos cada dia",
   'unsplash.batch_hint': "Cada dia s’afegeixen aquestes fotos a l’atzar (d’1 a 30), en una sola petició a Unsplash.",
   'unsplash.plate_hint': "Cada foto porta la seva descripció, on es va fer i el seu fotògraf, que Unsplash demana esmentar. Per veure’ls al Canvas, activa «Títol i text» en enviar una imatge al Canvas o en crear una programació amb aquesta col·lecció.",
-  'unsplash.settings_hint': "Les col·leccions d’Unsplash necessiten una clau d’accés (Access Key). Crea una app gratuïta a {link} i enganxa’n aquí l’Access Key. Una app de demostració permet 50 peticions per hora, de sobres per a un lot al dia.",
+  'unsplash.settings_hint': "Les col·leccions d’Unsplash necessiten una clau d’accés (Access Key). Crea una app a {link} i enganxa’n aquí l’Access Key. Una app de demostració permet 50 peticions per hora, de sobres per a un lot al dia.",
   'unsplash.key': "Clau d’accés (Access Key)",
   'unsplash.key_saved': "Clau desada",
   'unsplash.key_removed': "Clau eliminada",

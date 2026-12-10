@@ -898,7 +898,7 @@ export const cs: Catalogue = {
   'unsplash.batch': "Fotek denně",
   'unsplash.batch_hint': "Každý den se přidá tolik náhodných fotek (1 až 30) jedním požadavkem na Unsplash.",
   'unsplash.plate_hint': "Každá fotka má svůj popis, místo pořízení a fotografa, kterého Unsplash žádá uvést. Aby byly vidět na Canvasu, zapni „Název a text“ při odesílání obrázku na Canvas nebo při vytváření plánu pro tuto kolekci.",
-  'unsplash.settings_hint': "Kolekce Unsplash potřebují přístupový klíč (Access Key). Vytvoř si zdarma aplikaci na {link} a vlož sem její Access Key. Demo aplikace povoluje 50 požadavků za hodinu, víc než dost na jednu dávku denně.",
+  'unsplash.settings_hint': "Kolekce Unsplash potřebují přístupový klíč (Access Key). Vytvoř si aplikaci na {link} a vlož sem její Access Key. Demo aplikace povoluje 50 požadavků za hodinu, víc než dost na jednu dávku denně.",
   'unsplash.key': "Přístupový klíč (Access Key)",
   'unsplash.key_saved': "Klíč uložen",
   'unsplash.key_removed': "Klíč odebrán",

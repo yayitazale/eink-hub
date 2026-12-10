@@ -874,7 +874,7 @@ export const gl: Catalogue = {
   'unsplash.batch': "Fotos cada día",
   'unsplash.batch_hint': "Cada día engádense estas fotos ao chou (de 1 a 30), nunha soa petición a Unsplash.",
   'unsplash.plate_hint': "Cada foto trae a súa descrición, onde se fixo e o seu fotógrafo, que Unsplash pide mencionar. Para velos no Canvas, activa «Título e texto» ao enviar unha imaxe ao Canvas ou ao crear unha programación con esta colección.",
-  'unsplash.settings_hint': "As coleccións de Unsplash precisan unha clave de acceso (Access Key). Crea unha app gratuíta en {link} e pega aquí a súa Access Key. Unha app de demostración permite 50 peticións por hora, abondo para un lote ao día.",
+  'unsplash.settings_hint': "As coleccións de Unsplash precisan unha clave de acceso (Access Key). Crea unha app en {link} e pega aquí a súa Access Key. Unha app de demostración permite 50 peticións por hora, abondo para un lote ao día.",
   'unsplash.key': "Clave de acceso (Access Key)",
   'unsplash.key_saved': "Clave gardada",
   'unsplash.key_removed': "Clave quitada",

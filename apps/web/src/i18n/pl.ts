@@ -898,7 +898,7 @@ export const pl: Catalogue = {
   'unsplash.batch': "Zdjęć dziennie",
   'unsplash.batch_hint': "Codziennie dodaje się tyle losowych zdjęć (od 1 do 30) jednym zapytaniem do Unsplash.",
   'unsplash.plate_hint': "Każde zdjęcie ma swój opis, miejsce wykonania i fotografa, którego Unsplash prosi podać. Aby zobaczyć je na Canvasie, włącz „Tytuł i tekst” przy wysyłaniu obrazu na Canvas lub tworzeniu harmonogramu dla tej kolekcji.",
-  'unsplash.settings_hint': "Kolekcje Unsplash wymagają klucza dostępu (Access Key). Utwórz darmową aplikację na {link} i wklej tutaj jej Access Key. Aplikacja demonstracyjna pozwala na 50 zapytań na godzinę, aż nadto na jedną porcję dziennie.",
+  'unsplash.settings_hint': "Kolekcje Unsplash wymagają klucza dostępu (Access Key). Utwórz aplikację na {link} i wklej tutaj jej Access Key. Aplikacja demonstracyjna pozwala na 50 zapytań na godzinę, aż nadto na jedną porcję dziennie.",
   'unsplash.key': "Klucz dostępu (Access Key)",
   'unsplash.key_saved': "Klucz zapisany",
   'unsplash.key_removed': "Klucz usunięty",

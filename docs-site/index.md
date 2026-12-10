@@ -26,6 +26,9 @@ features:
   - icon: 📚
     title: Immich, natively
     details: Collections that stay in sync with an Immich album, a person, your favourites, a smart (CLIP) search or "on this day" memories. Or just upload photos.
+  - icon: 🌍
+    title: Pictures from the web
+    details: A shared Google Photos album, Unsplash by topic or search, and the NASA and Wikimedia Commons pictures of the day, with their title and credit. Plus a picture of the forecast.
   - icon: 🎨
     title: AI pictures
     details: Collections drawn by Gemini, OpenAI, ComfyUI or any OpenAI-compatible service, from your prompt or a news feed. The prompt can follow the date, the time of day and the weather.

@@ -873,7 +873,7 @@ export const es = {
   'unsplash.batch': "Fotos cada día",
   'unsplash.batch_hint': "Cada día se añaden estas fotos al azar (de 1 a 30), en una sola petición a Unsplash.",
   'unsplash.plate_hint': "Cada foto trae su descripción, dónde se hizo y su fotógrafo, al que Unsplash pide mencionar. Para verlos en el Canvas, activa «Título y texto» al enviar una imagen al Canvas o al crear una programación sobre esta colección.",
-  'unsplash.settings_hint': "Las colecciones de Unsplash necesitan una clave de acceso (Access Key). Crea una app gratuita en {link} y pega aquí su Access Key. Una app de demostración permite 50 peticiones por hora, de sobra para un lote al día.",
+  'unsplash.settings_hint': "Las colecciones de Unsplash necesitan una clave de acceso (Access Key). Crea una app en {link} y pega aquí su Access Key. Una app de demostración permite 50 peticiones por hora, de sobra para un lote al día.",
   'unsplash.key': "Clave de acceso (Access Key)",
   'unsplash.key_saved': "Clave guardada",
   'unsplash.key_removed': "Clave quitada",

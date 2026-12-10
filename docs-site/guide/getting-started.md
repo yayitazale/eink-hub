@@ -16,7 +16,7 @@ Under **Canvas → Add Canvas**, search the network for BLOOMIN8 frames or add a
 
 ## Fill a collection
 
-A collection is the set of photos a frame rotates through. Create one under **Collections** from a source: Uploads (the quickest start), Immich or AI images.
+A collection is the set of photos a frame rotates through. Create one under **Collections** from a source: Uploads (the quickest start), Immich, AI images and much more.
 
 [Sources](/guide/sources)
 

@@ -2,12 +2,12 @@
 
 ## Collections
 
-A collection is a set of photos a frame rotates through. They are all under **Collections** in the menu. **New collection** starts by asking where the photos come from (the [source](/guide/sources): **Uploads**, **Immich** or **AI images**), or makes an empty one you fill later.
+A collection is a set of photos a frame rotates through. They are all under **Collections** in the menu. **New collection** starts by asking where the photos come from (the [source](/guide/sources): **Uploads**, **Immich**, **AI images**, **Unsplash**, **Google Photos** and more), or makes an empty one you fill later.
 
 A collection is one of two kinds:
 
 - **Hand-picked**: single pictures from any source, mixed freely: photos you upload, photos from [Immich](/guide/immich), and so on. In the collection, press **Upload** or **Add more**: pick photos from Uploads, Immich, or any of your other collections (AI ones included). From any collection, even an automatic one, select pictures and press **Add to collection…** to copy them into a hand-picked collection; they stay where they were too.
-- **Automatic**: filled by one source with its own settings, such as an Immich album, person, favourites, smart search or "on this day" (captioned "X years ago today"), or an [AI prompt](/guide/ai-images). It stays in sync by itself. An automatic collection has exactly one source.
+- **Automatic**: filled by one source with its own settings, such as an Immich album, person, favourites, smart search or "on this day" (captioned "X years ago today"), an [AI prompt](/guide/ai-images), a [Google Photos](/guide/google-photos) album, an [Unsplash](/guide/unsplash) topic or search, a picture of the day or the [weather report](/guide/weather-report). See [Sources](/guide/sources) for all of them. It stays in sync by itself. An automatic collection has exactly one source.
 
 To rename a collection, open it and click its name.
 
@@ -28,7 +28,7 @@ Changes less than 12 hours apart cost battery on battery-powered frames; the for
 
 ### Several schedules on one frame
 
-Add as many schedules as you like to a frame, for example one collection in the morning and another in the evening. Every schedule changes the picture on its own, at its own time, with its own collection, order, fit and active hours. Collections that fill themselves with new pictures ([AI images](/guide/ai-images), the pictures of the day of [NASA](/guide/apod) and [Wikimedia Commons](/guide/commons)) have no order: the Canvas always shows the newest picture it has not shown yet. Nothing has to be "active" at a given moment: whichever schedule comes up changes the picture, and the picture stays until the next change of any schedule.
+Add as many schedules as you like to a frame, for example one collection in the morning and another in the evening. Every schedule changes the picture on its own, at its own time, with its own collection, order, fit and active hours. Automatic collections fill themselves, in two ways. Those that stay in sync with a set of photos ([Immich](/guide/immich), [Google Photos](/guide/google-photos), [Unsplash](/guide/unsplash)) are shown in the order the schedule chooses, like any other collection. Those that get a new picture every so often ([AI images](/guide/ai-images), the [weather report](/guide/weather-report), the pictures of the day of [NASA](/guide/apod) and [Wikimedia Commons](/guide/commons)) have no order: the Canvas always shows the newest picture it has not shown yet. Nothing has to be "active" at a given moment: whichever schedule comes up changes the picture, and the picture stays until the next change of any schedule.
 
 - Two schedules of the same frame can't change at exactly the same minute (for example `0 20 * * *` twice). The form says which schedule it clashes with while you pick the time, and Save stays off until you change it.
 - Two schedules that change less than 12 hours apart are allowed, but the form shows the same battery warning as you pick the time, naming the other schedule. `0 7 * * *` and `0 19 * * *` get no warning; `0 7 * * *` and `20 7 * * *` do.
