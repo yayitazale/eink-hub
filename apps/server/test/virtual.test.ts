@@ -264,4 +264,31 @@ describe('Virtual frames', () => {
     expect(get(real)).toMatchObject({ kind: 'bloomin8', mode: 'push', host: '192.168.1.6' });
     expect(migrated.select().from(schema.settings).where(eq(schema.settings.key, 'simulators')).get()).toBeUndefined();
   });
+
+  it('clears the upload day given as the date of an upload with no date of its own', () => {
+    const file = path.join(dataDir, 'dated.db');
+    const old = new Database(file);
+    for (const m of migrations.slice(0, 18)) old.exec(m);
+    old.pragma('user_version = 18');
+    const insert = old.prepare('INSERT INTO images (source, original_name, taken_at, created_at) VALUES (?, ?, ?, ?)');
+    const day = 1_765_000_000_000;
+    const id = (...row: [string, string, number | null, number]) => Number(insert.run(...row).lastInsertRowid);
+    const rows = {
+      screenshot: id('local', 'screenshot.png', day, day),
+      nextMs: id('local', 'web.jpg', day, day + 1),
+      exif: id('local', 'holiday.jpg', Date.UTC(2019, 9, 6), day),
+      ai: id('local', 'ai-3-202612101200.png', day, day),
+      weather: id('local', 'weather-4-202612101200.png', day, day),
+      apod: id('local', 'apod-2026-12-10.jpg', Date.UTC(2026, 11, 10), Date.UTC(2026, 11, 10, 7)),
+      immich: id('immich', 'IMG_1.jpg', day, day),
+    };
+    old.close();
+
+    const migrated = openDb(file);
+    const taken = (rowId: number) => migrated.select().from(schema.images).where(eq(schema.images.id, rowId)).get()!.takenAt;
+    expect([taken(rows.screenshot), taken(rows.nextMs)]).toEqual([null, null]);
+    expect(taken(rows.exif)).toBe(Date.UTC(2019, 9, 6));
+    expect([taken(rows.ai), taken(rows.weather), taken(rows.immich)]).toEqual([day, day, day]);
+    expect(taken(rows.apod)).toBe(Date.UTC(2026, 11, 10));
+  });
 });

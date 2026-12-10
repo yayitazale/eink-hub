@@ -130,8 +130,8 @@ export async function refreshUnsplash(ctx: Ctx, c: Collection, now = new Date())
       if (have.has(p.id)) continue;
       have.add(p.id);
       const buf = await downloadPhoto(p, side);
-      // The API gives no date of taking and the copy has no EXIF: no date, rather than today's.
-      const img = await saveLocalUpload(ctx.db, buf, fileName(p.id), { ...plateText(p, lang), takenAt: null });
+      // The API gives no date of taking and the copy has no EXIF, so the picture stays undated.
+      const img = await saveLocalUpload(ctx.db, buf, fileName(p.id), plateText(p, lang));
       addItems(ctx.db, c.id, [img.id]);
       added.push(img.id);
       // A download not counted does not keep the photo out.

@@ -289,6 +289,13 @@ export const migrations: string[] = [
   );
   DELETE FROM settings WHERE key = 'simulators';
   `,
+  // v19: uploads with no date of their own were dated the moment they were added (#82). Clear those
+  // dates: a date label then shows nothing. AI pictures and weather reports keep theirs (when made).
+  `
+  UPDATE images SET taken_at = NULL
+  WHERE source = 'local' AND taken_at IS NOT NULL AND abs(taken_at - created_at) < 1000
+    AND coalesce(original_name, '') NOT GLOB 'ai-*' AND coalesce(original_name, '') NOT GLOB 'weather-*';
+  `,
 ];
 
 function migrate(sqlite: Database.Database) {

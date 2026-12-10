@@ -39,8 +39,8 @@ export interface PictureInfo {
   description?: string | null;
   credit?: string | null;
   /**
-   * When the picture is from (ms); defaults to the photo's own date, else now. `null`: the source
-   * knows no date, so the photo's own date or none (a date label then shows nothing, not today).
+   * When the picture is from (ms). Without it, the photo's own (EXIF) date, else none: a date label
+   * then shows nothing, not the day the picture was added (#82).
    */
   takenAt?: number | null;
 }
@@ -66,7 +66,7 @@ export async function saveLocalUpload(db: DB, buf: Buffer, originalName: string,
       originalName,
       width: meta.width,
       height: meta.height,
-      takenAt: info.takenAt ?? meta.takenAt ?? (info.takenAt === null ? null : Date.now()),
+      takenAt: info.takenAt ?? meta.takenAt ?? null,
       title: info.title || null,
       description: info.description || null,
       credit: info.credit || null,
