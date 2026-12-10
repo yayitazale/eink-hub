@@ -76,6 +76,7 @@ export default defineConfig({
             { text: 'NASA picture of the day', link: '/guide/apod' },
             { text: 'Wikimedia Commons picture of the day', link: '/guide/commons' },
             { text: 'Unsplash', link: '/guide/unsplash' },
+            { text: 'Google Photos', link: '/guide/google-photos' },
             { text: 'Weather report', link: '/guide/weather-report' },
           ],
         },

@@ -10,6 +10,7 @@ import { AiCollectionDialog } from '../components/AiCollection';
 import { ApodCollectionDialog } from '../components/ApodCollection';
 import { CommonsCollectionDialog } from '../components/CommonsCollection';
 import { UnsplashCollectionDialog } from '../components/UnsplashCollection';
+import { GooglePhotosCollectionDialog } from '../components/GooglePhotosCollection';
 import { WeatherReportDialog } from '../components/WeatherReport';
 import { PhotoGrid } from '../components/PhotoGrid';
 import { SendDialog } from '../components/SendDialog';
@@ -138,17 +139,21 @@ export function CollectionView({ collection, onBack, backLabel }: { collection: 
   const isApod = collection.type === 'apod';
   const isCommons = collection.type === 'commons';
   const isUnsplash = collection.type === 'unsplash';
+  const isGPhotos = collection.type === 'gphotos';
   const isWeather = collection.type === 'weather';
   const [editing, setEditing] = useState(false);
   const [picking, setPicking] = useState(false);
   const [copying, setCopying] = useState(false);
   const canUpload = useSettings().data?.uploadsEnabled ?? true;
-  // When a picture is finished, show it without a reload.
+  // When a picture is finished, show it without a reload; while a sync downloads (Google Photos), as each batch comes in.
   const wasGenerating = useRef(false);
+  const lastCount = useRef(collection.itemCount);
   useEffect(() => {
-    if (wasGenerating.current && !collection.generating) qc.invalidateQueries({ queryKey: ['images'] });
+    const grew = !!collection.generating && collection.itemCount !== lastCount.current;
+    if (grew || (wasGenerating.current && !collection.generating)) qc.invalidateQueries({ queryKey: ['images'] });
     wasGenerating.current = !!collection.generating;
-  }, [collection.generating, qc]);
+    lastCount.current = collection.itemCount;
+  }, [collection.generating, collection.itemCount, qc]);
   const generate = useAction(() => api.post(`/api/collections/${collection.id}/generate`), { success: t('ai.generate_started'), invalidate });
 
   const upload = async (files: FileList | null) => {
@@ -228,10 +233,10 @@ export function CollectionView({ collection, onBack, backLabel }: { collection: 
               </>
             ) : (
               <>
-                <Button variant="primary" icon={<RefreshCw className="size-4" />} loading={sync.isPending} onClick={() => sync.mutate()}>
+                <Button variant="primary" icon={<RefreshCw className="size-4" />} loading={sync.isPending || !!collection.generating} onClick={() => sync.mutate()}>
                   {t('library.sync')}
                 </Button>
-                {(isApod || isCommons || isUnsplash) && (
+                {(isApod || isCommons || isUnsplash || isGPhotos) && (
                   <Button icon={<Settings2 className="size-4" />} onClick={() => setEditing(true)}>
                     {t('apod.edit')}
                   </Button>
@@ -296,6 +301,7 @@ export function CollectionView({ collection, onBack, backLabel }: { collection: 
       {isApod && <ApodCollectionDialog open={editing} onClose={() => setEditing(false)} collection={collection} />}
       {isCommons && <CommonsCollectionDialog open={editing} onClose={() => setEditing(false)} collection={collection} />}
       {isUnsplash && <UnsplashCollectionDialog open={editing} onClose={() => setEditing(false)} collection={collection} />}
+      {isGPhotos && <GooglePhotosCollectionDialog open={editing} onClose={() => setEditing(false)} collection={collection} />}
     </div>
   );
 }

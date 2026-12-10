@@ -97,6 +97,8 @@ export const ru: Catalogue = {
   unsplash_topic_not_found: "В API Unsplash нет темы «{name}». Попробуйте другую тему или поиск",
   unsplash_no_photos: "У Unsplash нет изображений «{name}» в выбранной ориентации. Попробуйте другую ориентацию, другую тему или поиск",
   unsplash_collection_not_found: "В Unsplash нет коллекции «{name}»",
+  gphotos_config_invalid: "Эта ссылка не ведёт на общий альбом Google Фото (photos.app.goo.gl/… или photos.google.com/share/…)",
+  gphotos_no_photos: "На странице общего альбома нет фотографий. Проверьте, что ссылка публичная (все, у кого есть ссылка) и альбом не пуст; если так и есть, возможно, Google изменил свою страницу",
   commons_config_invalid: 'Неверные настройки коллекции «Изображение дня» Викисклада',
   weather_no_forecast: 'У сервиса погоды нет прогноза на это время',
   weather_unavailable: 'Не удалось узнать погоду',

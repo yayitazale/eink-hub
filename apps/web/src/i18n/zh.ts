@@ -880,4 +880,12 @@ export const zh: Catalogue = {
   'unsplash.key_removed': "密钥已删除",
   'unsplash.key_remove': "删除密钥",
   'unsplash.key_ok': "密钥可用",
+  'sources.card_gphotos': "通过链接共享的影集中的照片，始终保持最新",
+  'collectionType.gphotos': "Google 相册影集",
+  'gphotos.default_name': "Google 相册影集",
+  'gphotos.collection_edit': "Google 相册影集设置",
+  'gphotos.url': "共享影集链接",
+  'gphotos.url_hint': "在 Google 相册中打开影集，点按“分享”，创建一个知道链接的任何人都能查看的链接，然后粘贴到这里（photos.app.goo.gl/…）。",
+  'gphotos.orientation_hint': "只使用影集中的横向或纵向照片。正方形照片在两种情况下都会被排除。更改后，不再符合的照片会被移除。",
+  'gphotos.notice': "Hub 每 6 小时或在你点按“同步”时读取影集的公开页面：下载新加入影集的照片，并从合集中移除已移出的照片。视频会被跳过。Google 没有为此提供 API，因此其页面的改动可能导致此功能失效，直到 Hub 更新。",
 };

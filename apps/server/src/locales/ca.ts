@@ -94,6 +94,8 @@ export const ca: Catalogue = {
   unsplash_topic_not_found: "L’API d’Unsplash no té el tema «{name}». Prova un altre tema o una cerca",
   unsplash_no_photos: "Unsplash no té cap imatge de «{name}» amb l’orientació triada. Prova una altra orientació, un altre tema o una cerca",
   unsplash_collection_not_found: "Unsplash no té la col·lecció «{name}»",
+  gphotos_config_invalid: "Aquest enllaç no és el d’un àlbum compartit de Google Photos (photos.app.goo.gl/… o photos.google.com/share/…)",
+  gphotos_no_photos: "La pàgina de l’àlbum compartit no té fotos. Comprova que l’enllaç és públic (qualsevol amb l’enllaç) i que l’àlbum no és buit; si ho és, pot ser que Google hagi canviat la seva pàgina",
   commons_config_invalid: 'Configuració no vàlida de la col·lecció de la imatge del dia de Wikimedia Commons',
   weather_no_forecast: 'El servei del temps no té previsió per a aquell moment',
   weather_unavailable: 'No s’ha pogut consultar el temps',

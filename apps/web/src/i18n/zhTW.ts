@@ -880,4 +880,12 @@ export const zhTW: Catalogue = {
   'unsplash.key_removed': "金鑰已刪除",
   'unsplash.key_remove': "刪除金鑰",
   'unsplash.key_ok': "金鑰可用",
+  'sources.card_gphotos': "透過連結分享的相簿中的相片，隨時保持最新",
+  'collectionType.gphotos': "Google 相簿",
+  'gphotos.default_name': "Google 相簿",
+  'gphotos.collection_edit': "Google 相簿設定",
+  'gphotos.url': "共享相簿連結",
+  'gphotos.url_hint': "在 Google 相簿中開啟相簿，輕觸「分享」，建立知道連結的任何人都能查看的連結，然後貼到這裡（photos.app.goo.gl/…）。",
+  'gphotos.orientation_hint': "只使用相簿中的橫向或直向相片。正方形相片在兩種情況下都會排除。變更後，不再符合的相片會被移除。",
+  'gphotos.notice': "Hub 每 6 小時或在你輕觸「同步」時讀取相簿的公開頁面：下載新加入相簿的相片，並從收藏中移除已移出的相片。影片會略過。Google 沒有為此提供 API，因此其頁面的變更可能讓此功能失效，直到 Hub 更新。",
 };

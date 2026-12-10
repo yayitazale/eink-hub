@@ -880,4 +880,12 @@ export const it: Catalogue = {
   'unsplash.key_removed': "Chiave rimossa",
   'unsplash.key_remove': "Rimuovi chiave",
   'unsplash.key_ok': "La chiave funziona",
+  'sources.card_gphotos': "Le foto di un album condiviso tramite link, sempre aggiornate",
+  'collectionType.gphotos': "Album di Google Foto",
+  'gphotos.default_name': "Album di Google Foto",
+  'gphotos.collection_edit': "Impostazioni dell’album di Google Foto",
+  'gphotos.url': "Link dell’album condiviso",
+  'gphotos.url_hint': "In Google Foto apri l’album, tocca Condividi e crea un link visibile a chiunque lo abbia, poi incollalo qui (photos.app.goo.gl/…).",
+  'gphotos.orientation_hint': "Solo le foto orizzontali o verticali dell’album. Quelle quadrate restano fuori in entrambi i casi. Cambiandolo, le foto che non corrispondono più vengono tolte.",
+  'gphotos.notice': "L’Hub legge la pagina pubblica dell’album ogni 6 ore, o quando premi Sincronizza: le foto aggiunte all’album vengono scaricate e quelle tolte escono dalla raccolta. I video sono esclusi. Google non ha un’API per questo, quindi una modifica alla sua pagina può farlo smettere di funzionare finché l’Hub non viene aggiornato.",
 };

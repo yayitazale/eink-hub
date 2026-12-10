@@ -1740,7 +1740,7 @@ paths:
         `message` is in the request's language; `detail` is the service's technical text.
       security: [{ session: [] }]
       parameters:
-        - { name: service, in: query, schema: { type: string, enum: [immich, canvas, switchbot, ai, weather, apod, commons, unsplash] } }
+        - { name: service, in: query, schema: { type: string, enum: [immich, canvas, switchbot, ai, weather, apod, commons, unsplash, gphotos] } }
       responses:
         '200':
           description: Entries
@@ -1766,7 +1766,7 @@ paths:
         attach to a bug report. Takes the same filters as the page.
       security: [{ session: [] }]
       parameters:
-        - { name: service, in: query, schema: { type: string, enum: [immich, canvas, switchbot, ai, weather, apod, commons, unsplash] } }
+        - { name: service, in: query, schema: { type: string, enum: [immich, canvas, switchbot, ai, weather, apod, commons, unsplash, gphotos] } }
         - { name: frame, in: query, schema: { type: integer }, description: Only this frame's failures }
         - { name: q, in: query, schema: { type: string }, description: Text to look for }
       responses:
@@ -1962,10 +1962,10 @@ components:
             lastChange: { type: [integer, 'null'] }
     CollectionType:
       type: string
-      enum: [manual, immich_album, immich_person, immich_favorites, immich_smart, immich_memories, ai, apod, commons, unsplash]
+      enum: [manual, immich_album, immich_person, immich_favorites, immich_smart, immich_memories, ai, apod, commons, unsplash, gphotos, weather]
     CollectionConfig:
       type: object
-      description: 'What an Immich collection follows: `albumId`, `personIds`, or `query` for smart search.'
+      description: 'What an Immich collection follows: `albumId`, `personIds`, or `query` for smart search. A `gphotos` collection: `url`, the link of a shared album.'
       additionalProperties: true
     Collection:
       type: object
@@ -1985,7 +1985,7 @@ components:
       type: object
       properties:
         id: { type: integer }
-        service: { type: string, enum: [immich, canvas, switchbot, ai, weather, apod, commons, unsplash] }
+        service: { type: string, enum: [immich, canvas, switchbot, ai, weather, apod, commons, unsplash, gphotos] }
         action:
           type: string
           enum: [collection_sync, ai_generation, ai_test, weather_test, weather_check, weather_preview, photo_label, schedule, pull, status, immich_test, unsplash_test, request]

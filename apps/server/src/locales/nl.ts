@@ -94,6 +94,8 @@ export const nl: Catalogue = {
   unsplash_topic_not_found: "De API van Unsplash heeft geen onderwerp „{name}”. Probeer een ander onderwerp of een zoekopdracht",
   unsplash_no_photos: "Unsplash heeft geen afbeeldingen van „{name}” in de gekozen oriëntatie. Probeer een andere oriëntatie, een ander onderwerp of een zoekopdracht",
   unsplash_collection_not_found: "Unsplash heeft geen collectie „{name}”",
+  gphotos_config_invalid: "Die link is niet die van een gedeeld Google Foto's-album (photos.app.goo.gl/… of photos.google.com/share/…)",
+  gphotos_no_photos: "De pagina van het gedeelde album heeft geen foto's. Controleer of de link openbaar is (iedereen met de link) en het album niet leeg is; zo ja, dan heeft Google misschien zijn pagina gewijzigd",
   commons_config_invalid: 'Ongeldige instellingen van de collectie ‘Afbeelding van de dag’ van Wikimedia Commons',
   weather_no_forecast: 'De weerdienst heeft geen verwachting voor dat moment',
   weather_unavailable: 'Het weer kon niet worden opgevraagd',

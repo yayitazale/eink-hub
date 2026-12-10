@@ -94,6 +94,8 @@ export const gl: Catalogue = {
   unsplash_topic_not_found: "A API de Unsplash non ten o tema «{name}». Proba outro tema ou unha busca",
   unsplash_no_photos: "Unsplash non ten ningunha imaxe de «{name}» coa orientación escollida. Proba outra orientación, outro tema ou unha busca",
   unsplash_collection_not_found: "Unsplash non ten a colección «{name}»",
+  gphotos_config_invalid: "Esa ligazón non é a dun álbum compartido de Google Photos (photos.app.goo.gl/… ou photos.google.com/share/…)",
+  gphotos_no_photos: "A páxina do álbum compartido non ten fotos. Comproba que a ligazón é pública (calquera coa ligazón) e que o álbum non está baleiro; se o é, pode que Google cambiase a súa páxina",
   commons_config_invalid: 'Axustes non válidos da colección da imaxe do día de Wikimedia Commons',
   weather_no_forecast: 'O servizo do tempo non ten previsión para ese momento',
   weather_unavailable: 'Non se puido consultar o tempo',

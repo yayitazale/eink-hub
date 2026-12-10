@@ -880,4 +880,12 @@ export const gl: Catalogue = {
   'unsplash.key_removed': "Clave quitada",
   'unsplash.key_remove': "Quitar a clave",
   'unsplash.key_ok': "A clave funciona",
+  'sources.card_gphotos': "As fotos dun álbum que compartes por ligazón, sempre ao día",
+  'collectionType.gphotos': "Álbum de Google Photos",
+  'gphotos.default_name': "Álbum de Google Photos",
+  'gphotos.collection_edit': "Axustes do álbum de Google Photos",
+  'gphotos.url': "Ligazón do álbum compartido",
+  'gphotos.url_hint': "En Google Photos, abre o álbum, toca Compartir e crea unha ligazón que poida ver calquera que a teña; despois pégaa aquí (photos.app.goo.gl/…).",
+  'gphotos.orientation_hint': "Só as fotos horizontais ou verticais do álbum. As cadradas quedan fóra con calquera das dúas. Ao cambialo quítanse as fotos que xa non encaixan.",
+  'gphotos.notice': "O Hub le a páxina pública do álbum cada 6 horas, ou cando premes Sincronizar: descarga as fotos que se engaden ao álbum e quita da colección as que se sacan. Os vídeos quedan fóra. Google non ten unha API para isto, así que un cambio na súa páxina pode facer que deixe de funcionar ata que se actualice o Hub.",
 };

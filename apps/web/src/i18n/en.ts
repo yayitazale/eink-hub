@@ -880,4 +880,12 @@ export const en: Messages = {
   'unsplash.key_removed': "Key removed",
   'unsplash.key_remove': "Remove key",
   'unsplash.key_ok': "The key works",
+  'sources.card_gphotos': "The photos of an album you share by link, kept up to date",
+  'collectionType.gphotos': "Google Photos album",
+  'gphotos.default_name': "Google Photos album",
+  'gphotos.collection_edit': "Google Photos album settings",
+  'gphotos.url': "Shared album link",
+  'gphotos.url_hint': "In Google Photos, open the album, tap Share and create a link that anyone with it can see, then paste it here (photos.app.goo.gl/…).",
+  'gphotos.orientation_hint': "Only the album’s landscape or portrait photos. Square photos are left out with either. Changing it takes out the photos that no longer fit.",
+  'gphotos.notice': "The Hub reads the album’s public page every 6 hours, or when you press Sync: photos added to the album are downloaded and photos taken out leave the collection. Videos are left out. Google has no API for this, so a change to its page can stop it working until the Hub is updated.",
 };

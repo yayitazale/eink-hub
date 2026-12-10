@@ -880,4 +880,12 @@ export const ko: Catalogue = {
   'unsplash.key_removed': "키를 삭제했습니다",
   'unsplash.key_remove': "키 삭제",
   'unsplash.key_ok': "키가 작동합니다",
+  'sources.card_gphotos': "링크로 공유한 앨범의 사진을 항상 최신으로",
+  'collectionType.gphotos': "Google 포토 앨범",
+  'gphotos.default_name': "Google 포토 앨범",
+  'gphotos.collection_edit': "Google 포토 앨범 설정",
+  'gphotos.url': "공유 앨범 링크",
+  'gphotos.url_hint': "Google 포토에서 앨범을 열고 공유를 눌러 링크가 있는 모든 사용자가 볼 수 있는 링크를 만든 뒤 여기에 붙여 넣으세요 (photos.app.goo.gl/…).",
+  'gphotos.orientation_hint': "앨범의 가로 또는 세로 사진만 사용합니다. 정사각형 사진은 어느 쪽이든 제외됩니다. 바꾸면 더 이상 맞지 않는 사진이 빠집니다.",
+  'gphotos.notice': "Hub는 6시간마다 또는 동기화를 누를 때 앨범의 공개 페이지를 읽습니다. 앨범에 추가된 사진은 내려받고, 빠진 사진은 컬렉션에서 제거합니다. 동영상은 제외됩니다. Google에는 이를 위한 API가 없어서 페이지가 바뀌면 Hub가 업데이트될 때까지 작동하지 않을 수 있습니다.",
 };

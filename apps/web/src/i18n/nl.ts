@@ -880,4 +880,12 @@ export const nl: Catalogue = {
   'unsplash.key_removed': "Sleutel verwijderd",
   'unsplash.key_remove': "Sleutel verwijderen",
   'unsplash.key_ok': "De sleutel werkt",
+  'sources.card_gphotos': "De foto's van een album dat je via een link deelt, altijd bijgewerkt",
+  'collectionType.gphotos': "Google Foto's-album",
+  'gphotos.default_name': "Google Foto's-album",
+  'gphotos.collection_edit': "Instellingen van het Google Foto's-album",
+  'gphotos.url': "Link van het gedeelde album",
+  'gphotos.url_hint': "Open in Google Foto's het album, tik op Delen en maak een link die iedereen met de link kan zien; plak hem dan hier (photos.app.goo.gl/…).",
+  'gphotos.orientation_hint': "Alleen de liggende of staande foto's van het album. Vierkante foto's vallen in beide gevallen af. Als je dit wijzigt, worden foto's die niet meer passen verwijderd.",
+  'gphotos.notice': "De Hub leest de openbare pagina van het album elke 6 uur, of als je op Synchroniseren tikt: foto's die aan het album worden toegevoegd worden gedownload en verwijderde verdwijnen uit de collectie. Video's worden overgeslagen. Google heeft hier geen API voor, dus een wijziging van de pagina kan het laten stoppen tot de Hub is bijgewerkt.",
 };

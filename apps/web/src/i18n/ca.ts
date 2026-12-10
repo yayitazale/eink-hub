@@ -880,4 +880,12 @@ export const ca: Catalogue = {
   'unsplash.key_removed': "Clau eliminada",
   'unsplash.key_remove': "Elimina la clau",
   'unsplash.key_ok': "La clau funciona",
+  'sources.card_gphotos': "Les fotos d’un àlbum que comparteixes per enllaç, sempre al dia",
+  'collectionType.gphotos': "Àlbum de Google Photos",
+  'gphotos.default_name': "Àlbum de Google Photos",
+  'gphotos.collection_edit': "Configuració de l’àlbum de Google Photos",
+  'gphotos.url': "Enllaç de l’àlbum compartit",
+  'gphotos.url_hint': "A Google Photos, obre l’àlbum, toca Comparteix i crea un enllaç que pugui veure qualsevol que el tingui; després enganxa’l aquí (photos.app.goo.gl/…).",
+  'gphotos.orientation_hint': "Només les fotos horitzontals o verticals de l’àlbum. Les quadrades queden fora amb qualsevol de les dues. Si ho canvies, es treuen les fotos que ja no hi encaixen.",
+  'gphotos.notice': "El Hub llegeix la pàgina pública de l’àlbum cada 6 hores, o quan prems Sincronitza: descarrega les fotos que s’afegeixen a l’àlbum i treu de la col·lecció les que se’n treuen. Els vídeos queden fora. Google no té cap API per a això, així que un canvi a la seva pàgina pot fer que deixi de funcionar fins que s’actualitzi el Hub.",
 };

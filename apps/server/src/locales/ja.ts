@@ -94,6 +94,8 @@ export const ja: Catalogue = {
   unsplash_topic_not_found: "Unsplash の API にトピック「{name}」はありません。別のトピックか検索をお試しください",
   unsplash_no_photos: "選んだ向きの「{name}」の画像は Unsplash にありません。別の向き、別のトピック、または検索をお試しください",
   unsplash_collection_not_found: "Unsplash にコレクション「{name}」はありません",
+  gphotos_config_invalid: "このリンクは Google フォトの共有アルバムのものではありません（photos.app.goo.gl/… または photos.google.com/share/…）",
+  gphotos_no_photos: "共有アルバムのページに写真がありません。リンクが公開（リンクを知っている全員）になっていて、アルバムが空でないか確認してください。問題がなければ、Google がページを変更した可能性があります",
   commons_config_invalid: 'ウィキメディア・コモンズの今日の一枚コレクションの設定が無効です',
   weather_no_forecast: '天気サービスにその時刻の予報がありません',
   weather_unavailable: '天気を取得できませんでした',
