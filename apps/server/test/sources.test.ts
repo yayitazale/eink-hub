@@ -90,20 +90,20 @@ describe('GET /api/sources', () => {
       const list = (await app.inject({ url: '/api/sources' })).json() as { id: string; capabilities: string[]; collectionTypes: string[]; configured: boolean }[];
       const by = Object.fromEntries(list.map((s) => [s.id, s]));
       expect(list.map((s) => s.id)).toEqual(['uploads', 'immich', 'ai', 'apod', 'commons', 'unsplash', 'gphotos', 'weather']);
-      expect(by.uploads).toEqual({ id: 'uploads', capabilities: ['browse'], collectionTypes: [], configured: true });
+      expect(by.uploads).toEqual({ id: 'uploads', capabilities: ['browse'], collectionTypes: [], enabled: true, configured: true });
       expect(by.immich.capabilities).toEqual(['browse', 'fill']);
       expect(by.immich.collectionTypes).toContain('immich_album');
       expect(by.immich.configured).toBe(false);
-      expect(by.ai).toMatchObject({ capabilities: ['fill'], collectionTypes: ['ai'], configured: false });
+      expect(by.ai).toMatchObject({ capabilities: ['fill'], collectionTypes: ['ai'], enabled: true, configured: false });
       // Ready without a key of its own: NASA's DEMO_KEY.
-      expect(by.apod).toEqual({ id: 'apod', capabilities: ['fill'], collectionTypes: ['apod'], configured: true });
+      expect(by.apod).toEqual({ id: 'apod', capabilities: ['fill'], collectionTypes: ['apod'], enabled: true, configured: true });
       // The feed needs no key.
-      expect(by.commons).toEqual({ id: 'commons', capabilities: ['fill'], collectionTypes: ['commons'], configured: true });
+      expect(by.commons).toEqual({ id: 'commons', capabilities: ['fill'], collectionTypes: ['commons'], enabled: true, configured: true });
       // Not ready until an Access Key is saved.
-      expect(by.unsplash).toEqual({ id: 'unsplash', capabilities: ['fill'], collectionTypes: ['unsplash'], configured: false });
+      expect(by.unsplash).toEqual({ id: 'unsplash', capabilities: ['fill'], collectionTypes: ['unsplash'], enabled: true, configured: false });
       // A public album needs no key.
-      expect(by.gphotos).toEqual({ id: 'gphotos', capabilities: ['fill'], collectionTypes: ['gphotos'], configured: true });
-      expect(by.weather).toEqual({ id: 'weather', capabilities: ['fill'], collectionTypes: ['weather'], configured: true });
+      expect(by.gphotos).toEqual({ id: 'gphotos', capabilities: ['fill'], collectionTypes: ['gphotos'], enabled: true, configured: true });
+      expect(by.weather).toEqual({ id: 'weather', capabilities: ['fill'], collectionTypes: ['weather'], enabled: true, configured: true });
     } finally {
       await app.close();
     }

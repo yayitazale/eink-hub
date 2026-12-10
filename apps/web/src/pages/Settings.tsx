@@ -6,6 +6,8 @@ import { api, type Place } from '../lib/api';
 import { LocationPicker } from '../components/LocationPicker';
 import { WeatherSettings } from '../components/WeatherSettings';
 import { useAction, useSettings } from '../lib/hooks';
+import { sourceHint, sourceName } from '../components/NewCollection';
+import { SourceHeading } from '../components/SourceHeading';
 import { AboutLinks, UpdateNotice } from '../components/About';
 import { languages, useI18n, type Lang, type MsgKey } from '../i18n';
 import { AiSettings } from '../components/AiSettings';
@@ -100,7 +102,7 @@ function ImmichSettings() {
 
   return (
     <Card className="p-6">
-      <h2 className="text-lg font-bold">Immich</h2>
+      <SourceHeading id="immich">Immich</SourceHeading>
       <p className="mt-1 text-sm text-muted">
         {before}
         <a href={IMMICH_PERMISSIONS_URL} target="_blank" rel="noreferrer" className="font-semibold underline hover:text-ink">
@@ -210,12 +212,25 @@ const formatBytes = (n: number) => {
   return `${n < 10 && i ? n.toFixed(1) : Math.round(n)} ${units[i]}`;
 };
 
-/** Settings → Photo sources → Uploads: allow uploading or not, how much it takes, and delete them all. */
+/**
+ * Settings → Photo sources → a source with nothing to set up here (Wikimedia Commons, Google Photos,
+ * the weather report): only what it is, and its switch.
+ */
+function PlainSourceSettings({ id }: { id: string }) {
+  const { t } = useI18n();
+  return (
+    <Card className="p-6">
+      <SourceHeading id={id}>{sourceName(id, t)}</SourceHeading>
+      <p className="mt-1 text-sm text-muted">{sourceHint(id, t)}</p>
+    </Card>
+  );
+}
+
+/** Settings → Photo sources → Uploads: how much the uploads take, and delete them all. */
 function UploadsSettings() {
   const { t } = useI18n();
   const confirm = useConfirm();
   const usage = useQuery({ queryKey: ['uploads-usage'], queryFn: () => api.get<{ enabled: boolean; count: number; bytes: number }>('/api/settings/uploads') });
-  const toggle = useAction((on: boolean) => api.put('/api/settings', { uploadsEnabled: on }), { invalidate: [['settings'], ['uploads-usage'], ['sources']] });
   const wipe = useAction(() => api.del('/api/settings/uploads/items'), {
     success: t('settings.uploads_deleted'),
     invalidate: [['uploads-usage'], ['collections'], ['images'], ['sources']],
@@ -223,10 +238,9 @@ function UploadsSettings() {
   const count = usage.data?.count ?? 0;
   return (
     <Card className="p-6">
-      <h2 className="text-lg font-bold">{t('sources.name.uploads')}</h2>
+      <SourceHeading id="uploads">{t('sources.name.uploads')}</SourceHeading>
       <p className="mt-1 text-sm text-muted">{t('settings.uploads_hint')}</p>
       <div className="mt-5 space-y-4">
-        <Toggle label={t('settings.uploads_toggle')} checked={usage.data?.enabled ?? true} onChange={(on) => toggle.mutate(on)} />
         <div className="flex flex-wrap items-center gap-3 rounded-2xl bg-surface-2 px-4 py-3 text-sm">
           <span className="font-semibold">{t('settings.uploads_usage')}</span>
           <span className="text-muted">{usage.data ? t('settings.uploads_usage_value', { count, size: formatBytes(usage.data.bytes) }) : '…'}</span>
@@ -262,7 +276,7 @@ function ApodSettings() {
   const [before, after = ''] = t('apod.settings_hint', { link: '\u0000' }).split('\u0000');
   return (
     <Card className="p-6">
-      <h2 className="text-lg font-bold">{t('sources.name.apod')}</h2>
+      <SourceHeading id="apod">{t('sources.name.apod')}</SourceHeading>
       <p className="mt-1 text-sm text-muted">
         {before}
         <a href={NASA_API_URL} target="_blank" rel="noreferrer" className="font-semibold underline hover:text-ink">
@@ -303,7 +317,7 @@ function UnsplashSettings() {
   const [before, after = ''] = t('unsplash.settings_hint', { link: '\u0000' }).split('\u0000');
   return (
     <Card className="p-6">
-      <h2 className="text-lg font-bold">Unsplash</h2>
+      <SourceHeading id="unsplash">Unsplash</SourceHeading>
       <p className="mt-1 text-sm text-muted">
         {before}
         <a href={UNSPLASH_DEVELOPERS_URL} target="_blank" rel="noreferrer" className="font-semibold underline hover:text-ink">
@@ -406,12 +420,18 @@ export function SettingsPage() {
       )}
       {tab === 'sources' && admin && (
         <div className="grid max-w-2xl gap-6">
-          <p className="text-sm text-muted">{t('settings.sources_hint')}</p>
+          <div className="space-y-1 text-sm text-muted">
+            <p>{t('settings.sources_hint')}</p>
+            <p>{t('settings.sources_enabled_hint')}</p>
+          </div>
           <UploadsSettings />
           <ImmichSettings />
           <AiSettings />
           <ApodSettings />
+          <PlainSourceSettings id="commons" />
           <UnsplashSettings />
+          <PlainSourceSettings id="gphotos" />
+          <PlainSourceSettings id="weather" />
         </div>
       )}
       {tab === 'security' && accounts && (

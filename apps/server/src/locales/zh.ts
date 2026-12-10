@@ -34,6 +34,8 @@ export const zh: Catalogue = {
   name_missing: '缺少名称',
   collection_type_invalid: '无效的图集类型',
   source_not_found: '未找到来源',
+  source_disabled: '此来源已关闭（设置 > 照片来源）',
+  enabled_missing: '请指明来源是否开启',
   source_cannot_browse: '此来源没有可浏览的照片',
   uploads_disabled: '照片上传已关闭',
   manual_only: '只能向手动图集添加照片',

@@ -34,6 +34,8 @@ export const nl: Catalogue = {
   name_missing: 'De naam ontbreekt',
   collection_type_invalid: 'Ongeldig collectietype',
   source_not_found: 'Bron niet gevonden',
+  source_disabled: 'Deze bron staat uit (Instellingen > Fotobronnen)',
+  enabled_missing: 'Geef aan of de bron aan of uit staat',
   source_cannot_browse: 'Deze bron heeft geen foto’s om door te bladeren',
   uploads_disabled: 'Foto’s uploaden staat uit',
   manual_only: 'Foto’s kunnen alleen aan handmatige collecties worden toegevoegd',

@@ -4,7 +4,7 @@ import { and, desc, eq, inArray, sql } from 'drizzle-orm';
 import { requestLang, tr, type Lang } from '../i18n.js';
 import { schema } from '../db/index.js';
 import { fitModes, locationModes, orderModes, type Assignment, type CollectionType, type DisplayOptions } from '../db/schema.js';
-import { fillOf, isCollectionType, showsNewest } from '../lib/sources/index.js';
+import { assertSourceEnabled, fillOf, isCollectionType, showsNewest, sourceOf, typeEnabled } from '../lib/sources/index.js';
 import { uploadsEnabled, uploadsOnly } from '../lib/sources/uploads.js';
 import { addItems, dropItems, getCollection, manualCollection, refreshCount, syncCollection } from '../lib/collections.js';
 import { HttpError, type Ctx } from '../lib/context.js';
@@ -141,6 +141,8 @@ export function libraryRoutes(app: FastifyInstance, ctx: Ctx) {
       if (!isCollectionType(type)) throw new HttpError(400, 'collection_type_invalid');
       // Only a hand-picked collection starts with pictures; an automatic one is filled by its source.
       if (imageIds.length && type !== 'manual') throw new HttpError(400, 'manual_only');
+      const owner = sourceOf(type);
+      if (owner) assertSourceEnabled(db, owner.id);
       const lang = requestLang(req, db);
       fillOf(type)?.checkConfig?.(config, lang);
       const col = db.insert(schema.collections).values({ name: name.trim(), type, config, createdAt: Date.now() }).returning().get();
@@ -160,7 +162,7 @@ export function libraryRoutes(app: FastifyInstance, ctx: Ctx) {
       .run();
     const updated = getCollection(db, col.id);
     // Editing a generated collection (AI, weather) must not cost a new picture; "Generate now" does that.
-    const regenerates = !!req.body.config && updated.type !== 'manual' && !fillOf(updated.type)?.generated;
+    const regenerates = !!req.body.config && updated.type !== 'manual' && !fillOf(updated.type)?.generated && typeEnabled(db, updated.type);
     return presentCollection(regenerates ? await syncCollection(ctx, updated) : updated, lang);
   });
 
@@ -192,6 +194,7 @@ export function libraryRoutes(app: FastifyInstance, ctx: Ctx) {
     const col = getCollection(db, +req.params.id);
     const source = fillOf(col.type);
     if (!source?.generated) throw new HttpError(400, 'collection_type_invalid');
+    assertSourceEnabled(db, sourceOf(col.type)!.id);
     if (source.isBusy?.(col.id)) return { ok: true, running: true };
     void source.refresh(ctx, col);
     return { ok: true, running: true };

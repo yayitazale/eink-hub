@@ -34,6 +34,8 @@ export const pl: Catalogue = {
   name_missing: 'Brakuje nazwy',
   collection_type_invalid: 'Nieprawidłowy typ kolekcji',
   source_not_found: 'Nie znaleziono źródła',
+  source_disabled: 'To źródło jest wyłączone (Ustawienia > Źródła zdjęć)',
+  enabled_missing: 'Podaj, czy źródło jest włączone',
   source_cannot_browse: 'To źródło nie ma zdjęć do przeglądania',
   uploads_disabled: 'Przesyłanie zdjęć jest wyłączone',
   manual_only: 'Zdjęcia można dodawać tylko do kolekcji ręcznych',

@@ -34,6 +34,8 @@ export const ko: Catalogue = {
   name_missing: '이름이 없습니다',
   collection_type_invalid: '잘못된 컬렉션 유형입니다',
   source_not_found: '소스를 찾을 수 없습니다',
+  source_disabled: '이 소스는 꺼져 있습니다 (설정 > 사진 소스)',
+  enabled_missing: '소스를 켤지 끌지 지정하세요',
   source_cannot_browse: '이 소스에는 둘러볼 사진이 없습니다',
   uploads_disabled: '사진 업로드가 꺼져 있습니다',
   manual_only: '사진은 수동 컬렉션에만 추가할 수 있습니다',

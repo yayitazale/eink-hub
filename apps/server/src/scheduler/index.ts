@@ -4,7 +4,7 @@ import { schema } from '../db/index.js';
 import { DeviceError } from '../device/client.js';
 import { describeKind } from '../device/drivers/index.js';
 import { purgeSessions } from '../auth/index.js';
-import { sources } from '../lib/sources/index.js';
+import { sourceEnabled, sources, typeEnabled } from '../lib/sources/index.js';
 import { needsSync, prepareCollection, syncCollection } from '../lib/collections.js';
 import type { Ctx } from '../lib/context.js';
 import { assignmentOptions, chooseNextImage, deliverQueued, dueAssignment, getAssignments, markOnline, pushImage } from '../lib/display.js';
@@ -66,7 +66,7 @@ export async function tick(ctx: Ctx, now = new Date()) {
 
 export async function housekeeping(ctx: Ctx) {
   for (const c of ctx.db.select().from(schema.collections).all()) {
-    if (needsSync(c)) await syncCollection(ctx, c);
+    if (typeEnabled(ctx.db, c.type) && needsSync(c)) await syncCollection(ctx, c);
   }
   // Photos imported by bare id before sizes were looked up: a few hundred small JSON requests at most.
   await fillImmichSizes(ctx, { max: 200 });
@@ -103,7 +103,7 @@ export function startScheduler(ctx: Ctx) {
     // Making pictures can take minutes, so each source has its own job and never holds up a frame change or another source.
     ...sources()
       .filter((src) => src.fill?.pregenerate)
-      .map((src) => new Cron('* * * * *', { protect: true }, guard(src.id, () => src.fill!.pregenerate!(ctx)))),
+      .map((src) => new Cron('* * * * *', { protect: true }, guard(src.id, async () => (sourceEnabled(ctx.db, src.id) ? src.fill!.pregenerate!(ctx) : undefined)))),
     new Cron('*/5 * * * *', { protect: true }, guard('status', () => pollStatus(ctx))),
     new Cron('*/15 * * * *', { protect: true }, guard('housekeeping', () => housekeeping(ctx))),
   ];

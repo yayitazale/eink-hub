@@ -34,6 +34,8 @@ export const fr: Catalogue = {
   name_missing: 'Le nom est manquant',
   collection_type_invalid: 'Type de collection non valide',
   source_not_found: 'Source introuvable',
+  source_disabled: 'Cette source est désactivée (Réglages > Sources de photos)',
+  enabled_missing: 'Indiquez si la source est activée ou non',
   source_cannot_browse: 'Cette source n’a pas de photos à parcourir',
   uploads_disabled: 'L’envoi de photos est désactivé',
   manual_only: 'On ne peut ajouter des photos qu’aux collections manuelles',

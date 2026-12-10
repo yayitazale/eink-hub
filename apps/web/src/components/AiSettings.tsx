@@ -8,6 +8,7 @@ import { Button, Card, Field, inputClass, useConfirm } from './ui';
 import { Select } from './Select';
 import { TagChip } from './AiCollection';
 import { ErrorDetail } from './ErrorDetail';
+import { SourceHeading } from './SourceHeading';
 
 export const useAiSettings = () => useQuery({ queryKey: ['settings', 'ai'], queryFn: () => api.get<AiSettingsData>('/api/settings/ai') });
 
@@ -209,7 +210,7 @@ export function AiSettings() {
 
   return (
     <Card className="p-6">
-      <h2 className="text-lg font-bold">{t('ai.title')}</h2>
+      <SourceHeading id="ai">{t('ai.title')}</SourceHeading>
       <p className="mt-1 text-sm text-muted">{t('ai.hint')}</p>
       <div className="mt-5 space-y-4">
         <Field label={t('ai.provider')} group>

@@ -34,6 +34,8 @@ export const cs: Catalogue = {
   name_missing: 'Chybí název',
   collection_type_invalid: 'Neplatný typ kolekce',
   source_not_found: 'Zdroj nenalezen',
+  source_disabled: 'Tento zdroj je vypnutý (Nastavení > Zdroje fotek)',
+  enabled_missing: 'Uveďte, zda je zdroj zapnutý',
   source_cannot_browse: 'Tento zdroj nemá fotky k procházení',
   uploads_disabled: 'Nahrávání fotek je vypnuté',
   manual_only: 'Fotky lze přidávat jen do ručních kolekcí',

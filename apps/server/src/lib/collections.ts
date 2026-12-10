@@ -3,7 +3,7 @@ import { schema, type DB } from '../db/index.js';
 import type { Collection, Image } from '../db/schema.js';
 import { HttpError, type Ctx } from './context.js';
 import { deleteImage } from './images.js';
-import { fillOf } from './sources/index.js';
+import { assertSourceEnabled, fillOf, sourceOf, typeEnabled } from './sources/index.js';
 
 export function getCollection(db: DB, id: number): Collection {
   const c = db.select().from(schema.collections).where(eq(schema.collections.id, id)).get();
@@ -46,6 +46,8 @@ export function addItems(db: DB, collectionId: number, imageIds: number[]) {
 export async function syncCollection(ctx: Ctx, c: Collection) {
   const source = fillOf(c.type);
   if (!source) return c;
+  // A source the admin turned off fetches nothing: its collections keep the pictures they have.
+  assertSourceEnabled(ctx.db, sourceOf(c.type)!.id);
   // A slow source (AI) carries on in the background; the answer is the collection as it is now.
   if (source.background) void source.refresh(ctx, c);
   else await source.refresh(ctx, c);
@@ -62,7 +64,7 @@ export { memoriesDay } from './sources/immich.js';
 export async function prepareCollection(ctx: Ctx, collectionId: number) {
   const c = ctx.db.select().from(schema.collections).where(eq(schema.collections.id, collectionId)).get();
   const source = c && fillOf(c.type);
-  if (!c || !source || source.generated || source.background || !needsSync(c)) return;
+  if (!c || !source || source.generated || source.background || !typeEnabled(ctx.db, c.type) || !needsSync(c)) return;
   await syncCollection(ctx, c);
 }
 

@@ -34,6 +34,8 @@ export const de: Catalogue = {
   name_missing: 'Der Name fehlt',
   collection_type_invalid: 'Ungültiger Sammlungstyp',
   source_not_found: 'Quelle nicht gefunden',
+  source_disabled: 'Diese Quelle ist ausgeschaltet (Einstellungen > Fotoquellen)',
+  enabled_missing: 'Angabe fehlt, ob die Quelle an oder aus ist',
   source_cannot_browse: 'Diese Quelle hat keine Fotos zum Durchsuchen',
   uploads_disabled: 'Das Hochladen von Fotos ist deaktiviert',
   manual_only: 'Fotos können nur zu manuellen Sammlungen hinzugefügt werden',
