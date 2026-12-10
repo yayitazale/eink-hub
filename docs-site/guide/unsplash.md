@@ -4,7 +4,7 @@ An **Unsplash** collection fills itself with free photos from [Unsplash](https:/
 
 ## 1. Get an Access Key
 
-Unsplash asks every app to use a key of its own. It is free:
+Unsplash asks every app to use a key of its own:
 
 1. Sign in at [unsplash.com/developers](https://unsplash.com/developers) and press **New Application**.
 2. Accept the terms and give it a name (for example *eink-hub at home*).

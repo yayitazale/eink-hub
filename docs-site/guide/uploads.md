@@ -26,4 +26,4 @@ How many photos were uploaded and how much disk they take, in the `originals` fo
 
 ### Delete all uploads
 
-Deletes every uploaded photo from the hub and from every collection it is in. It asks first, and **cannot be undone**. Pictures from Immich or made by AI are not touched.
+Deletes every uploaded photo from the hub and from every collection it is in. It asks first, and **cannot be undone**. Pictures from other sources (Immich, AI images, Unsplash, Google Photos…) are not touched.

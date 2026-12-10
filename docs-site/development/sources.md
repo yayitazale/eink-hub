@@ -1,6 +1,6 @@
 # Adding a source
 
-A **source** is a place pictures come from. Uploads, Immich, AI pictures and the weather report are sources. They are the first choice of **New collection** (the photo source), and each is set up in its own block under **Settings > Photo sources**. A source can do two things, both optional:
+A **source** is a place pictures come from. Uploads, Immich, AI pictures, Unsplash, Google Photos and the weather report are some of them. They are the first choice of **New collection** (the photo source), and each is set up in its own block under **Settings > Photo sources**. A source can do two things, both optional:
 
 - **browse**: you look through it and pick single pictures for a hand-picked collection;
 - **fill**: it fills an automatic collection by itself, with settings of its own (an Immich album, an AI prompt).
@@ -9,7 +9,7 @@ A **source** is a place pictures come from. Uploads, Immich, AI pictures and the
 | --- | --- | --- |
 | Uploads | yes | no |
 | Immich | yes | yes (albums, people, favourites, smart search, memories) |
-| AI | no | yes |
+| AI images | no | yes (a prompt or an RSS feed) |
 | NASA picture of the day | no | yes |
 | Wikimedia Commons picture of the day | no | yes |
 | Unsplash | no | yes (a topic, a collection or a search) |

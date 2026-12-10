@@ -9,7 +9,7 @@ collections. The role only decides what each one may change.
 | Upload photos, edit collections | ✓ | ✓ |
 | Send photos, schedules, wake a Canvas | ✓ | ✓ |
 | Add, configure or delete a Canvas | ✓ | |
-| Hub settings, Immich connection, logs | ✓ | |
+| Hub settings, photo sources, logs | ✓ | |
 | Invite and manage users | ✓ | |
 
 There is always at least one admin: the hub refuses to demote or delete the last
