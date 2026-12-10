@@ -15,7 +15,16 @@ A **source** is where the pictures of your collections come from. Each one is se
 | [Google Photos](/guide/google-photos) | The photos of an album you share by link, kept in step with the album. | An album shared by link (anyone with the link). | Automatic |
 | [Weather report](/guide/weather-report) | A picture of the forecast, drawn shortly before a Canvas changes. | A [location](/guide/locations) and a [weather source](/guide/locations#weather). | Automatic |
 
-A source that is not set up shows as **Not set up** in **New collection**, and one that is switched off as **Turned off**. Only admins can set them up; other users see *an administrator has to set it up*.
+## Turning sources on and off
+
+In **Settings → Photo sources** (admins only), each source has its own block with a switch next to its name. Every source is on by default. Turn off the ones your hub does not use, and they stop being offered when creating a collection.
+
+In **New collection** and **Add more**:
+
+- **Admins** see every source. One that is switched off shows as **Turned off**, and one that is not set up yet as **Not set up**; both are greyed out and cannot be chosen, with a link to **Settings → Photo sources**.
+- **Other users** only see the sources that are on and set up.
+
+Turning a source off deletes nothing: its settings stay, and the collections it already filled keep their pictures and can still be shown. They are not refreshed while the source is off (no new pictures, and **Sync** or **Generate now** says the source is turned off); they catch up once it is back on. Turning **Uploads** off also stops anyone from uploading new photos.
 
 ## Send a photo by hand
 

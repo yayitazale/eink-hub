@@ -34,6 +34,8 @@ export const ja: Catalogue = {
   name_missing: '名前がありません',
   collection_type_invalid: '無効なコレクションの種類です',
   source_not_found: 'ソースが見つかりません',
+  source_disabled: 'このソースはオフになっています（設定 > 写真ソース）',
+  enabled_missing: 'ソースのオン・オフを指定してください',
   source_cannot_browse: 'このソースには参照できる写真がありません',
   uploads_disabled: '写真のアップロードは無効です',
   manual_only: '写真を追加できるのは手動コレクションのみです',

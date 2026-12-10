@@ -14,9 +14,11 @@ The date and place a photo was taken are read from its EXIF data, for the [label
 
 Under **Settings → Photo sources**, in the **Uploads** block (admins only):
 
-### Allow uploading photos
+### Turning uploads off
 
-Switch it off to stop anyone from uploading new photos. The ones already uploaded stay, and can still be picked for collections.
+Turn off the switch next to **Uploads** to stop anyone from uploading new photos. The ones already uploaded stay in the collections they are in; Uploads is no longer offered in **New collection** or **Add more**. See [turning sources on and off](/guide/sources#turning-sources-on-and-off).
+
+Also in the **Uploads** block:
 
 ### Storage
 

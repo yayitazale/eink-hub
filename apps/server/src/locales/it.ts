@@ -34,6 +34,8 @@ export const it: Catalogue = {
   name_missing: 'Manca il nome',
   collection_type_invalid: 'Tipo di raccolta non valido',
   source_not_found: 'Fonte non trovata',
+  source_disabled: 'Questa fonte è disattivata (Impostazioni > Fonti di foto)',
+  enabled_missing: 'Indica se la fonte è attiva o no',
   source_cannot_browse: 'Questa fonte non ha foto da sfogliare',
   uploads_disabled: 'Il caricamento delle foto è disattivato',
   manual_only: 'Si possono aggiungere foto solo alle raccolte manuali',

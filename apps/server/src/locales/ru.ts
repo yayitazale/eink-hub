@@ -34,6 +34,8 @@ export const ru: Catalogue = {
   name_missing: 'Не указано название',
   collection_type_invalid: 'Недопустимый тип коллекции',
   source_not_found: 'Источник не найден',
+  source_disabled: 'Этот источник отключён (Настройки > Источники фото)',
+  enabled_missing: 'Укажите, включён ли источник',
   source_cannot_browse: 'В этом источнике нет фото для просмотра',
   uploads_disabled: 'Загрузка фото отключена',
   manual_only: 'Фото можно добавлять только в ручные коллекции',

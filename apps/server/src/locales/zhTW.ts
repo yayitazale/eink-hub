@@ -34,6 +34,8 @@ export const zhTW: Catalogue = {
   name_missing: '缺少名稱',
   collection_type_invalid: '無效的相簿類型',
   source_not_found: '找不到來源',
+  source_disabled: '此來源已關閉（設定 > 照片來源）',
+  enabled_missing: '請指明來源是否開啟',
   source_cannot_browse: '此來源沒有可瀏覽的照片',
   uploads_disabled: '照片上傳已關閉',
   manual_only: '只能將照片加入手動相簿',

@@ -653,6 +653,32 @@ paths:
       responses:
         '200': { $ref: '#/components/responses/Ok' }
 
+  /api/settings/sources/{id}:
+    put:
+      tags: [Settings]
+      summary: Turn a source on or off
+      description: >-
+        Admins only. Every source is on by default. One that is off is not offered when creating a
+        collection, cannot be browsed or imported from, and does not refresh the collections it
+        already filled (they keep their pictures); those routes answer 403 `source_disabled`.
+        Turning `uploads` off also stops uploading (the same as `uploadsEnabled`).
+      security: [{ session: [] }]
+      parameters:
+        - { name: id, in: path, required: true, schema: { type: string, example: commons } }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { type: object, required: [enabled], properties: { enabled: { type: boolean } } }
+      responses:
+        '200':
+          description: The new state
+          content:
+            application/json:
+              schema: { type: object, properties: { id: { type: string }, enabled: { type: boolean } } }
+        '400': { description: '`enabled` is missing or not a boolean' }
+        '404': { description: No such source }
+
   /api/settings/unsplash/key:
     delete:
       tags: [Settings]

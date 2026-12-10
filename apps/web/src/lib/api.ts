@@ -261,6 +261,8 @@ export interface SourceInfo {
   id: string;
   capabilities: ('browse' | 'fill')[];
   collectionTypes: string[];
+  /** Whether the admin left it on (Settings → Photo sources). */
+  enabled: boolean;
   configured: boolean;
 }
 

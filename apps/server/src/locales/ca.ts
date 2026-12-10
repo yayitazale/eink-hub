@@ -34,6 +34,8 @@ export const ca: Catalogue = {
   name_missing: 'Falta el nom',
   collection_type_invalid: 'Tipus de col·lecció no vàlid',
   source_not_found: 'Font no trobada',
+  source_disabled: 'La font està desactivada (Configuració > Fonts de fotos)',
+  enabled_missing: 'Cal indicar si la font està activada',
   source_cannot_browse: 'Aquesta font no té fotos per explorar',
   uploads_disabled: 'La pujada de fotos està desactivada',
   manual_only: 'Només es poden afegir fotos a col·leccions manuals',

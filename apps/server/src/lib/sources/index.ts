@@ -1,11 +1,11 @@
-import type { DB } from '../../db/index.js';
+import { getSetting, setSetting, type DB } from '../../db/index.js';
 import type { Collection, CollectionType } from '../../db/schema.js';
 import type { Lang } from '../../i18n.js';
 import { aiSource } from '../ai/source.js';
 import { apodSource } from '../apod/source.js';
 import { commonsSource } from '../commons/source.js';
 import { gphotosSource } from '../gphotos/source.js';
-import type { Ctx } from '../context.js';
+import { HttpError, type Ctx } from '../context.js';
 import { immichSource } from './immich.js';
 import { uploadsSource } from './uploads.js';
 import { unsplashSource } from '../unsplash/source.js';
@@ -126,3 +126,28 @@ export const showsNewest = (type: CollectionType): boolean => {
 /** Every valid collection type: `manual` (hand-picked) and whatever the sources fill. */
 export const collectionTypes = (): CollectionType[] => ['manual', ...sources().flatMap(typesOf)];
 export const isCollectionType = (type: unknown): type is CollectionType => typeof type === 'string' && collectionTypes().includes(type);
+
+/**
+ * The setting that turns a source on or off (Settings → Photo sources). Uploads keeps the key it had
+ * before every source had a switch, so a hub that turned uploading off keeps it off.
+ */
+const enabledKey = (id: string) => (id === 'uploads' ? 'uploadsEnabled' : `sources.${id}.enabled`);
+
+/**
+ * Whether the admin left this source on. On unless turned off. A source that is off is not offered
+ * for new collections, cannot be browsed, and does not refresh the collections it already filled
+ * (they keep the pictures they have).
+ */
+export const sourceEnabled = (db: DB, id: string): boolean => getSetting(db, enabledKey(id)) !== '0';
+export const setSourceEnabled = (db: DB, id: string, on: boolean) => setSetting(db, enabledKey(id), on ? '1' : '0');
+
+/** Whether the source behind a collection type is on; a hand-picked collection has none, so always. */
+export const typeEnabled = (db: DB, type: CollectionType): boolean => {
+  const s = sourceOf(type);
+  return !s || sourceEnabled(db, s.id);
+};
+
+/** Refuse to use a source the admin turned off. */
+export function assertSourceEnabled(db: DB, id: string) {
+  if (!sourceEnabled(db, id)) throw new HttpError(403, 'source_disabled', { source: id });
+}

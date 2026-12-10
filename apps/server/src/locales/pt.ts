@@ -34,6 +34,8 @@ export const pt: Catalogue = {
   name_missing: 'Falta o nome',
   collection_type_invalid: 'Tipo de coleção inválido',
   source_not_found: 'Fonte não encontrada',
+  source_disabled: 'Esta fonte está desativada (Definições > Fontes de fotos)',
+  enabled_missing: 'Indique se a fonte está ativada',
   source_cannot_browse: 'Esta fonte não tem fotos para explorar',
   uploads_disabled: 'O envio de fotos está desativado',
   manual_only: 'Só é possível adicionar fotos a coleções manuais',

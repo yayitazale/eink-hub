@@ -34,6 +34,8 @@ export const gl: Catalogue = {
   name_missing: 'Falta o nome',
   collection_type_invalid: 'Tipo de colección non válido',
   source_not_found: 'Fonte non atopada',
+  source_disabled: 'A fonte está desactivada (Axustes > Fontes de fotos)',
+  enabled_missing: 'Falta indicar se a fonte está activada',
   source_cannot_browse: 'Esta fonte non ten fotos que explorar',
   uploads_disabled: 'A subida de fotos está desactivada',
   manual_only: 'Só se poden engadir fotos a coleccións manuais',
