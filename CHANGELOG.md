@@ -10,7 +10,59 @@ Generated automatically from commit messages. The 0.1.0 entry is written by
 hand: it summarises everything before the first release. Notes under
 Unreleased are also written by hand and move into the next release.
 
-## [Unreleased]
+## [1.1.0] - 2026-12-10
+
+### Added
+
+- **imaging**: One shared caption with a title and text plate, in Manrope ([a998641d](https://github.com/yayitazale/eink-hub/commit/a998641d9a664ae5c09473ebeef26a7d74ee721b))
+- **virtual**: Virtual frames, a Canvas shown in a browser ([efeea89e](https://github.com/yayitazale/eink-hub/commit/efeea89e05373bed8417c660046f3437ffad74d0))
+- **sources**: NASA Astronomy Picture of the Day ([25be2901](https://github.com/yayitazale/eink-hub/commit/25be2901c34be1704ac044cd561824dfde3a9621))
+- **sources**: Wikimedia Commons picture of the day ([3d1fe1a8](https://github.com/yayitazale/eink-hub/commit/3d1fe1a8fa09c4970a0c7023d2c4ce93cc902acf))
+- **ui**: New collection as narrow as Add a Canvas, with square source cards ([8b30714e](https://github.com/yayitazale/eink-hub/commit/8b30714ed2144b1e187f7747f11d81ff660b26fb))
+- **commons**: A random day on video days, shorter titles, steadier checks ([c531a0d4](https://github.com/yayitazale/eink-hub/commit/c531a0d4acc778e641622739deba6be926980139))
+- **ui**: Source cards that fit in a square ([c4e8c07a](https://github.com/yayitazale/eink-hub/commit/c4e8c07aafa523e91eb29657c41fed4f0e92f136))
+- **collections**: One "Pictures to keep" for every source, 0 keeps them all ([fc1981c9](https://github.com/yayitazale/eink-hub/commit/fc1981c960dd6347ba1de97d0414d07c67d888ff))
+- **sources**: Add a weather report source ([df5fccc6](https://github.com/yayitazale/eink-hub/commit/df5fccc6de4c2d4dbc6d6c6d2e3cdaa90176c1fc)) by [@Startrail82](https://github.com/Startrail82)
+- **sources**: Weather report form and picture, hub-wide units ([9e44842a](https://github.com/yayitazale/eink-hub/commit/9e44842a3872128f9969417036214d2eaba1eb88))
+- **sources**: A weather report keeps its orientation ([c792111c](https://github.com/yayitazale/eink-hub/commit/c792111c5e9a9a514c77099b29eeac1d34dafb6f))
+- **sources**: A weather report is made again when its Canvas changes size ([6e405c4b](https://github.com/yayitazale/eink-hub/commit/6e405c4b2789c422797431b6bd61f2e09ec86584))
+- **sources**: A weather report shows its newest picture, and is not sent again ([80b89ae9](https://github.com/yayitazale/eink-hub/commit/80b89ae9ed8a941ca6447c33fb2bc411c6a24160))
+- **sources**: Unsplash source ([f4dcd37e](https://github.com/yayitazale/eink-hub/commit/f4dcd37e8000fa47805cfb341f2744a0b5eb722b))
+- **sources**: Google Photos source from a shared album ([9f88ac59](https://github.com/yayitazale/eink-hub/commit/9f88ac59dcc780f018a658a9263e80545e0fa455))
+- **sources**: Turn each source on or off in Settings ([3d7f5590](https://github.com/yayitazale/eink-hub/commit/3d7f5590c52241c4c9b5f0eac0b3da04e7435b9a))
+
+### Fixed
+
+- **display**: A picture of the day shows the last picture added first ([7648f52d](https://github.com/yayitazale/eink-hub/commit/7648f52d1c173bfae10e34e86cffda662f579291))
+- **ui**: No empty space under a source step, source cards of one size ([16d956fc](https://github.com/yayitazale/eink-hub/commit/16d956fca3130373b1940c92782d3b5b7c57ba0e))
+- **ui**: Collection cards line up when a subtitle is long ([06b6d4ad](https://github.com/yayitazale/eink-hub/commit/06b6d4ad2969a0bdf792a359b46d0b8946da5920))
+- **ui**: Copy buttons work on the hub's plain http address ([c37d4c4d](https://github.com/yayitazale/eink-hub/commit/c37d4c4d24dbf3a787124de756b01d9f5aa43a22))
+- **frames**: A virtual Canvas changes at the scheduled time ([4e945bd5](https://github.com/yayitazale/eink-hub/commit/4e945bd5707e96366e18637e7d3e4a66038c7359))
+- **sources**: Review points for the weather report ([b5f33ecd](https://github.com/yayitazale/eink-hub/commit/b5f33ecd10cf3432522467cd3edfbf373582e6a4)) by [@Startrail82](https://github.com/Startrail82)
+- **frames**: A newly paired virtual screen no longer keeps the old screen size ([bc63cf83](https://github.com/yayitazale/eink-hub/commit/bc63cf83778bf648725fbff42e6e8c064d93b25b))
+- **web**: "Crop" in the send dialog no longer turns the screen black ([491d02b0](https://github.com/yayitazale/eink-hub/commit/491d02b0d0f1adbaff2c2daec33522a2c6b8a051))
+- **sources**: Pictures without a date of their own are no longer dated today ([355d8a66](https://github.com/yayitazale/eink-hub/commit/355d8a6631d70007e11a8b0359314740dd3773d1))
+- **i18n**: The Unsplash key hint no longer says the app is free ([89cdad36](https://github.com/yayitazale/eink-hub/commit/89cdad36e4a9e49ae2ec0598a197eee8db096b86))
+
+### Documentation
+
+- Split the guide into Deployment, Accessing and Sources ([c09f4dfa](https://github.com/yayitazale/eink-hub/commit/c09f4dfadb68caa0b6e3c4834c2b8bd08b452d0d))
+- Lead Getting started with collections and schedules, slim the weather ([e4cc65ad](https://github.com/yayitazale/eink-hub/commit/e4cc65ad283c980c7ab6843ea6c350d495068a02))
+- **guide**: Link every kind of frame in Add a frame to its page ([21a2bf0d](https://github.com/yayitazale/eink-hub/commit/21a2bf0d54673c3154326387a62623e2f9c0501d))
+- **guide**: No frame links in Accessing the hub's intro ([6202e9c7](https://github.com/yayitazale/eink-hub/commit/6202e9c7d9e87518a61f969221cb05eb48aff121))
+- **guide**: Link the paths table in Hub addresses to the API section ([60498c30](https://github.com/yayitazale/eink-hub/commit/60498c303fb5dafe267c8f00aefaedfc7507faed))
+- **guide**: Say each thing in one place ([d348ab9b](https://github.com/yayitazale/eink-hub/commit/d348ab9b0033fbccf488cecc372c81c0ac26f262))
+- **guide**: Getting started as a short path, usage pages under Guide ([496a3b88](https://github.com/yayitazale/eink-hub/commit/496a3b88653a08cfb51f975fe50e1dec82019f29))
+- **virtual**: Virtual frames page, API reference and Test Canvas mentions ([81d864dd](https://github.com/yayitazale/eink-hub/commit/81d864ddb8101ac6d14da4436782c4b472b6e527))
+- **apod**: NASA picture of the day page, source tables and API reference ([8f6e00c1](https://github.com/yayitazale/eink-hub/commit/8f6e00c1c64757a4eeea3e9a260df499bdb0bc22))
+- **commons**: Wikimedia Commons picture of the day page, source tables and API reference ([f07859b1](https://github.com/yayitazale/eink-hub/commit/f07859b160c40f4d1d7e53e5ea36827377c74eb3))
+- **readme**: Status badges and every source in the feature list ([a985909a](https://github.com/yayitazale/eink-hub/commit/a985909a97355ec2425010a8396b9f8d504d61ba))
+- **sources**: Name every source where the docs list them ([7e300d41](https://github.com/yayitazale/eink-hub/commit/7e300d41261c261c51d9605f96c4983a335eec66))
+
+### Maintenance
+
+- **docs**: Build only the docs of the last 5 releases ([39157a90](https://github.com/yayitazale/eink-hub/commit/39157a905b45dfd8eafee86da3b59fb2eb772401))
+- **pages**: Deploy the docs in a job of its own, and allow running it by hand ([b72bddfa](https://github.com/yayitazale/eink-hub/commit/b72bddfa8d734b434d6d8f706bd75e3d2bbc9183))
 
 ### Added
 
