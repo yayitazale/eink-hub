@@ -79,6 +79,7 @@ export const ru: Catalogue = {
   wake_unsupported: 'Эту рамку нельзя разбудить из Hub: она просыпается сама по своему расписанию',
   unsupported_for_kind: 'Этот тип рамки не поддерживает это действие',
   unknown_kind: 'Неизвестный тип рамки',
+  canvas_order_invalid: 'Порядок должен содержать каждый Canvas ровно один раз',
   switchbot_not_configured: 'Не указан токен, секрет или устройство SwitchBot',
   switchbot_album_full: 'Альбом рамки SwitchBot заполнен, освободить место не удалось: удалите несколько фото в приложении SwitchBot',
   trmnl_mac_missing: 'Не указан MAC-адрес устройства TRMNL',

@@ -1,6 +1,7 @@
-import { useState, type ReactNode } from 'react';
+import { useState, type HTMLAttributes, type ReactNode } from 'react';
+import { useQueryClient } from '@tanstack/react-query';
 import { Link, useNavigate } from 'react-router-dom';
-import { BatteryFull, BatteryLow, BatteryMedium, Cloud, CloudDownload, Cpu, Frame as FrameIcon, MonitorSmartphone, Plus, Radar, Search, Tablet, Wifi, WifiOff } from 'lucide-react';
+import { ArrowUpDown, BatteryFull, BatteryLow, BatteryMedium, Check, ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Cloud, CloudDownload, Cpu, Frame as FrameIcon, GripVertical, MonitorSmartphone, Plus, Radar, Search, Tablet, Wifi, WifiOff } from 'lucide-react';
 import { api, type DiscoveredFrame, type Frame, type FrameKind, type SwitchBotDevice } from '../lib/api';
 import { relativeTime } from '../lib/format';
 import { useAction, useCollections, useFrames } from '../lib/hooks';
@@ -11,6 +12,7 @@ import { Button, Empty, Field, Modal, OptionCard, Pill, SectionTitle, Segmented,
 import { Select } from '../components/Select';
 import { PanelSizeFields, usePanelSize } from '../components/PanelSizeFields';
 import { useIsAdmin } from '../lib/me';
+import { moved, useSortable } from '../lib/useSortable';
 
 export function Battery({ value }: { value: number | null }) {
   if (value == null) return null;
@@ -62,14 +64,44 @@ export function KindPill({ kind }: { kind: FrameKind }) {
 /** Starts the text with a capital, so it reads as a sentence of its own. */
 const sentence = (s: string) => s.charAt(0).toLocaleUpperCase() + s.slice(1);
 
-function FrameCard({ frame }: { frame: Frame }) {
+/** In Ordenar mode: what moves this Canvas, and its buttons to move it one place without dragging. */
+type SortControls = { dragging: boolean; first: boolean; last: boolean; onEarlier: () => void; onLater: () => void; itemProps: HTMLAttributes<HTMLElement> };
+
+function SortBar({ sort }: { sort: SortControls }) {
+  const { t } = useI18n();
+  const arrow = 'flex size-9 items-center justify-center rounded-full bg-surface text-ink shadow-sm transition hover:bg-line/50 disabled:opacity-30 disabled:pointer-events-none';
+  return (
+    <div className="absolute inset-x-4 top-4 flex items-center justify-between">
+      {/* A finger drags from here only, so the page still scrolls when touched anywhere else. */}
+      <span data-sort-handle className="flex size-9 cursor-grab touch-none items-center justify-center rounded-full bg-surface text-ink-2 shadow-sm active:cursor-grabbing" aria-hidden>
+        <GripVertical className="size-5" />
+      </span>
+      <span className="flex gap-1.5">
+        {/* One column on a phone: earlier is up. Side by side on wider screens: earlier is left. */}
+        <button type="button" className={arrow} disabled={sort.first} onClick={sort.onEarlier} aria-label={t('canvas.move_earlier')} title={t('canvas.move_earlier')}>
+          <ChevronUp className="size-5 sm:hidden" />
+          <ChevronLeft className="hidden size-5 sm:block" />
+        </button>
+        <button type="button" className={arrow} disabled={sort.last} onClick={sort.onLater} aria-label={t('canvas.move_later')} title={t('canvas.move_later')}>
+          <ChevronDown className="size-5 sm:hidden" />
+          <ChevronRight className="hidden size-5 sm:block" />
+        </button>
+      </span>
+    </div>
+  );
+}
+
+function FrameCard({ frame, sort }: { frame: Frame; sort?: SortControls }) {
   const { t } = useI18n();
   const collections = useCollections();
   const col = collections.data?.find((c) => c.id === frame.assignment?.collectionId);
-  return (
-    <Link to={`/frames/${frame.id}`} className="group block">
+  const body = (
+    <>
       {/* Every card's picture area is the same height, whatever the frame's shape, so the grid lines up. */}
-      <div className="flex h-[354px] items-center justify-center rounded-[32px] bg-surface-2/60 px-8 pt-10 pb-6 transition group-hover:bg-surface-2">
+      <div
+        className={`relative flex h-[354px] items-center justify-center rounded-[32px] bg-surface-2/60 px-8 pt-10 pb-6 transition group-hover:bg-surface-2 ${sort ? 'outline-2 -outline-offset-2 outline-dashed outline-line' : ''} ${sort?.dragging ? 'bg-surface-2 outline-ink' : ''}`}
+      >
+        {sort && <SortBar sort={sort} />}
         <FrameMockup frame={frame} fitHeight="288px" className="max-w-[220px] transition group-hover:-translate-y-1" />
       </div>
       <div className="mt-4 px-1">
@@ -91,6 +123,16 @@ function FrameCard({ frame }: { frame: Frame }) {
           <p className="text-[13px] text-muted">{sentence(t('canvas.next_wake_short', { when: relativeTime(frame.nextWake) }))}</p>
         ) : null}
       </div>
+    </>
+  );
+  // While ordering, a card is not a link: a click there would open the Canvas mid-drag.
+  return sort ? (
+    <div {...sort.itemProps} className={`relative block cursor-grab select-none transition ${sort.dragging ? 'z-10 scale-[1.02] opacity-80' : ''}`}>
+      {body}
+    </div>
+  ) : (
+    <Link to={`/frames/${frame.id}`} className="group block">
+      {body}
     </Link>
   );
 }
@@ -441,27 +483,66 @@ function AddFrameDialog({ open, onClose: close }: { open: boolean; onClose: () =
 export function Frames() {
   const frames = useFrames();
   const [adding, setAdding] = useState(false);
+  const [sorting, setSorting] = useState(false);
   const { t, tn } = useI18n();
   const admin = useIsAdmin();
+  const qc = useQueryClient();
+  const saveOrder = useAction((ids: number[]) => api.put<Frame[]>('/api/frames/order', { ids }));
+  // Shown in the new order at once; the server's answer (or a failure) refreshes it.
+  const reorder = (list: Frame[]) => {
+    qc.setQueryData(['frames'], list);
+    saveOrder.mutate(list.map((f) => f.id));
+  };
+  const sortable = useSortable(frames.data ?? [], (f) => f.id, reorder);
+  const list = sorting ? sortable.list : (frames.data ?? []);
+  const canSort = admin && list.length > 1;
   return (
     <>
       <SectionTitle
         title={t('canvas.mine')}
         subtitle={frames.data ? tn('canvas.count', frames.data.length) : undefined}
         action={
-          admin && (
-            <Button variant="primary" icon={<Plus className="size-4" />} onClick={() => setAdding(true)}>
-              {t('canvas.add')}
+          admin &&
+          (sorting ? (
+            <Button variant="primary" icon={<Check className="size-4" />} onClick={() => setSorting(false)}>
+              {t('canvas.reorder_done')}
             </Button>
-          )
+          ) : (
+            <div className="flex flex-wrap gap-2">
+              {canSort && (
+                <Button icon={<ArrowUpDown className="size-4" />} onClick={() => setSorting(true)}>
+                  {t('canvas.reorder')}
+                </Button>
+              )}
+              <Button variant="primary" icon={<Plus className="size-4" />} onClick={() => setAdding(true)}>
+                {t('canvas.add')}
+              </Button>
+            </div>
+          ))
         }
       />
+      {sorting && <p className="-mt-2 mb-5 text-sm text-muted">{t('canvas.reorder_hint')}</p>}
       {frames.isLoading ? (
         <Spinner />
-      ) : frames.data?.length ? (
+      ) : list.length ? (
         <div className="grid grid-cols-1 gap-x-8 gap-y-10 sm:grid-cols-2 lg:grid-cols-3">
-          {frames.data.map((f) => (
-            <FrameCard key={f.id} frame={f} />
+          {list.map((f, i) => (
+            <FrameCard
+              key={f.id}
+              frame={f}
+              sort={
+                sorting && canSort
+                  ? {
+                      dragging: sortable.dragging === f.id,
+                      first: i === 0,
+                      last: i === list.length - 1,
+                      onEarlier: () => reorder(moved(list, i, i - 1)),
+                      onLater: () => reorder(moved(list, i, i + 1)),
+                      itemProps: sortable.itemProps(f.id),
+                    }
+                  : undefined
+              }
+            />
           ))}
         </div>
       ) : (

@@ -76,6 +76,7 @@ export const ca: Catalogue = {
   wake_unsupported: 'Aquest marc no es pot despertar des del Hub: es desperta tot sol segons la seva programació',
   unsupported_for_kind: 'Aquest tipus de marc no admet aquesta acció',
   unknown_kind: 'Tipus de marc desconegut',
+  canvas_order_invalid: 'L’ordre ha d’incloure cada Canvas una sola vegada',
   switchbot_not_configured: 'Falten el token, el secret o el dispositiu de SwitchBot',
   switchbot_album_full: 'L’àlbum del marc SwitchBot és ple i no s’ha pogut alliberar espai: esborra alguna foto des de l’app de SwitchBot',
   trmnl_mac_missing: 'Falta l’adreça MAC del dispositiu TRMNL',

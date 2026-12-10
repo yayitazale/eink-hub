@@ -76,6 +76,7 @@ export const gl: Catalogue = {
   wake_unsupported: 'Este marco non se pode espertar desde o Hub: esperta só segundo a súa programación',
   unsupported_for_kind: 'Este tipo de marco non admite esta acción',
   unknown_kind: 'Tipo de marco descoñecido',
+  canvas_order_invalid: 'A orde debe incluír cada Canvas unha soa vez',
   switchbot_not_configured: 'Faltan o token, o segredo ou o dispositivo de SwitchBot',
   switchbot_album_full: 'O álbum do marco SwitchBot está cheo e non se puido liberar espazo: borra algunha foto desde a app de SwitchBot',
   trmnl_mac_missing: 'Falta o enderezo MAC do dispositivo TRMNL',

@@ -76,6 +76,7 @@ export const it: Catalogue = {
   wake_unsupported: 'Questa cornice non può essere risvegliata dall’Hub: si risveglia da sola secondo la sua programmazione',
   unsupported_for_kind: 'Questo tipo di cornice non supporta questa azione',
   unknown_kind: 'Tipo di cornice sconosciuto',
+  canvas_order_invalid: 'L’ordine deve includere ogni Canvas una sola volta',
   switchbot_not_configured: 'Mancano il token, il secret o il dispositivo SwitchBot',
   switchbot_album_full: 'L’album della cornice SwitchBot è pieno e non è stato possibile liberare spazio: elimina qualche foto dall’app SwitchBot',
   trmnl_mac_missing: 'Manca l’indirizzo MAC del dispositivo TRMNL',

@@ -76,6 +76,7 @@ export const ja: Catalogue = {
   wake_unsupported: 'このフレームはHubから起動できません。自身のスケジュールに従って自動で起動します',
   unsupported_for_kind: 'この種類のフレームはこの操作に対応していません',
   unknown_kind: '不明なフレームの種類です',
+  canvas_order_invalid: '並び順にはすべての Canvas を一度ずつ含める必要があります',
   switchbot_not_configured: 'SwitchBotのトークン、シークレット、またはデバイスがありません',
   switchbot_album_full: 'SwitchBotフレームのアルバムがいっぱいで、空きを作れませんでした。SwitchBotアプリで写真を削除してください',
   trmnl_mac_missing: 'TRMNLデバイスのMACアドレスがありません',

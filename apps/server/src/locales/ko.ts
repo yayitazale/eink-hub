@@ -76,6 +76,7 @@ export const ko: Catalogue = {
   wake_unsupported: '이 프레임은 Hub에서 깨울 수 없습니다. 자체 일정에 따라 스스로 깨어납니다',
   unsupported_for_kind: '이 유형의 프레임은 이 동작을 지원하지 않습니다',
   unknown_kind: '알 수 없는 프레임 유형입니다',
+  canvas_order_invalid: '순서에는 모든 Canvas가 정확히 한 번씩 있어야 합니다',
   switchbot_not_configured: 'SwitchBot 토큰, 시크릿 또는 기기가 없습니다',
   switchbot_album_full: 'SwitchBot 액자의 앨범이 가득 차서 공간을 확보하지 못했습니다. SwitchBot 앱에서 사진을 삭제하세요',
   trmnl_mac_missing: 'TRMNL 기기의 MAC 주소가 없습니다',

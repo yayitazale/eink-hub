@@ -1,7 +1,7 @@
 import crypto from 'node:crypto';
 import type { FastifyInstance, FastifyRequest } from 'fastify';
-import { desc, eq } from 'drizzle-orm';
-import { schema, setSetting } from '../db/index.js';
+import { asc, desc, eq, sql } from 'drizzle-orm';
+import { schema, setSetting, type DB } from '../db/index.js';
 import { FRAME_COLORS, FRAME_STYLES, SECRET_CONFIG_KEYS, type DisplayOptions, type Frame, type FrameAppearance, type FrameConfig } from '../db/schema.js';
 import { bleStatus, normalizeMac } from '../device/ble.js';
 import { DeviceError, FrameClient, type DeviceInfo, type Playlist } from '../device/client.js';
@@ -22,6 +22,28 @@ import { parsePlace } from '../lib/location.js';
 import { recordServiceError } from '../lib/servicelog.js';
 import { PAIR_WINDOW_MS } from '../upstream/virtual.js';
 import { remakeForResize } from '../lib/weather/report.js';
+
+/** Every Canvas, in the order chosen in Mis Canvas › Ordenar. */
+export const listFrames = (db: DB) => db.select().from(schema.frames).orderBy(asc(schema.frames.position), asc(schema.frames.id)).all();
+
+/** The position a new Canvas gets: after all the others. */
+export const nextFramePosition = (db: DB) =>
+  db.select({ m: sql<number>`COALESCE(MAX(${schema.frames.position}), -1)` }).from(schema.frames).get()!.m + 1;
+
+/** Puts the Canvases in this order. It must name every Canvas once, so none is lost or doubled. */
+export function setFrameOrder(db: DB, ids: unknown) {
+  const existing = db.select({ id: schema.frames.id }).from(schema.frames).all().map((f) => f.id);
+  const valid =
+    Array.isArray(ids) &&
+    ids.every((id) => Number.isInteger(id)) &&
+    ids.length === existing.length &&
+    new Set(ids).size === ids.length &&
+    existing.every((id) => ids.includes(id));
+  if (!valid) throw new HttpError(400, 'canvas_order_invalid');
+  db.transaction((tx) => {
+    (ids as number[]).forEach((id, position) => tx.update(schema.frames).set({ position }).where(eq(schema.frames.id, id)).run());
+  });
+}
 
 export async function refreshFrame(ctx: Ctx, frame: Frame, timeoutMs = 5000) {
   const driver = driverFor(ctx.db, frame);
@@ -218,7 +240,7 @@ async function addOtherFrame(ctx: Ctx, req: FastifyRequest, b: AddFrameBody & { 
   }
   const orientation = parseOrientation(b.orientation);
   if (orientation) values.orientation = orientation;
-  const frame = db.insert(schema.frames).values(values).returning().get();
+  const frame = db.insert(schema.frames).values({ ...values, position: nextFramePosition(db) }).returning().get();
   req.log.info({ frame: frame.id, kind: frame.kind }, `${frame.kind} frame "${frame.name}" added`);
   return frame;
 }
@@ -240,6 +262,7 @@ async function addFrame(ctx: Ctx, req: FastifyRequest, host: string, name?: stri
       host,
       upstreamToken: newToken(),
       createdAt: Date.now(),
+      position: nextFramePosition(db),
       online: !!info,
       lastSeen: info ? Date.now() : null,
       ...(info ? infoToFrame(info) : {}),
@@ -261,7 +284,13 @@ export function frameRoutes(app: FastifyInstance, ctx: Ctx) {
   };
   const client = (id: number) => bloomin8(getFrame(db, id));
 
-  app.get('/api/frames', async () => db.select().from(schema.frames).all().map((f) => publicFrame(ctx, f)));
+  app.get('/api/frames', async () => listFrames(db).map((f) => publicFrame(ctx, f)));
+
+  // Mis Canvas › Ordenar: the whole list of ids, in the new order.
+  app.put<{ Body: { ids?: unknown } }>('/api/frames/order', async (req) => {
+    setFrameOrder(db, req.body?.ids);
+    return listFrames(db).map((f) => publicFrame(ctx, f));
+  });
 
   // SwitchBot: the account's Art Frames, to pick one when adding it.
   app.post<{ Body: { token?: string; secret?: string } }>('/api/switchbot/devices', async (req) => {

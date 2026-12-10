@@ -76,6 +76,7 @@ export const pt: Catalogue = {
   wake_unsupported: 'Esta moldura não pode ser acordada a partir do Hub: acorda sozinha segundo o seu agendamento',
   unsupported_for_kind: 'Este tipo de moldura não suporta esta ação',
   unknown_kind: 'Tipo de moldura desconhecido',
+  canvas_order_invalid: 'A ordem deve incluir cada Canvas uma única vez',
   switchbot_not_configured: 'Faltam o token, o segredo ou o dispositivo do SwitchBot',
   switchbot_album_full: 'O álbum da moldura SwitchBot está cheio e não foi possível libertar espaço: apague algumas fotos na app SwitchBot',
   trmnl_mac_missing: 'Falta o endereço MAC do dispositivo TRMNL',

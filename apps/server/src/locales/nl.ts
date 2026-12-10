@@ -76,6 +76,7 @@ export const nl: Catalogue = {
   wake_unsupported: 'Deze lijst kan niet vanuit de Hub wakker worden gemaakt: hij wordt zelf wakker volgens zijn eigen planning',
   unsupported_for_kind: 'Dit soort lijst ondersteunt dat niet',
   unknown_kind: 'Onbekend soort lijst',
+  canvas_order_invalid: 'De volgorde moet elk Canvas precies één keer bevatten',
   switchbot_not_configured: 'Het token, de secret of het apparaat van SwitchBot ontbreekt',
   switchbot_album_full: 'Het album van de SwitchBot-lijst is vol en er kon geen ruimte worden gemaakt: verwijder foto’s in de SwitchBot-app',
   trmnl_mac_missing: 'Het MAC-adres van het TRMNL-apparaat ontbreekt',

@@ -458,6 +458,7 @@ paths:
     get:
       tags: [Frames]
       summary: List frames
+      description: In the order set with `PUT /api/frames/order`.
       security: [{ session: [] }]
       responses:
         '200':
@@ -493,6 +494,28 @@ paths:
           content: { application/json: { schema: { $ref: '#/components/schemas/Frame' } } }
         '400': { description: Missing or invalid fields }
         '409': { description: Already added }
+  /api/frames/order:
+    put:
+      tags: [Frames]
+      summary: Reorder frames
+      description: Admins only. The order every list of frames follows. New frames go last.
+      security: [{ session: [] }]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [ids]
+              properties:
+                ids: { type: array, items: { type: integer }, description: Every frame id once, in the new order }
+      responses:
+        '200':
+          description: The frames, in the new order
+          content:
+            application/json:
+              schema: { type: array, items: { $ref: '#/components/schemas/Frame' } }
+        '400': { description: The ids leave out or repeat a frame }
   /api/frames/{id}/display:
     post:
       tags: [Frames]
