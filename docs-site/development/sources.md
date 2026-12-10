@@ -13,6 +13,7 @@ A **source** is a place pictures come from. Uploads, Immich, AI pictures and the
 | NASA picture of the day | no | yes |
 | Wikimedia Commons picture of the day | no | yes |
 | Unsplash | no | yes (a topic, a collection or a search) |
+| Google Photos | no | yes (a shared album, kept in step) |
 | Weather report | no | yes (a picture of the forecast) |
 
 A **collection** is what a Canvas shows, in two kinds: **hand-picked** (`manual`), with single pictures from any source mixed freely, and **automatic**, with exactly one source and its settings (the collection's `type` says which). Anything that can turn into pictures fits as a source: a calendar, a photo from an RSS feed, values from Home Assistant.
@@ -42,6 +43,7 @@ A source is a `Source`, defined in `apps/server/src/lib/sources/index.ts`. What 
 | NASA picture of the day (`lib/apod/source.ts`) | no | yes |
 | Wikimedia Commons picture of the day (`lib/commons/source.ts`) | no | yes |
 | Unsplash (`lib/unsplash/source.ts`) | no | yes |
+| Google Photos (`lib/gphotos/source.ts`) | no | yes |
 | Weather report (`lib/weather/source.ts`) | no | yes |
 
 `browse` is a `BrowseCapability`, two functions:
@@ -68,7 +70,7 @@ A source is a `Source`, defined in `apps/server/src/lib/sources/index.ts`. What 
 
 A Canvas change waits for `isDue` and `refresh` of a source that is not `generated` or `background` (a quick catch-up, such as Immich's). A source that makes pictures is never waited for: do the slow work in `pregenerate`, which runs in a job of its own.
 
-A collection's settings live in its `config` (JSON). A picture is saved with `saveLocalUpload` (which also takes its `title`, `description`, `credit` and date) and put in the collection with `addItems`, as `lib/ai/generate.ts`, `lib/apod/source.ts` and `lib/commons/source.ts` do; `prune` (`lib/collections.ts`) drops the old ones. The pictures in an automatic collection are never listed by the Uploads source.
+A collection's settings live in its `config` (JSON). A picture is saved with `saveLocalUpload` (which also takes its `title`, `description`, `credit` and date) and put in the collection with `addItems`, as `lib/ai/generate.ts`, `lib/apod/source.ts` and `lib/commons/source.ts` do; `prune` (`lib/collections.ts`) drops the old ones, and `dropItems` takes out given ones (as `lib/gphotos/source.ts` does for photos no longer in the album). The pictures in an automatic collection are never listed by the Uploads source.
 
 ## The API
 

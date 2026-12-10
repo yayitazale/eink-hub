@@ -880,4 +880,12 @@ export const ja: Catalogue = {
   'unsplash.key_removed': "キーを削除しました",
   'unsplash.key_remove': "キーを削除",
   'unsplash.key_ok': "キーは有効です",
+  'sources.card_gphotos': "リンクで共有したアルバムの写真を常に最新に",
+  'collectionType.gphotos': "Google フォトのアルバム",
+  'gphotos.default_name': "Google フォトのアルバム",
+  'gphotos.collection_edit': "Google フォトのアルバムの設定",
+  'gphotos.url': "共有アルバムのリンク",
+  'gphotos.url_hint': "Google フォトでアルバムを開き、「共有」をタップして、リンクを知っている全員が見られるリンクを作成し、ここに貼り付けてください（photos.app.goo.gl/…）。",
+  'gphotos.orientation_hint': "アルバムの横向きまたは縦向きの写真だけを使います。正方形の写真はどちらでも対象外です。変更すると、合わなくなった写真は外されます。",
+  'gphotos.notice': "Hub はアルバムの公開ページを 6 時間ごと、または「同期」を押したときに読み込みます。アルバムに追加された写真はダウンロードされ、外された写真はコレクションから削除されます。動画は対象外です。Google にはこのための API がないため、ページが変わると Hub が更新されるまで動かなくなることがあります。",
 };

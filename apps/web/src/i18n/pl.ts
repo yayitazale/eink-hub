@@ -904,4 +904,12 @@ export const pl: Catalogue = {
   'unsplash.key_removed': "Klucz usunięty",
   'unsplash.key_remove': "Usuń klucz",
   'unsplash.key_ok': "Klucz działa",
+  'sources.card_gphotos': "Zdjęcia z albumu udostępnionego linkiem, zawsze aktualne",
+  'collectionType.gphotos': "Album Zdjęć Google",
+  'gphotos.default_name': "Album Zdjęć Google",
+  'gphotos.collection_edit': "Ustawienia albumu Zdjęć Google",
+  'gphotos.url': "Link do udostępnionego albumu",
+  'gphotos.url_hint': "W Zdjęciach Google otwórz album, dotknij Udostępnij i utwórz link, który może zobaczyć każdy, kto go ma, a potem wklej go tutaj (photos.app.goo.gl/…).",
+  'gphotos.orientation_hint': "Tylko poziome albo pionowe zdjęcia z albumu. Kwadratowe są pomijane w obu przypadkach. Po zmianie usuwane są zdjęcia, które już nie pasują.",
+  'gphotos.notice': "Hub czyta publiczną stronę albumu co 6 godzin lub po naciśnięciu Synchronizuj: zdjęcia dodane do albumu są pobierane, a usunięte znikają z kolekcji. Filmy są pomijane. Google nie ma do tego API, więc zmiana jego strony może to zepsuć do czasu aktualizacji Huba.",
 };

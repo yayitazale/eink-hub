@@ -904,4 +904,12 @@ export const cs: Catalogue = {
   'unsplash.key_removed': "Klíč odebrán",
   'unsplash.key_remove': "Odebrat klíč",
   'unsplash.key_ok': "Klíč funguje",
+  'sources.card_gphotos': "Fotky z alba sdíleného odkazem, vždy aktuální",
+  'collectionType.gphotos': "Album Fotek Google",
+  'gphotos.default_name': "Album Fotek Google",
+  'gphotos.collection_edit': "Nastavení alba Fotek Google",
+  'gphotos.url': "Odkaz na sdílené album",
+  'gphotos.url_hint': "Ve Fotkách Google otevřete album, klepněte na Sdílet a vytvořte odkaz, který uvidí každý, kdo ho má; pak ho vložte sem (photos.app.goo.gl/…).",
+  'gphotos.orientation_hint': "Jen fotky alba na šířku nebo na výšku. Čtvercové fotky se vynechají v obou případech. Po změně se odeberou fotky, které už neodpovídají.",
+  'gphotos.notice': "Hub čte veřejnou stránku alba každých 6 hodin nebo po stisknutí Synchronizovat: fotky přidané do alba stáhne a odebrané z kolekce odstraní. Videa vynechává. Google pro to nemá API, takže změna jeho stránky může funkci přerušit, dokud se Hub neaktualizuje.",
 };

@@ -97,6 +97,8 @@ export const cs: Catalogue = {
   unsplash_topic_not_found: "API Unsplash nemá téma „{name}“. Zkus jiné téma nebo hledání",
   unsplash_no_photos: "Unsplash nemá žádné obrázky „{name}“ ve zvolené orientaci. Zkus jinou orientaci, jiné téma nebo hledání",
   unsplash_collection_not_found: "Unsplash nemá kolekci „{name}“",
+  gphotos_config_invalid: "Tento odkaz nevede na sdílené album Fotek Google (photos.app.goo.gl/… nebo photos.google.com/share/…)",
+  gphotos_no_photos: "Stránka sdíleného alba neobsahuje žádné fotky. Zkontrolujte, že je odkaz veřejný (kdokoli s odkazem) a album není prázdné; pokud ano, Google možná změnil svou stránku",
   commons_config_invalid: 'Neplatné nastavení kolekce obrázku dne Wikimedia Commons',
   weather_no_forecast: 'Služba počasí nemá předpověď pro tuto dobu',
   weather_unavailable: 'Počasí se nepodařilo zjistit',

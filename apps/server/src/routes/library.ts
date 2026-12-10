@@ -6,7 +6,7 @@ import { schema } from '../db/index.js';
 import { fitModes, locationModes, orderModes, type Assignment, type CollectionType, type DisplayOptions } from '../db/schema.js';
 import { fillOf, isCollectionType, showsNewest } from '../lib/sources/index.js';
 import { uploadsEnabled, uploadsOnly } from '../lib/sources/uploads.js';
-import { addItems, getCollection, manualCollection, refreshCount, syncCollection } from '../lib/collections.js';
+import { addItems, dropItems, getCollection, manualCollection, refreshCount, syncCollection } from '../lib/collections.js';
 import { HttpError, type Ctx } from '../lib/context.js';
 import { firstAssignment, getAssignmentById, getAssignments, getFrame } from '../lib/display.js';
 import { checkSchedule, overview } from '../lib/plan.js';
@@ -168,6 +168,19 @@ export function libraryRoutes(app: FastifyInstance, ctx: Ctx) {
     const id = +req.params.id;
     const type = db.select({ type: schema.collections.type }).from(schema.collections).where(eq(schema.collections.id, id)).get()?.type;
     db.delete(schema.assignments).where(eq(schema.assignments.collectionId, id)).run();
+    // The pictures an automatic collection downloaded belong to it: they leave the hub with it, unless
+    // another collection holds them or a Canvas shows them (else they would turn up among the uploads).
+    // Immich pictures are only references to Immich, and stay.
+    if (type && type !== 'manual') {
+      const members = db
+        .select({ img: schema.images })
+        .from(schema.collectionItems)
+        .innerJoin(schema.images, eq(schema.images.id, schema.collectionItems.imageId))
+        .where(and(eq(schema.collectionItems.collectionId, id), eq(schema.images.source, 'local')))
+        .all()
+        .map((r) => r.img);
+      await dropItems(db, id, members);
+    }
     db.delete(schema.collectionItems).where(eq(schema.collectionItems.collectionId, id)).run();
     db.delete(schema.collections).where(eq(schema.collections.id, id)).run();
     if (type) fillOf(type)?.forget?.(db, id);

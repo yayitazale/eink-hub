@@ -94,6 +94,8 @@ export const zh: Catalogue = {
   unsplash_topic_not_found: "Unsplash 的 API 中没有主题“{name}”。请换一个主题或改用搜索",
   unsplash_no_photos: "Unsplash 没有符合所选方向的“{name}”图片。请换一个方向、主题或改用搜索",
   unsplash_collection_not_found: "Unsplash 上没有合集“{name}”",
+  gphotos_config_invalid: "这个链接不是 Google 相册共享影集的链接（photos.app.goo.gl/… 或 photos.google.com/share/…）",
+  gphotos_no_photos: "共享影集页面上没有照片。请检查链接是否公开（知道链接的任何人）以及影集是否为空；如果都没问题，可能是 Google 修改了页面",
   commons_config_invalid: '维基共享资源每日图片合集的设置无效',
   weather_no_forecast: '天气服务没有该时间的预报',
   weather_unavailable: '无法获取天气',

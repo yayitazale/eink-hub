@@ -2,7 +2,7 @@ import { currentLang } from '../i18n';
 
 export type FitMode = 'cover' | 'contain' | 'blur';
 export type OrderMode = 'random' | 'sequential' | 'newest';
-export type CollectionType = 'manual' | 'immich_album' | 'immich_person' | 'immich_favorites' | 'immich_smart' | 'immich_memories' | 'ai' | 'apod' | 'commons' | 'unsplash' | 'weather';
+export type CollectionType = 'manual' | 'immich_album' | 'immich_person' | 'immich_favorites' | 'immich_smart' | 'immich_memories' | 'ai' | 'apod' | 'commons' | 'unsplash' | 'gphotos' | 'weather';
 
 export type Schedule =
   | { kind: 'interval'; hours: 1 | 3 | 6 | 12 }
@@ -110,7 +110,7 @@ export interface LogEntry {
   data?: Record<string, unknown>;
 }
 
-export type ServiceName = 'immich' | 'canvas' | 'switchbot' | 'ai' | 'weather' | 'apod' | 'commons' | 'unsplash';
+export type ServiceName = 'immich' | 'canvas' | 'switchbot' | 'ai' | 'weather' | 'apod' | 'commons' | 'unsplash' | 'gphotos';
 export type ServiceAction =
   | 'collection_sync'
   | 'ai_generation'
@@ -447,6 +447,13 @@ export interface UnsplashCollectionConfig {
   batch: number;
   /** How many to keep, newest first; 0 keeps them all. */
   keep: number;
+}
+
+/** A Google Photos collection: the photos of a shared album ("anyone with the link"), kept in step with it. */
+export interface GPhotosCollectionConfig {
+  url: string;
+  /** Only the album's wide or upright photos; `all` takes them all. */
+  orientation: 'all' | 'landscape' | 'portrait';
 }
 
 /** A Wikimedia Commons picture-of-the-day collection: today's picture or random days since 2016, and how many to keep (1–60). */

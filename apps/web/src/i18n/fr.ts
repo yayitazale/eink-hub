@@ -880,4 +880,12 @@ export const fr: Catalogue = {
   'unsplash.key_removed': "Clé supprimée",
   'unsplash.key_remove': "Supprimer la clé",
   'unsplash.key_ok': "La clé fonctionne",
+  'sources.card_gphotos': "Les photos d’un album partagé par lien, toujours à jour",
+  'collectionType.gphotos': "Album Google Photos",
+  'gphotos.default_name': "Album Google Photos",
+  'gphotos.collection_edit': "Réglages de l’album Google Photos",
+  'gphotos.url': "Lien de l’album partagé",
+  'gphotos.url_hint': "Dans Google Photos, ouvrez l’album, touchez Partager et créez un lien visible par toute personne qui l’a, puis collez-le ici (photos.app.goo.gl/…).",
+  'gphotos.orientation_hint': "Seulement les photos paysage ou portrait de l’album. Les photos carrées sont exclues dans les deux cas. En le changeant, les photos qui ne conviennent plus sont retirées.",
+  'gphotos.notice': "Le Hub lit la page publique de l’album toutes les 6 heures, ou quand vous touchez Synchroniser : les photos ajoutées à l’album sont téléchargées et celles qui en sont retirées quittent la collection. Les vidéos sont ignorées. Google n’a pas d’API pour cela : un changement de sa page peut l’empêcher de fonctionner jusqu’à la mise à jour du Hub.",
 };

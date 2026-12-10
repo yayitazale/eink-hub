@@ -97,6 +97,8 @@ export const pl: Catalogue = {
   unsplash_topic_not_found: "API Unsplash nie ma tematu „{name}”. Spróbuj innego tematu albo wyszukiwania",
   unsplash_no_photos: "Unsplash nie ma żadnych obrazów „{name}” w wybranej orientacji. Spróbuj innej orientacji, innego tematu albo wyszukiwania",
   unsplash_collection_not_found: "Unsplash nie ma kolekcji „{name}”",
+  gphotos_config_invalid: "Ten link nie prowadzi do udostępnionego albumu Zdjęć Google (photos.app.goo.gl/… lub photos.google.com/share/…)",
+  gphotos_no_photos: "Strona udostępnionego albumu nie zawiera zdjęć. Sprawdź, czy link jest publiczny (każdy, kto ma link) i czy album nie jest pusty; jeśli tak, Google mógł zmienić swoją stronę",
   commons_config_invalid: 'Nieprawidłowe ustawienia kolekcji zdjęcia dnia Wikimedia Commons',
   weather_no_forecast: 'Serwis pogodowy nie ma prognozy na ten czas',
   weather_unavailable: 'Nie udało się sprawdzić pogody',

@@ -880,4 +880,12 @@ export const eu: Messages = {
   'unsplash.key_removed': "Gakoa kenduta",
   'unsplash.key_remove': "Kendu gakoa",
   'unsplash.key_ok': "Gakoak funtzionatzen du",
+  'sources.card_gphotos': "Estekaz partekatzen duzun album baten argazkiak, beti eguneratuta",
+  'collectionType.gphotos': "Google Photos albuma",
+  'gphotos.default_name': "Google Photos albuma",
+  'gphotos.collection_edit': "Google Photos albumaren ezarpenak",
+  'gphotos.url': "Partekatutako albumaren esteka",
+  'gphotos.url_hint': "Google Photos-en, ireki albuma, sakatu Partekatu eta sortu esteka duen edonork ikus dezakeen esteka bat; ondoren itsatsi hemen (photos.app.goo.gl/…).",
+  'gphotos.orientation_hint': "Albumeko argazki horizontalak edo bertikalak bakarrik. Karratuak kanpoan geratzen dira bietako edozeinekin. Aldatzean, jada egokitzen ez diren argazkiak kentzen dira.",
+  'gphotos.notice': "Hub-ak albumaren orri publikoa irakurtzen du 6 orduro, edo Sinkronizatu sakatzen duzunean: albumera gehitutako argazkiak deskargatzen ditu eta kendutakoak bildumatik ateratzen ditu. Bideoak kanpoan uzten dira. Googlek ez du horretarako APIrik, beraz bere orrian aldaketa batek funtzionatzeari utzaraz diezaioke Hub-a eguneratu arte.",
 };

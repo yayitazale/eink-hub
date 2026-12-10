@@ -94,6 +94,8 @@ export const ko: Catalogue = {
   unsplash_topic_not_found: "Unsplash API에 “{name}” 주제가 없습니다. 다른 주제나 검색을 사용해 보세요",
   unsplash_no_photos: "선택한 방향의 “{name}” 이미지가 Unsplash에 없습니다. 다른 방향, 다른 주제 또는 검색을 사용해 보세요",
   unsplash_collection_not_found: "Unsplash에 “{name}” 컬렉션이 없습니다",
+  gphotos_config_invalid: "이 링크는 Google 포토 공유 앨범의 링크가 아닙니다 (photos.app.goo.gl/… 또는 photos.google.com/share/…)",
+  gphotos_no_photos: "공유 앨범 페이지에 사진이 없습니다. 링크가 공개(링크가 있는 모든 사용자)인지, 앨범이 비어 있지 않은지 확인하세요. 그래도 안 되면 Google이 페이지를 바꿨을 수 있습니다",
   commons_config_invalid: '위키미디어 공용 오늘의 사진 컬렉션 설정이 잘못되었습니다',
   weather_no_forecast: '날씨 서비스에 해당 시간의 예보가 없습니다',
   weather_unavailable: '날씨를 확인할 수 없습니다',

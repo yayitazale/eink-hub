@@ -879,6 +879,14 @@ export const es = {
   'unsplash.key_removed': "Clave quitada",
   'unsplash.key_remove': "Quitar clave",
   'unsplash.key_ok': "La clave funciona",
+  'sources.card_gphotos': "Las fotos de un álbum que compartes por enlace, siempre al día",
+  'collectionType.gphotos': "Álbum de Google Photos",
+  'gphotos.default_name': "Álbum de Google Photos",
+  'gphotos.collection_edit': "Ajustes del álbum de Google Photos",
+  'gphotos.url': "Enlace del álbum compartido",
+  'gphotos.url_hint': "En Google Photos, abre el álbum, pulsa Compartir y crea un enlace que pueda ver cualquiera que lo tenga; después pégalo aquí (photos.app.goo.gl/…).",
+  'gphotos.orientation_hint': "Solo las fotos horizontales o verticales del álbum. Las cuadradas quedan fuera con cualquiera de las dos. Al cambiarlo se quitan las fotos que ya no encajan.",
+  'gphotos.notice': "El Hub lee la página pública del álbum cada 6 horas, o cuando pulsas Sincronizar: descarga las fotos que se añaden al álbum y quita de la colección las que se sacan. Los vídeos se dejan fuera. Google no tiene una API para esto, así que un cambio en su página puede hacer que deje de funcionar hasta que se actualice el Hub.",
 };
 
 export type Messages = Record<keyof typeof es, string>;

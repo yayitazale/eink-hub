@@ -880,4 +880,12 @@ export const de: Catalogue = {
   'unsplash.key_removed': "Schlüssel entfernt",
   'unsplash.key_remove': "Schlüssel entfernen",
   'unsplash.key_ok': "Der Schlüssel funktioniert",
+  'sources.card_gphotos': "Die Fotos eines per Link geteilten Albums, immer aktuell",
+  'collectionType.gphotos': "Google-Fotos-Album",
+  'gphotos.default_name': "Google-Fotos-Album",
+  'gphotos.collection_edit': "Einstellungen des Google-Fotos-Albums",
+  'gphotos.url': "Link zum geteilten Album",
+  'gphotos.url_hint': "Öffne in Google Fotos das Album, tippe auf Teilen und erstelle einen Link, den jeder mit dem Link sehen kann; füge ihn dann hier ein (photos.app.goo.gl/…).",
+  'gphotos.orientation_hint': "Nur die Quer- oder Hochformatfotos des Albums. Quadratische Fotos fallen in beiden Fällen weg. Beim Ändern werden die Fotos entfernt, die nicht mehr passen.",
+  'gphotos.notice': "Der Hub liest die öffentliche Seite des Albums alle 6 Stunden oder wenn du auf Synchronisieren tippst: Neue Fotos im Album werden heruntergeladen, entfernte verlassen die Sammlung. Videos werden ausgelassen. Google bietet dafür keine API, daher kann eine Änderung an der Seite das bis zu einem Hub-Update stören.",
 };

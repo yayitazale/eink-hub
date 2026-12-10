@@ -94,6 +94,8 @@ export const de: Catalogue = {
   unsplash_topic_not_found: "Die Unsplash-API kennt das Thema „{name}“ nicht. Versuche ein anderes Thema oder eine Suche",
   unsplash_no_photos: "Unsplash hat keine Bilder zu „{name}“ in der gewählten Ausrichtung. Versuche eine andere Ausrichtung, ein anderes Thema oder eine Suche",
   unsplash_collection_not_found: "Unsplash hat keine Sammlung „{name}“",
+  gphotos_config_invalid: "Dieser Link gehört zu keinem geteilten Google-Fotos-Album (photos.app.goo.gl/… oder photos.google.com/share/…)",
+  gphotos_no_photos: "Die Seite des geteilten Albums enthält keine Fotos. Prüfe, ob der Link öffentlich ist (jeder mit dem Link) und das Album nicht leer ist; wenn ja, hat Google vielleicht seine Seite geändert",
   commons_config_invalid: 'Ungültige Einstellungen der Sammlung „Bild des Tages“ von Wikimedia Commons',
   weather_no_forecast: 'Der Wetterdienst hat keine Vorhersage für diesen Zeitpunkt',
   weather_unavailable: 'Das Wetter konnte nicht abgerufen werden',

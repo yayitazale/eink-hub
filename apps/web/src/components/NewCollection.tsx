@@ -1,6 +1,6 @@
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { ArrowLeft, CheckCheck, FolderPlus, Flower, ImagePlus, Images, Plug, Landmark, Sparkles, Telescope, CloudSun, Camera } from 'lucide-react';
+import { ArrowLeft, CheckCheck, FolderPlus, Flower, ImagePlus, Images, Plug, Landmark, Sparkles, Telescope, CloudSun, Camera, Album } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
 import { api, thumbUrl, type Collection, type Image, type SourceInfo } from '../lib/api';
 import { useI18n, type MsgKey } from '../i18n';
@@ -10,6 +10,7 @@ import { AiCollectionForm } from './AiCollection';
 import { ApodCollectionForm } from './ApodCollection';
 import { CommonsCollectionForm } from './CommonsCollection';
 import { UnsplashCollectionForm } from './UnsplashCollection';
+import { GooglePhotosCollectionForm } from './GooglePhotosCollection';
 import { WeatherReportForm } from './WeatherReport';
 import { ImmichSource, type Picking } from '../pages/Immich';
 import { UploadsSource } from '../pages/Uploads';
@@ -28,6 +29,7 @@ const cards: Record<string, { icon: ReactNode; title: MsgKey | null; name?: stri
   apod: { icon: <Telescope className="size-6" />, title: null, name: 'NASA APOD', hint: 'sources.card_apod', browse: false },
   commons: { icon: <Landmark className="size-6" />, title: null, name: 'Wikimedia Commons', hint: 'sources.card_commons', browse: false },
   unsplash: { icon: <Camera className="size-6" />, title: null, name: 'Unsplash', hint: 'sources.card_unsplash', browse: false },
+  gphotos: { icon: <Album className="size-6" />, title: null, name: 'Google Photos', hint: 'sources.card_gphotos', browse: false },
   weather: { icon: <CloudSun className="size-6" />, title: 'weather.report_title', hint: 'sources.card_weather', browse: false, wide: true },
 };
 
@@ -222,6 +224,7 @@ export function NewCollectionDialog({ open, onClose, onCreated }: { open: boolea
               {info.id === 'apod' && <ApodCollectionForm onSaved={done} />}
               {info.id === 'commons' && <CommonsCollectionForm onSaved={done} />}
               {info.id === 'unsplash' && (info.configured ? <UnsplashCollectionForm onSaved={done} /> : <NotConfigured name={nameOf('unsplash')} />)}
+              {info.id === 'gphotos' && <GooglePhotosCollectionForm onSaved={done} />}
             </div>
           )}
           {/* The photos are chosen: name the collection at the bottom of this same window. */}
