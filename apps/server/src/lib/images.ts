@@ -38,8 +38,11 @@ export interface PictureInfo {
   title?: string | null;
   description?: string | null;
   credit?: string | null;
-  /** When the picture is from (ms); defaults to the photo's own date, else now. */
-  takenAt?: number;
+  /**
+   * When the picture is from (ms); defaults to the photo's own date, else now. `null`: the source
+   * knows no date, so the photo's own date or none (a date label then shows nothing, not today).
+   */
+  takenAt?: number | null;
 }
 
 export async function saveLocalUpload(db: DB, buf: Buffer, originalName: string, info: PictureInfo = {}): Promise<Image> {
@@ -63,7 +66,7 @@ export async function saveLocalUpload(db: DB, buf: Buffer, originalName: string,
       originalName,
       width: meta.width,
       height: meta.height,
-      takenAt: info.takenAt ?? meta.takenAt ?? Date.now(),
+      takenAt: info.takenAt ?? meta.takenAt ?? (info.takenAt === null ? null : Date.now()),
       title: info.title || null,
       description: info.description || null,
       credit: info.credit || null,

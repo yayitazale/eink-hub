@@ -617,6 +617,7 @@ paths:
                   defaultFit: { $ref: '#/components/schemas/Fit' }
                   statsEnabled: { type: boolean }
                   apodApiKeySet: { type: boolean, description: A NASA API key of its own is saved for the picture of the day (else `DEMO_KEY`) }
+                  unsplashAccessKeySet: { type: boolean, description: An Unsplash Access Key is saved (Unsplash collections need one) }
     put:
       tags: [Settings]
       summary: Change hub settings
@@ -639,6 +640,7 @@ paths:
                   oneOf: [{ $ref: '#/components/schemas/Place' }, { type: 'null' }]
                 statsEnabled: { type: boolean }
                 apodApiKey: { type: string, description: NASA API key for the picture of the day. Empty keeps the saved one. }
+                unsplashAccessKey: { type: string, description: Unsplash Access Key. Empty keeps the saved one. }
       responses:
         '200': { $ref: '#/components/responses/Ok' }
 
@@ -650,6 +652,32 @@ paths:
       security: [{ session: [] }]
       responses:
         '200': { $ref: '#/components/responses/Ok' }
+
+  /api/settings/unsplash/key:
+    delete:
+      tags: [Settings]
+      summary: Forget the Unsplash Access Key
+      description: Admins only. Unsplash collections stop getting new photos until a key is saved again.
+      security: [{ session: [] }]
+      responses:
+        '200': { $ref: '#/components/responses/Ok' }
+
+  /api/settings/unsplash/test:
+    post:
+      tags: [Settings]
+      summary: Test an Unsplash Access Key
+      description: Admins only. Without `accessKey` it uses the saved one; 400 when there is none.
+      security: [{ session: [] }]
+      requestBody:
+        content:
+          application/json:
+            schema: { type: object, properties: { accessKey: { type: string } } }
+      responses:
+        '200':
+          description: '`ok: false` with `error` when Unsplash refused'
+          content:
+            application/json:
+              schema: { type: object, properties: { ok: { type: boolean }, error: { type: string }, detail: { type: string } } }
 
   /api/settings/immich:
     delete:
@@ -1712,7 +1740,7 @@ paths:
         `message` is in the request's language; `detail` is the service's technical text.
       security: [{ session: [] }]
       parameters:
-        - { name: service, in: query, schema: { type: string, enum: [immich, canvas, switchbot, ai, weather, apod, commons] } }
+        - { name: service, in: query, schema: { type: string, enum: [immich, canvas, switchbot, ai, weather, apod, commons, unsplash] } }
       responses:
         '200':
           description: Entries
@@ -1738,7 +1766,7 @@ paths:
         attach to a bug report. Takes the same filters as the page.
       security: [{ session: [] }]
       parameters:
-        - { name: service, in: query, schema: { type: string, enum: [immich, canvas, switchbot, ai, weather, apod, commons] } }
+        - { name: service, in: query, schema: { type: string, enum: [immich, canvas, switchbot, ai, weather, apod, commons, unsplash] } }
         - { name: frame, in: query, schema: { type: integer }, description: Only this frame's failures }
         - { name: q, in: query, schema: { type: string }, description: Text to look for }
       responses:
@@ -1934,7 +1962,7 @@ components:
             lastChange: { type: [integer, 'null'] }
     CollectionType:
       type: string
-      enum: [manual, immich_album, immich_person, immich_favorites, immich_smart, immich_memories, ai, apod, commons]
+      enum: [manual, immich_album, immich_person, immich_favorites, immich_smart, immich_memories, ai, apod, commons, unsplash]
     CollectionConfig:
       type: object
       description: 'What an Immich collection follows: `albumId`, `personIds`, or `query` for smart search.'
@@ -1957,10 +1985,10 @@ components:
       type: object
       properties:
         id: { type: integer }
-        service: { type: string, enum: [immich, canvas, switchbot, ai, weather, apod, commons] }
+        service: { type: string, enum: [immich, canvas, switchbot, ai, weather, apod, commons, unsplash] }
         action:
           type: string
-          enum: [collection_sync, ai_generation, ai_test, weather_test, weather_check, weather_preview, photo_label, schedule, pull, status, immich_test, request]
+          enum: [collection_sync, ai_generation, ai_test, weather_test, weather_check, weather_preview, photo_label, schedule, pull, status, immich_test, unsplash_test, request]
           description: What the hub was doing
         context: { type: [string, 'null'], description: 'For a request from the app: method and route' }
         frameId: { type: [integer, 'null'] }

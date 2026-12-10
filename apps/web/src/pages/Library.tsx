@@ -9,6 +9,7 @@ import { AddPhotosDialog, CopyToCollectionDialog, NewCollectionDialog } from '..
 import { AiCollectionDialog } from '../components/AiCollection';
 import { ApodCollectionDialog } from '../components/ApodCollection';
 import { CommonsCollectionDialog } from '../components/CommonsCollection';
+import { UnsplashCollectionDialog } from '../components/UnsplashCollection';
 import { WeatherReportDialog } from '../components/WeatherReport';
 import { PhotoGrid } from '../components/PhotoGrid';
 import { SendDialog } from '../components/SendDialog';
@@ -136,6 +137,7 @@ export function CollectionView({ collection, onBack, backLabel }: { collection: 
   const isAi = collection.type === 'ai';
   const isApod = collection.type === 'apod';
   const isCommons = collection.type === 'commons';
+  const isUnsplash = collection.type === 'unsplash';
   const isWeather = collection.type === 'weather';
   const [editing, setEditing] = useState(false);
   const [picking, setPicking] = useState(false);
@@ -229,7 +231,7 @@ export function CollectionView({ collection, onBack, backLabel }: { collection: 
                 <Button variant="primary" icon={<RefreshCw className="size-4" />} loading={sync.isPending} onClick={() => sync.mutate()}>
                   {t('library.sync')}
                 </Button>
-                {(isApod || isCommons) && (
+                {(isApod || isCommons || isUnsplash) && (
                   <Button icon={<Settings2 className="size-4" />} onClick={() => setEditing(true)}>
                     {t('apod.edit')}
                   </Button>
@@ -293,6 +295,7 @@ export function CollectionView({ collection, onBack, backLabel }: { collection: 
       {isAi && <AiCollectionDialog open={editing} onClose={() => setEditing(false)} collection={collection} />}
       {isApod && <ApodCollectionDialog open={editing} onClose={() => setEditing(false)} collection={collection} />}
       {isCommons && <CommonsCollectionDialog open={editing} onClose={() => setEditing(false)} collection={collection} />}
+      {isUnsplash && <UnsplashCollectionDialog open={editing} onClose={() => setEditing(false)} collection={collection} />}
     </div>
   );
 }

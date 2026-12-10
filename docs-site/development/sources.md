@@ -12,6 +12,7 @@ A **source** is a place pictures come from. Uploads, Immich, AI pictures and the
 | AI | no | yes |
 | NASA picture of the day | no | yes |
 | Wikimedia Commons picture of the day | no | yes |
+| Unsplash | no | yes (a topic, a collection or a search) |
 | Weather report | no | yes (a picture of the forecast) |
 
 A **collection** is what a Canvas shows, in two kinds: **hand-picked** (`manual`), with single pictures from any source mixed freely, and **automatic**, with exactly one source and its settings (the collection's `type` says which). Anything that can turn into pictures fits as a source: a calendar, a photo from an RSS feed, values from Home Assistant.
@@ -40,6 +41,7 @@ A source is a `Source`, defined in `apps/server/src/lib/sources/index.ts`. What 
 | AI (`lib/ai/source.ts`) | no | yes |
 | NASA picture of the day (`lib/apod/source.ts`) | no | yes |
 | Wikimedia Commons picture of the day (`lib/commons/source.ts`) | no | yes |
+| Unsplash (`lib/unsplash/source.ts`) | no | yes |
 | Weather report (`lib/weather/source.ts`) | no | yes |
 
 `browse` is a `BrowseCapability`, two functions:
