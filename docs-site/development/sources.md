@@ -105,10 +105,10 @@ Every picture can carry a caption, drawn in one place: `drawCaption` in `apps/se
 
 The layout follows from what is there:
 
-- With a title or a text, the caption is a **plate**: a card in the bottom-left corner, as wide as its text (at most the picture's width), with the title, the text, then the details and the credit in smaller type.
-- Otherwise it is the one-line **pill** in the bottom-left corner, with the details and the credit.
+- With a title or a text, the caption is a **plate**: the title, the text, then the details and the credit in smaller type, at most the picture's width.
+- Otherwise it is one line, the **pill**, with the details and the credit.
 
-Both layouts use the Canvas's label colours (`imaging/pill.ts`), including the automatic ones.
+Both sit in the bottom-left corner over the same veil (`drawCaption` in `imaging/caption.ts`), whose height follows the text, in the Canvas's label colour (`imaging/pill.ts`), including the automatic one.
 
 A source that knows about its pictures fills `title`, `description` and `credit` when it stores them. This is the case for the pictures of the day of NASA (`lib/apod/source.ts`), which come with an explanation and an author, and of Wikimedia Commons (`lib/commons/source.ts`), whose credit also names the licence, as the licences ask. Leave them `NULL` when the source has nothing. Only pictures that have one of these get the plate, and pictures without one keep their render hash.
 

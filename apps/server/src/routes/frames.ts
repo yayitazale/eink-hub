@@ -17,7 +17,7 @@ import { assignmentOptions, chooseNextImage, deliverQueued, displayImage, getAss
 import { wakeFrame, withWake } from '../lib/wake.js';
 import { nextRun, parseSchedule } from '../lib/schedule.js';
 import { requestLang, tr } from '../i18n.js';
-import { isDefaultPill, resolvePill, type PillStyle } from '../imaging/pill.js';
+import { isDefaultPill, resolvePill } from '../imaging/pill.js';
 import { parsePlace } from '../lib/location.js';
 import { recordServiceError } from '../lib/servicelog.js';
 import { PAIR_WINDOW_MS } from '../upstream/virtual.js';
@@ -357,9 +357,9 @@ export function frameRoutes(app: FastifyInstance, ctx: Ctx) {
           // A size set by hand is the user's: forget the one the last browser window reported.
           if (c.sizeMode === 'manual') patch.lastInfo = { ...(frame.lastInfo ?? {}), width: undefined, height: undefined };
         }
-        // Pill colours: only what differs from the defaults is kept; null or nothing goes back to them.
+        // Label colour: only what differs from the default is kept; null or nothing goes back to it.
         if (c.pill !== undefined) {
-          const p = resolvePill(c.pill as Partial<PillStyle> | null);
+          const p = resolvePill(c.pill as { bg?: unknown } | null);
           next.pill = isDefaultPill(p) ? undefined : p;
         }
         // Where this Canvas is; null goes back to the hub's location.

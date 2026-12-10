@@ -17,8 +17,8 @@ import { frameLocation, homeCountry } from './location.js';
 import { cleanWeatherLabel, weatherLabelText } from './weather/caption.js';
 import { recordServiceError } from './servicelog.js';
 
-// 2: text drawn in Manrope (was Inter).
-const RENDER_VERSION = 2;
+// 2: text drawn in Manrope (was Inter). 3: labels over a fading veil (was a solid pill or card).
+const RENDER_VERSION = 3;
 
 async function exists(p: string) {
   return fs.access(p).then(
