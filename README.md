@@ -1,5 +1,12 @@
 # <img src="docs-site/public/logo.png" alt="" width="40" align="absmiddle" /> E-Ink Hub
 
+[![CI](https://github.com/yayitazale/eink-hub/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/yayitazale/eink-hub/actions/workflows/ci.yml)
+[![Release](https://img.shields.io/github/v/release/yayitazale/eink-hub?sort=semver)](https://github.com/yayitazale/eink-hub/releases/latest)
+[![Docker image](https://img.shields.io/badge/ghcr.io-yayitazale%2Feink--hub-2496ED?logo=docker&logoColor=white)](https://github.com/yayitazale/eink-hub/pkgs/container/eink-hub)
+[![Docs](https://img.shields.io/badge/docs-yayitazale.github.io-0A7BBB?logo=readthedocs&logoColor=white)](https://yayitazale.github.io/eink-hub/)
+[![License: MIT](https://img.shields.io/github/license/yayitazale/eink-hub)](LICENSE)
+[![Last commit](https://img.shields.io/github/last-commit/yayitazale/eink-hub/main)](https://github.com/yayitazale/eink-hub/commits/main)
+
 Self-hosted control center for e-ink photo frames, with **Immich** integration. A single Docker container (Node + SQLite) with a mobile-friendly web UI.
 
 📖 **Documentation: https://yayitazale.github.io/eink-hub/**
@@ -12,7 +19,7 @@ Self-hosted control center for e-ink photo frames, with **Immich** integration. 
 | [Your own ESP32 / Raspberry Pi frame](https://yayitazale.github.io/eink-hub/diy/) | 🏠 Local | ✅ ⚠️ not tested |
 
 - Exact previews with smart crop, manual crop, border or blurred background
-- Hand-picked collections of single pictures (uploads, Immich), and automatic ones from one source (albums, people, favourites, smart search, "on this day")
+- Hand-picked collections of single pictures (uploads, Immich), and automatic ones from one source: Immich (albums, people, favourites, smart search, "on this day"), a shared Google Photos album, Unsplash, the NASA and Wikimedia Commons pictures of the day, AI images or a weather report
 - Several schedules per frame with active hours and a week view; battery-friendly pull mode; Bluetooth wake for BLOOMIN8
 - A label on photos with the date, the place (offline place lookup, nothing sent to outside services) and the weather
 - AI-generated collections (Gemini, OpenAI, ComfyUI or any OpenAI-compatible service) from a prompt or a news feed, with the date, time and weather in the prompt
