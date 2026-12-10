@@ -14,6 +14,7 @@ import { useIsAdmin, useMe } from '../lib/me';
 
 const IMMICH_PERMISSIONS_URL = 'https://yayitazale.github.io/eink-hub/guide/immich#api-key-permissions';
 const NASA_API_URL = 'https://api.nasa.gov/';
+const UNSPLASH_DEVELOPERS_URL = 'https://unsplash.com/developers';
 import { Button, Card, Field, SectionTitle, Segmented, Spinner, Toggle, cx, fieldWidth, inputClass, useConfirm, useToast } from '../components/ui';
 import { Select } from '../components/Select';
 import { ErrorDetail } from '../components/ErrorDetail';
@@ -288,6 +289,57 @@ function ApodSettings() {
   );
 }
 
+/** Settings → Photo sources → Unsplash: the Access Key that Unsplash collections need. */
+function UnsplashSettings() {
+  const { t } = useI18n();
+  const settings = useSettings();
+  const [key, setKey] = useState('');
+  const [test, setTest] = useState<{ ok: boolean; error?: string; detail?: string } | null>(null);
+  const keySet = !!settings.data?.unsplashAccessKeySet;
+  const save = useAction(() => api.put('/api/settings', { unsplashAccessKey: key }), { success: t('unsplash.key_saved'), invalidate: [['settings'], ['sources']] });
+  const runTest = useAction(() => api.post<{ ok: boolean; error?: string; detail?: string }>('/api/settings/unsplash/test', { accessKey: key || undefined }), { invalidate: [] });
+  const remove = useAction(() => api.del('/api/settings/unsplash/key'), { success: t('unsplash.key_removed'), invalidate: [['settings'], ['sources']] });
+  // The link sits wherever each language puts `{link}` in the sentence.
+  const [before, after = ''] = t('unsplash.settings_hint', { link: '\u0000' }).split('\u0000');
+  return (
+    <Card className="p-6">
+      <h2 className="text-lg font-bold">Unsplash</h2>
+      <p className="mt-1 text-sm text-muted">
+        {before}
+        <a href={UNSPLASH_DEVELOPERS_URL} target="_blank" rel="noreferrer" className="font-semibold underline hover:text-ink">
+          unsplash.com/developers
+        </a>
+        {after}
+      </p>
+      <div className="mt-5 space-y-4">
+        <Field label={t('unsplash.key')} hint={keySet ? t('settings.immich_key_set') : undefined}>
+          <input className={cx(inputClass, fieldWidth)} type="password" placeholder={keySet ? '••••••••' : ''} value={key} onChange={(e) => setKey(e.target.value)} />
+        </Field>
+        {test && (
+          <p className={`flex items-center gap-2 text-sm font-medium ${test.ok ? 'text-leaf' : 'text-red-600'}`}>
+            {test.ok ? <CheckCircle2 className="size-4 shrink-0" /> : <XCircle className="size-4 shrink-0" />}
+            <span className="min-w-0 [overflow-wrap:anywhere]">{test.ok ? t('unsplash.key_ok') : test.error}</span>
+          </p>
+        )}
+        {test && !test.ok && <ErrorDetail detail={test.detail} />}
+        <div className="flex flex-wrap gap-2">
+          <Button variant="primary" loading={save.isPending} disabled={!key.trim()} onClick={() => save.mutate(undefined, { onSuccess: () => setKey('') })}>
+            {t('common.save')}
+          </Button>
+          <Button loading={runTest.isPending} disabled={!key.trim() && !keySet} onClick={() => runTest.mutate(undefined, { onSuccess: setTest })}>
+            {t('settings.immich_test')}
+          </Button>
+          {keySet && (
+            <Button variant="danger" className="sm:ml-auto" loading={remove.isPending} onClick={() => remove.mutate(undefined, { onSuccess: () => setTest(null) })}>
+              {t('unsplash.key_remove')}
+            </Button>
+          )}
+        </div>
+      </div>
+    </Card>
+  );
+}
+
 function StatsSettings() {
   const { t } = useI18n();
   const settings = useSettings();
@@ -359,6 +411,7 @@ export function SettingsPage() {
           <ImmichSettings />
           <AiSettings />
           <ApodSettings />
+          <UnsplashSettings />
         </div>
       )}
       {tab === 'security' && accounts && (

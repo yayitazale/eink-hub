@@ -40,6 +40,7 @@ describe('dynamic sources', () => {
     expect([!!by('immich').browse, !!by('immich').fill]).toEqual([true, true]);
     expect([!!by('apod').browse, !!by('apod').fill]).toEqual([false, true]);
     expect([!!by('commons').browse, !!by('commons').fill]).toEqual([false, true]);
+    expect([!!by('unsplash').browse, !!by('unsplash').fill]).toEqual([false, true]);
     for (const s of sources()) expect(s.browse || s.fill, s.id).toBeTruthy();
   });
 
@@ -54,6 +55,7 @@ describe('dynamic sources', () => {
     expect(fillOf('immich_album')?.generated).toBeFalsy();
     expect(fillOf('apod')?.generated).toBeFalsy();
     expect(fillOf('commons')?.generated).toBeFalsy();
+    expect(fillOf('unsplash')?.generated).toBeFalsy();
   });
 });
 
@@ -85,7 +87,7 @@ describe('GET /api/sources', () => {
     try {
       const list = (await app.inject({ url: '/api/sources' })).json() as { id: string; capabilities: string[]; collectionTypes: string[]; configured: boolean }[];
       const by = Object.fromEntries(list.map((s) => [s.id, s]));
-      expect(list.map((s) => s.id)).toEqual(['uploads', 'immich', 'ai', 'apod', 'commons', 'weather']);
+      expect(list.map((s) => s.id)).toEqual(['uploads', 'immich', 'ai', 'apod', 'commons', 'unsplash', 'weather']);
       expect(by.uploads).toEqual({ id: 'uploads', capabilities: ['browse'], collectionTypes: [], configured: true });
       expect(by.immich.capabilities).toEqual(['browse', 'fill']);
       expect(by.immich.collectionTypes).toContain('immich_album');
@@ -95,6 +97,8 @@ describe('GET /api/sources', () => {
       expect(by.apod).toEqual({ id: 'apod', capabilities: ['fill'], collectionTypes: ['apod'], configured: true });
       // The feed needs no key.
       expect(by.commons).toEqual({ id: 'commons', capabilities: ['fill'], collectionTypes: ['commons'], configured: true });
+      // Not ready until an Access Key is saved.
+      expect(by.unsplash).toEqual({ id: 'unsplash', capabilities: ['fill'], collectionTypes: ['unsplash'], configured: false });
       expect(by.weather).toEqual({ id: 'weather', capabilities: ['fill'], collectionTypes: ['weather'], configured: true });
     } finally {
       await app.close();

@@ -7,6 +7,7 @@ import { commonsSource } from '../commons/source.js';
 import type { Ctx } from '../context.js';
 import { immichSource } from './immich.js';
 import { uploadsSource } from './uploads.js';
+import { unsplashSource } from '../unsplash/source.js';
 import { weatherSource } from '../weather/source.js';
 
 /**
@@ -83,7 +84,7 @@ export interface BrowseCapability {
 }
 
 /**
- * A source: a place pictures come from (Uploads, Immich, AI pictures, the pictures of the day of NASA and Wikimedia Commons). What it can do is a set of
+ * A source: a place pictures come from (Uploads, Immich, AI pictures, the pictures of the day of NASA and Wikimedia Commons, Unsplash). What it can do is a set of
  * optional capabilities, so a new source is one object that implements them plus one entry in
  * `sources` below. See docs-site/development/sources.md.
  *
@@ -104,7 +105,7 @@ export interface Source {
 }
 
 /** Every source the hub knows. Built on use, so the sources can import what they need. */
-export const sources = (): Source[] => [uploadsSource, immichSource, aiSource, apodSource, commonsSource, weatherSource];
+export const sources = (): Source[] => [uploadsSource, immichSource, aiSource, apodSource, commonsSource, unsplashSource, weatherSource];
 
 /** The collection types a source fills; none when it only browses. */
 export const typesOf = (s: Source): readonly CollectionType[] => s.fill?.types ?? [];

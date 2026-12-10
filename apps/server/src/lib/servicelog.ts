@@ -17,6 +17,7 @@ export type ServiceAction =
   | 'pull'
   | 'status'
   | 'immich_test'
+  | 'unsplash_test'
   | 'request';
 
 export interface ServiceErrorWhere {

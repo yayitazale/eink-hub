@@ -2,7 +2,7 @@ import { currentLang } from '../i18n';
 
 export type FitMode = 'cover' | 'contain' | 'blur';
 export type OrderMode = 'random' | 'sequential' | 'newest';
-export type CollectionType = 'manual' | 'immich_album' | 'immich_person' | 'immich_favorites' | 'immich_smart' | 'immich_memories' | 'ai' | 'apod' | 'commons' | 'weather';
+export type CollectionType = 'manual' | 'immich_album' | 'immich_person' | 'immich_favorites' | 'immich_smart' | 'immich_memories' | 'ai' | 'apod' | 'commons' | 'unsplash' | 'weather';
 
 export type Schedule =
   | { kind: 'interval'; hours: 1 | 3 | 6 | 12 }
@@ -110,7 +110,7 @@ export interface LogEntry {
   data?: Record<string, unknown>;
 }
 
-export type ServiceName = 'immich' | 'canvas' | 'switchbot' | 'ai' | 'weather' | 'apod' | 'commons';
+export type ServiceName = 'immich' | 'canvas' | 'switchbot' | 'ai' | 'weather' | 'apod' | 'commons' | 'unsplash';
 export type ServiceAction =
   | 'collection_sync'
   | 'ai_generation'
@@ -123,6 +123,7 @@ export type ServiceAction =
   | 'pull'
   | 'status'
   | 'immich_test'
+  | 'unsplash_test'
   | 'request';
 
 /** A failure of an outside service, repeats grouped (apps/server/src/lib/servicelog.ts). */
@@ -321,6 +322,8 @@ export interface Settings {
   aiProvider: string;
   /** A NASA API key of its own is saved for the picture of the day (else NASA's DEMO_KEY). */
   apodApiKeySet: boolean;
+  /** Whether an Unsplash Access Key is saved (needed for Unsplash collections). */
+  unsplashAccessKeySet: boolean;
 }
 
 export class ApiError extends Error {
@@ -431,6 +434,19 @@ export interface ApodCollectionConfig {
   keep: number;
   /** Today's picture only: on a video day, a random day of the archive instead of the last picture. */
   randomOnVideo: boolean;
+}
+
+/** An Unsplash collection: random photos of a topic, an Unsplash collection or a search, a new batch each day. */
+export interface UnsplashCollectionConfig {
+  mode: 'topic' | 'collection' | 'search';
+  /** The topic (slug or address), the collection (id or address) or the search words; may be empty for a search (any photo). */
+  value: string;
+  /** `any`: no filter. */
+  orientation: 'any' | 'landscape' | 'portrait';
+  /** Photos asked for each day (1–30, one request). */
+  batch: number;
+  /** How many to keep, newest first; 0 keeps them all. */
+  keep: number;
 }
 
 /** A Wikimedia Commons picture-of-the-day collection: today's picture or random days since 2016, and how many to keep (1–60). */
