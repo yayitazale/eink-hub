@@ -61,9 +61,17 @@ With **Weather** on, choose what it shows:
 
 Under the options the hub shows how the weather part would read right now. A picture keeps the weather of when it was made: a schedule that changes once a day shows that morning's forecast all day. If there is no location or the weather source does not answer, the picture goes out without the weather.
 
-### Label colours
+### Label colour
 
-The colours and the opacity of the label, and of the title and text card, are set per Canvas, under **Settings → Label colours**. It is white and solid by default; a see-through label can look slightly grainy on a colour e-ink panel. With **Automatic colours** the hub looks at the photo where the label goes and draws a light label over dark areas and a dark one over light areas, tinted with the photo's own tone (plain white or black on frames the hub dithers to a few colours). Text on pictures is drawn in the hub's own typeface, Manrope. Text on pictures is drawn in the hub's own typeface, Manrope.
+The label, and the title and text when a schedule shows them, sit in the bottom-left corner over a veil that darkens the bottom of the picture and fades out upwards. It is at 75% where the text is, and how far up it reaches follows the text: a one-line date takes a thin band, a title with a few lines of text more. On a colour e-ink panel the veil turns into a fine dot pattern, like the rest of the photo.
+
+Its colour is set per Canvas, under **Settings → Label colour**:
+
+- **Black** (the default): a dark veil with white text.
+- **White**: a light veil with dark text.
+- **Automatic**: the hub looks at the photo under the label. Over dark areas it draws a dark veil in the photo's own tone with light text, over bright ones (snow, sand, sky) a light veil with dark text. On frames the hub dithers to a few colours, plain black or white.
+
+Text on pictures is drawn in the hub's own typeface, Manrope.
 
 With **Place** on, **Leave out the home country** shows only the city for photos taken in the country of the Canvas's location. That is the hub's location from *Settings → Location*, or the Canvas's own one if you set it under the Canvas's *Settings → Location*.
 

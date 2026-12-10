@@ -38,7 +38,7 @@ export interface WeatherLabel {
 
 /** Per-kind settings that don't deserve a column. */
 export interface FrameConfig {
-  /** Colours and opacity of the date label drawn on pictures. Missing = the defaults. */
+  /** Colour of the veil behind the labels on pictures: "black", "white" or "auto". Missing = black. Older configs hold a "#rrggbb" plus text and opacity (see resolvePill). */
   pill?: { bg?: string; text?: string; opacity?: number };
   /** Where this Canvas is, when not where the hub is (lib/location.ts). Missing = the hub's location. */
   location?: Place;

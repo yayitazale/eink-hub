@@ -771,98 +771,69 @@ function FrameLookSettings({ frame }: { frame: Frame }) {
   );
 }
 
+type LabelColour = 'black' | 'white' | 'auto';
+const LABEL_COLOURS: LabelColour[] = ['black', 'white', 'auto'];
 /** Same as DEFAULT_PILL in apps/server/src/imaging/pill.ts: keep them in sync. */
-const PILL_DEFAULT = { bg: '#ffffff', text: '#1d1c1a', opacity: 100 };
+const LABEL_DEFAULT: LabelColour = 'black';
 
-/** Preview of automatic mode, as autoPill() in apps/server/src/imaging/pill.ts colours these two areas. */
-const PILL_AUTO_SAMPLES = [
-  { photo: '#2b4a73', bg: '#e9edf1', text: '#1c232c' },
-  { photo: '#e8c170', bg: '#3b311c', text: '#f8f6f1' },
+/** As resolvePill() in apps/server/src/imaging/pill.ts: an older "#rrggbb" counts as black or white. */
+function savedLabelColour(bg: string | undefined): LabelColour {
+  if (bg === 'black' || bg === 'white' || bg === 'auto') return bg;
+  if (!bg || !/^#[0-9a-f]{6}$/i.test(bg)) return LABEL_DEFAULT;
+  const n = parseInt(bg.slice(1), 16);
+  const lin = (c: number) => (c / 255 <= 0.04045 ? c / 255 / 12.92 : ((c / 255 + 0.055) / 1.055) ** 2.4);
+  return 0.2126 * lin((n >> 16) & 255) + 0.7152 * lin((n >> 8) & 255) + 0.0722 * lin(n & 255) < 0.18 ? 'black' : 'white';
+}
+
+/**
+ * The veil as the hub draws it: clear at the top, 75% at the bottom, eased. `rgb` is "r, g, b".
+ * Previews only; the hub sizes the band from the text.
+ */
+const veil = (rgb: string) =>
+  `linear-gradient(to bottom, rgba(${rgb},0) 0%, rgba(${rgb},0.11) 25%, rgba(${rgb},0.375) 50%, rgba(${rgb},0.64) 75%, rgba(${rgb},0.75) 100%)`;
+
+/** A dark photo and a bright one, with the veil each colour gives them (automatic as veilColours() picks it). */
+const LABEL_SAMPLES = [
+  { photo: 'linear-gradient(160deg, #3f6fa3 0%, #2b4a73 60%, #1c2f4a 100%)', veil: { black: '0, 0, 0', white: '255, 255, 255', auto: '22, 31, 48' } },
+  { photo: 'linear-gradient(160deg, #9cc3e8 0%, #e6eef6 55%, #ffffff 100%)', veil: { black: '0, 0, 0', white: '255, 255, 255', auto: '236, 240, 245' } },
 ];
+const sampleText = (colour: LabelColour, i: number) => (colour === 'white' || (colour === 'auto' && i === 1) ? '#1d1c1a' : '#ffffff');
 
-const withAlpha =(hex: string, percent: number) => {
-  const n = parseInt(hex.slice(1), 16);
-  return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${percent / 100})`;
-};
-
-/** Colours and see-through-ness of the date label drawn on this Canvas's pictures. */
+/** Colour of the veil behind the labels drawn on this Canvas's pictures. */
 function PillSettings({ frame }: { frame: Frame }) {
   const { t } = useI18n();
-  const saved = frame.config.pill;
-  const savedAuto = saved?.bg === 'auto';
-  // In automatic mode the hub picks the colours per picture; the pickers keep the last manual ones.
-  const [auto, setAuto] = useState(savedAuto);
-  const [bg, setBg] = useState(!savedAuto && saved?.bg ? saved.bg : PILL_DEFAULT.bg);
-  const [text, setText] = useState(saved?.text ?? PILL_DEFAULT.text);
-  const [opacity, setOpacity] = useState(saved?.opacity ?? PILL_DEFAULT.opacity);
+  const saved = savedLabelColour(frame.config.pill?.bg);
+  const [colour, setColour] = useState<LabelColour>(saved);
   // Follow what is saved when it changes elsewhere (another tab, a refetch after saving).
-  useEffect(() => {
-    setAuto(savedAuto);
-    if (!savedAuto) setBg(saved?.bg ?? PILL_DEFAULT.bg);
-    setText(saved?.text ?? PILL_DEFAULT.text);
-    setOpacity(saved?.opacity ?? PILL_DEFAULT.opacity);
-  }, [savedAuto, saved?.bg, saved?.text, saved?.opacity]);
-  const save = useAction(() => api.patch(`/api/frames/${frame.id}`, { config: { pill: { bg: auto ? 'auto' : bg, text, opacity } } }), { success: t('common.saved') });
-  const reset = useAction(
-    async () => {
-      await api.patch(`/api/frames/${frame.id}`, { config: { pill: null } });
-      setAuto(false);
-      setBg(PILL_DEFAULT.bg);
-      setText(PILL_DEFAULT.text);
-      setOpacity(PILL_DEFAULT.opacity);
-    },
-    { success: t('common.saved') },
-  );
-  const swatch = 'h-10 w-16 cursor-pointer rounded-xl border border-line bg-transparent p-1';
+  useEffect(() => setColour(saved), [saved]);
+  const save = useAction(() => api.patch(`/api/frames/${frame.id}`, { config: { pill: colour === LABEL_DEFAULT ? null : { bg: colour } } }), {
+    success: t('common.saved'),
+  });
 
   return (
     <div className="border-t border-line pt-6">
       <h4 className="mb-1 font-bold">{t('canvasSettings.pill_title')}</h4>
       <p className="mb-4 text-xs text-muted">{t('canvasSettings.pill_hint')}</p>
-      <div className="mb-4">
-        <Toggle label={t('canvasSettings.pill_auto')} hint={t('canvasSettings.pill_auto_hint')} checked={auto} onChange={setAuto} />
-      </div>
       <div className="grid gap-6 sm:grid-cols-[1fr_220px]">
-        <div className="space-y-4">
-          <div className={cx('flex flex-wrap gap-6', auto && 'pointer-events-none opacity-40')} aria-disabled={auto}>
-            <Field label={t('canvasSettings.pill_bg')}>
-              <input type="color" className={swatch} value={bg} disabled={auto} onChange={(e) => setBg(e.target.value)} />
-            </Field>
-            <Field label={t('canvasSettings.pill_text')}>
-              <input type="color" className={swatch} value={text} disabled={auto} onChange={(e) => setText(e.target.value)} />
-            </Field>
-          </div>
-          <Field label={`${t('canvasSettings.pill_opacity')}: ${opacity}%`}>
-            <input type="range" className="w-full max-w-xs accent-accent" min={10} max={100} step={1} value={opacity} onChange={(e) => setOpacity(Number(e.target.value))} />
-          </Field>
+        <div className="space-y-2">
+          <Segmented fill value={colour} onChange={setColour} options={LABEL_COLOURS.map((c) => ({ value: c, label: t(`canvasSettings.pill_${c}`) }))} />
+          <p className="text-xs text-muted">{t(`canvasSettings.pill_${colour}_hint`)}</p>
         </div>
-        {auto ? (
-          // What automatic does: a light chip over the dark half of a picture, a dark one over the light half.
-          <div className="grid h-28 grid-rows-2 overflow-hidden rounded-2xl">
-            {PILL_AUTO_SAMPLES.map((s) => (
-              <div key={s.photo} className="flex items-center px-3" style={{ background: s.photo }}>
-                <span className="whitespace-nowrap rounded-full px-3 py-1 text-xs font-semibold" style={{ background: withAlpha(s.bg, opacity), color: s.text }}>
-                  {t('canvasSettings.pill_sample')}
-                </span>
-              </div>
-            ))}
-          </div>
-        ) : (
-          <div className="flex h-28 items-end rounded-2xl p-3" style={{ background: 'linear-gradient(135deg, #3f6fa3 0%, #7fb069 55%, #e8c170 100%)' }}>
-            <span className="rounded-full px-4 py-1.5 text-sm font-semibold" style={{ background: withAlpha(bg, opacity), color: text }}>
-              {t('canvasSettings.pill_sample')}
-            </span>
-          </div>
-        )}
+        {/* A dark photo and a bright one: automatic answers each differently. */}
+        <div className="grid h-28 grid-cols-2 overflow-hidden rounded-2xl">
+          {LABEL_SAMPLES.map((s, i) => (
+            <div key={i} className="relative flex items-end" style={{ background: s.photo }}>
+              <div className="absolute inset-x-0 bottom-0 h-3/5" style={{ background: veil(s.veil[colour]) }} />
+              <span className="relative px-2.5 pb-2 text-xs font-semibold whitespace-nowrap" style={{ color: sampleText(colour, i) }}>
+                {t('canvasSettings.pill_sample')}
+              </span>
+            </div>
+          ))}
+        </div>
       </div>
-      <div className="mt-4 flex gap-2">
-        <Button loading={save.isPending} onClick={() => save.mutate()}>
-          {t('common.save')}
-        </Button>
-        <Button variant="secondary" loading={reset.isPending} onClick={() => reset.mutate()}>
-          {t('canvasSettings.pill_reset')}
-        </Button>
-      </div>
+      <Button className="mt-4" loading={save.isPending} onClick={() => save.mutate()}>
+        {t('common.save')}
+      </Button>
     </div>
   );
 }
