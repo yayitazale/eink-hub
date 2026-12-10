@@ -874,7 +874,7 @@ export const eu: Messages = {
   'unsplash.batch': "Argazkiak egunero",
   'unsplash.batch_hint': "Egunero ausazko hainbeste argazki gehitzen dira (1etik 30era), Unsplash-i eskaera bakar batean.",
   'unsplash.plate_hint': "Argazki bakoitzak bere deskribapena, non egin zen eta argazkilaria dakartza; Unsplash-ek argazkilaria aipatzeko eskatzen du. Canvasean ikusteko, aktibatu «Izenburua eta testua» irudi bat Canvasera bidaltzean edo bilduma honen programazio bat sortzean.",
-  'unsplash.settings_hint': "Unsplash-eko bildumek sarbide-gako bat (Access Key) behar dute. Sortu doako aplikazio bat {link} helbidean eta itsatsi hemen bere Access Key-a. Demo aplikazio batek orduko 50 eskaera ditu, nahikoa egunean sorta baterako.",
+  'unsplash.settings_hint': "Unsplash-eko bildumek sarbide-gako bat (Access Key) behar dute. Sortu aplikazio bat {link} helbidean eta itsatsi hemen bere Access Key-a. Demo aplikazio batek orduko 50 eskaera ditu, nahikoa egunean sorta baterako.",
   'unsplash.key': "Sarbide-gakoa (Access Key)",
   'unsplash.key_saved': "Gakoa gordeta",
   'unsplash.key_removed': "Gakoa kenduta",

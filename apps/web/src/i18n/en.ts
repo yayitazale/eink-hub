@@ -874,7 +874,7 @@ export const en: Messages = {
   'unsplash.batch': "Photos each day",
   'unsplash.batch_hint': "Every day this many random photos are added (1 to 30), in a single request to Unsplash.",
   'unsplash.plate_hint': "Each photo comes with its description, where it was taken and its photographer, whom Unsplash asks to credit. To see them on the Canvas, turn on “Title and text” when you send a picture to the Canvas or create a schedule for this collection.",
-  'unsplash.settings_hint': "Unsplash collections need an Access Key. Create a free app at {link} and paste its Access Key here. A demo app allows 50 requests an hour, plenty for a batch a day.",
+  'unsplash.settings_hint': "Unsplash collections need an Access Key. Create an app at {link} and paste its Access Key here. A demo app allows 50 requests an hour, plenty for a batch a day.",
   'unsplash.key': "Access Key",
   'unsplash.key_saved': "Key saved",
   'unsplash.key_removed': "Key removed",

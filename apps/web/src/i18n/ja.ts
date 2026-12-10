@@ -874,7 +874,7 @@ export const ja: Catalogue = {
   'unsplash.batch': "1日の枚数",
   'unsplash.batch_hint': "毎日この枚数（1〜30）のランダムな写真を、Unsplash への1回のリクエストで追加します。",
   'unsplash.plate_hint': "各写真には説明、撮影場所、写真家が付いています。Unsplash は写真家の表記を求めています。Canvas に表示するには、Canvas に画像を送るとき、またはこのコレクションのスケジュールを作るときに「タイトルとテキスト」をオンにしてください。",
-  'unsplash.settings_hint': "Unsplash コレクションにはアクセスキー（Access Key）が必要です。{link} で無料のアプリを作成し、その Access Key をここに貼り付けてください。デモアプリは1時間に50リクエストまで使え、1日1セットには十分です。",
+  'unsplash.settings_hint': "Unsplash コレクションにはアクセスキー（Access Key）が必要です。{link} でアプリを作成し、その Access Key をここに貼り付けてください。デモアプリは1時間に50リクエストまで使え、1日1セットには十分です。",
   'unsplash.key': "アクセスキー（Access Key）",
   'unsplash.key_saved': "キーを保存しました",
   'unsplash.key_removed': "キーを削除しました",

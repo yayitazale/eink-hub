@@ -874,7 +874,7 @@ export const pt: Catalogue = {
   'unsplash.batch': "Fotos por dia",
   'unsplash.batch_hint': "Todos os dias são adicionadas estas fotos ao acaso (de 1 a 30), num único pedido ao Unsplash.",
   'unsplash.plate_hint': "Cada foto traz a sua descrição, onde foi tirada e o seu fotógrafo, que o Unsplash pede para mencionar. Para os ver no Canvas, ativa «Título e texto» ao enviar uma imagem para o Canvas ou ao criar um agendamento com esta coleção.",
-  'unsplash.settings_hint': "As coleções do Unsplash precisam de uma chave de acesso (Access Key). Cria uma app gratuita em {link} e cola aqui a sua Access Key. Uma app de demonstração permite 50 pedidos por hora, mais do que suficiente para um lote por dia.",
+  'unsplash.settings_hint': "As coleções do Unsplash precisam de uma chave de acesso (Access Key). Cria uma app em {link} e cola aqui a sua Access Key. Uma app de demonstração permite 50 pedidos por hora, mais do que suficiente para um lote por dia.",
   'unsplash.key': "Chave de acesso (Access Key)",
   'unsplash.key_saved': "Chave guardada",
   'unsplash.key_removed': "Chave removida",
