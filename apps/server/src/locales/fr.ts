@@ -76,6 +76,7 @@ export const fr: Catalogue = {
   wake_unsupported: 'Ce cadre ne peut pas être réveillé depuis le Hub : il se réveille tout seul selon son planning',
   unsupported_for_kind: 'Ce type de cadre ne prend pas en charge cette action',
   unknown_kind: 'Type de cadre inconnu',
+  canvas_order_invalid: 'L’ordre doit contenir chaque Canvas une seule fois',
   switchbot_not_configured: 'Le token, le secret ou l’appareil SwitchBot est manquant',
   switchbot_album_full: 'L’album du cadre SwitchBot est plein et aucune place n’a pu être libérée : supprimez des photos dans l’app SwitchBot',
   trmnl_mac_missing: 'L’adresse MAC de l’appareil TRMNL est manquante',

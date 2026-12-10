@@ -296,6 +296,11 @@ export const migrations: string[] = [
   WHERE source = 'local' AND taken_at IS NOT NULL AND abs(taken_at - created_at) < 1000
     AND coalesce(original_name, '') NOT GLOB 'ai-*' AND coalesce(original_name, '') NOT GLOB 'weather-*';
   `,
+  // v20: Canvases can be put in any order (Mis Canvas › Ordenar). They start in the order they were added.
+  `
+  ALTER TABLE frames ADD COLUMN position INTEGER NOT NULL DEFAULT 0;
+  UPDATE frames SET position = id;
+  `,
 ];
 
 function migrate(sqlite: Database.Database) {

@@ -76,6 +76,7 @@ export const de: Catalogue = {
   wake_unsupported: 'Dieser Rahmen kann nicht vom Hub aufgeweckt werden: Er wacht nach seinem eigenen Zeitplan auf',
   unsupported_for_kind: 'Diese Art von Rahmen unterstützt das nicht',
   unknown_kind: 'Unbekannte Rahmenart',
+  canvas_order_invalid: 'Die Reihenfolge muss jedes Canvas genau einmal enthalten',
   switchbot_not_configured: 'Token, Secret oder Gerät von SwitchBot fehlen',
   switchbot_album_full: 'Das Album des SwitchBot-Rahmens ist voll und es konnte kein Platz geschaffen werden: Lösche Fotos in der SwitchBot-App',
   trmnl_mac_missing: 'Die MAC-Adresse des TRMNL-Geräts fehlt',

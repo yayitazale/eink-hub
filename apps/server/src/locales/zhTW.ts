@@ -76,6 +76,7 @@ export const zhTW: Catalogue = {
   wake_unsupported: '此相框無法從 Hub 喚醒：它會依自己的排程自行喚醒',
   unsupported_for_kind: '此類型的相框不支援該操作',
   unknown_kind: '未知的相框類型',
+  canvas_order_invalid: '順序必須恰好包含每個 Canvas 一次',
   switchbot_not_configured: '缺少 SwitchBot 的權杖、密鑰或裝置',
   switchbot_album_full: 'SwitchBot 相框的相簿已滿，且無法騰出空間：請在 SwitchBot App 中刪除一些照片',
   trmnl_mac_missing: '缺少 TRMNL 裝置的 MAC 位址',

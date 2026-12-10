@@ -118,6 +118,8 @@ export const frames = sqliteTable('frames', {
   /** Screen diagonal in inches, set by hand. Null = inferred from model/resolution (device/sizes). */
   diagonal: real('diagonal'),
   appearance: text('appearance', { mode: 'json' }).$type<FrameAppearance>().notNull().default({}),
+  /** Where it goes in every list of Canvases, lowest first (set by hand; new ones go last). */
+  position: integer('position').notNull().default(0),
 });
 
 export const images = sqliteTable('images', {

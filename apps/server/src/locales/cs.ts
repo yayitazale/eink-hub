@@ -79,6 +79,7 @@ export const cs: Catalogue = {
   wake_unsupported: 'Tento rámeček nelze z Hubu probudit: probouzí se sám podle vlastního plánu',
   unsupported_for_kind: 'Tento druh rámečku tuto akci nepodporuje',
   unknown_kind: 'Neznámý druh rámečku',
+  canvas_order_invalid: 'Pořadí musí obsahovat každý Canvas právě jednou',
   switchbot_not_configured: 'Chybí token, secret nebo zařízení SwitchBot',
   switchbot_album_full: 'Album rámečku SwitchBot je plné a nepodařilo se uvolnit místo: smažte některé fotky v aplikaci SwitchBot',
   trmnl_mac_missing: 'Chybí adresa MAC zařízení TRMNL',

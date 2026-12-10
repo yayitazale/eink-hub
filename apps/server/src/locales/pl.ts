@@ -79,6 +79,7 @@ export const pl: Catalogue = {
   wake_unsupported: 'Tej ramki nie można obudzić z Huba: budzi się sama według własnego harmonogramu',
   unsupported_for_kind: 'Ten rodzaj ramki nie obsługuje tej akcji',
   unknown_kind: 'Nieznany rodzaj ramki',
+  canvas_order_invalid: 'Kolejność musi zawierać każdy Canvas dokładnie raz',
   switchbot_not_configured: 'Brakuje tokena, secretu lub urządzenia SwitchBot',
   switchbot_album_full: 'Album ramki SwitchBot jest pełny i nie udało się zwolnić miejsca: usuń kilka zdjęć w aplikacji SwitchBot',
   trmnl_mac_missing: 'Brakuje adresu MAC urządzenia TRMNL',
