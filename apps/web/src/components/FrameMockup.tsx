@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react';
 import { ImageOff } from 'lucide-react';
-import { renderUrl, thumbUrl, type Frame, type FrameAppearance, type FrameColor } from '../lib/api';
+import { renderUrl, thumbUrl, welcomeUrl, type Frame, type FrameAppearance, type FrameColor } from '../lib/api';
 import { frameGeometry, withDefaults } from '../lib/frameGeometry';
 import { cx } from './ui';
 
@@ -44,6 +44,9 @@ export function FrameMockup({
 }: {
   frame: Pick<Frame, 'orientation' | 'currentRender' | 'currentImageId' | 'width' | 'height'> & {
     kind?: Frame['kind'];
+    /** With these, a Canvas that has shown nothing yet shows the welcome picture it will get. */
+    id?: number;
+    name?: string;
     rotate?: number;
     diagonal?: number | null;
     appearance?: FrameAppearance;
@@ -58,15 +61,15 @@ export function FrameMockup({
   const landscape = frame.orientation === 'landscape';
   // BLOOMIN8 renders are stored portrait; for landscape ones show the un-rotated thumbnail instead.
   const rotated = landscape && (frame.kind ?? 'bloomin8') === 'bloomin8';
-  const image =
-    src ??
-    (frame.currentRender && !rotated
-      ? renderUrl(frame.currentRender)
-      : frame.currentImageId
-        ? thumbUrl(frame.currentImageId)
-        : null);
+  // Nothing shown yet (added by hand, never connected): the welcome picture it will get first.
+  const render = frame.currentRender
+    ? renderUrl(frame.currentRender)
+    : !frame.currentImageId && frame.id != null && frame.name != null
+      ? welcomeUrl({ ...frame, id: frame.id, name: frame.name })
+      : null;
+  const image = src ?? (render && !rotated ? render : frame.currentImageId ? thumbUrl(frame.currentImageId) : null);
   // No photo behind it (the welcome picture): turn the stored portrait render back upright.
-  const turned = !image && rotated && frame.currentRender ? renderUrl(frame.currentRender) : null;
+  const turned = !image && rotated ? render : null;
   const long = Math.max(frame.width, frame.height);
   const short = Math.min(frame.width, frame.height);
   const look = withDefaults(override ?? frame.appearance);

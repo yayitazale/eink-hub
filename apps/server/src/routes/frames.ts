@@ -13,7 +13,8 @@ import { diagonalFromPart, frameDiagonal, reportedResolution, resolutionForDiago
 import { HttpError, detectLocalUrl, localUrlSetting, qrUrl, type Ctx } from '../lib/context.js';
 import { prepareCollection } from '../lib/collections.js';
 import { ownImageIds } from '../lib/images.js';
-import { assignmentOptions, chooseNextImage, deliverQueued, displayImage, getAssignment, getAssignments, getFrame, markOnline, pushWelcome, requeueWelcome } from '../lib/display.js';
+import { assignmentOptions, chooseNextImage, deliverQueued, displayImage, getAssignment, getAssignments, getFrame, markOnline, pushWelcome, renderWelcomeFor, requeueWelcome } from '../lib/display.js';
+import { formatMime } from '../imaging/pipeline.js';
 import { wakeFrame, withWake } from '../lib/wake.js';
 import { nextRun, parseSchedule } from '../lib/schedule.js';
 import { requestLang, tr } from '../i18n.js';
@@ -386,6 +387,20 @@ export function frameRoutes(app: FastifyInstance, ctx: Ctx) {
   );
 
   app.get<{ Params: { id: string } }>('/api/frames/:id', async (req) => publicFrame(ctx, getFrame(db, +req.params.id)));
+
+  /**
+   * The welcome picture (logo, name, QR to the hub), for the UI to show on a Canvas that has
+   * shown nothing yet, such as one added by hand that has not connected. `w`/`h` draw it for an
+   * unsaved size (the settings preview). Nothing on the Canvas changes.
+   */
+  app.get<{ Params: { id: string }; Querystring: { w?: string; h?: string } }>('/api/frames/:id/welcome', async (req, reply) => {
+    const frame = getFrame(db, +req.params.id);
+    const w = Math.round(Number(req.query.w));
+    const h = Math.round(Number(req.query.h));
+    const sized = w >= 100 && h >= 100 && w <= 4096 && h <= 4096 ? { ...frame, width: w, height: h } : frame;
+    const r = await renderWelcomeFor(db, sized, qrUrl(db, req));
+    return reply.header('content-type', formatMime(r.ext)).header('cache-control', 'private, max-age=3600').send(r.buf);
+  });
 
   app.patch<{
     Params: { id: string };
