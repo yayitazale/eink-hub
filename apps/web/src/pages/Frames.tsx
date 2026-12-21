@@ -303,11 +303,12 @@ function AddFrameDialog({ open, onClose: close }: { open: boolean; onClose: () =
   };
   const [brand, setBrandState] = useState<FrameKind>('bloomin8');
   // Asked up front so the welcome picture comes out the right way. BLOOMIN8s usually hang
-  // portrait; SwitchBot and TRMNL panels are landscape. DIY frames take it from their size.
+  // portrait; SwitchBot and TRMNL panels and Virtual screens (a TV, a monitor) are landscape.
+  // DIY frames take it from their size.
   const [orientation, setOrientation] = useState<Orientation>('portrait');
   const setBrand = (b: FrameKind) => {
     setBrandState(b);
-    setOrientation(b === 'switchbot' || b === 'trmnl' ? 'landscape' : 'portrait');
+    setOrientation(b === 'switchbot' || b === 'trmnl' || b === 'virtual' ? 'landscape' : 'portrait');
   };
   // A Canvas just added that still needs its screen size.
   const [sizing, setSizing] = useState<Frame | null>(null);
@@ -433,7 +434,7 @@ function AddFrameDialog({ open, onClose: close }: { open: boolean; onClose: () =
               />
             </div>
           </div>
-          {brand !== 'openframe' && brand !== 'virtual' && <OrientationField value={orientation} onChange={setOrientation} />}
+          {brand !== 'openframe' && <OrientationField value={orientation} onChange={setOrientation} />}
           {brand === 'bloomin8' ? (
             <div className="space-y-3">
               <Field label={t('canvas.ip')} hint={t('canvas.ip_hint')}>
@@ -469,7 +470,7 @@ function AddFrameDialog({ open, onClose: close }: { open: boolean; onClose: () =
               <Field label={t('canvas.name_optional')}>
                 <input className={inputClass} placeholder={t('canvas.brand_virtual')} value={name} onChange={(e) => setName(e.target.value)} />
               </Field>
-              <Button variant="primary" className="w-full" loading={add.isPending} onClick={() => addAndOpen({ kind: 'virtual', name })}>
+              <Button variant="primary" className="w-full" loading={add.isPending} onClick={() => addAndOpen({ kind: 'virtual', name, orientation })}>
                 {t('canvas.add')}
               </Button>
             </div>

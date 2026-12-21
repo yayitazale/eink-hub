@@ -73,6 +73,11 @@ describe('Virtual frames', () => {
     expect((await addVirtual()).name).toBe('Virtual frame 2');
   });
 
+  it('hangs the way it was set when added, landscape by default', async () => {
+    expect(row((await addVirtual()).id).orientation).toBe('landscape');
+    expect(row((await addVirtual({ orientation: 'portrait' })).id).orientation).toBe('portrait');
+  });
+
   it('forgets the screen size set for the old screen when a new one pairs', async () => {
     const { f, s } = await paired();
     await s.display('w=1000&h=700');
