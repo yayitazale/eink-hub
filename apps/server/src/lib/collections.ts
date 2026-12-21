@@ -65,7 +65,24 @@ export async function prepareCollection(ctx: Ctx, collectionId: number) {
   const c = ctx.db.select().from(schema.collections).where(eq(schema.collections.id, collectionId)).get();
   const source = c && fillOf(c.type);
   if (!c || !source || source.generated || source.background || !typeEnabled(ctx.db, c.type) || !needsSync(c)) return;
-  await syncCollection(ctx, c);
+  await catchUp(ctx, c);
+}
+
+/** The automatic sync running for each collection. */
+const catchingUp = new Map<number, Promise<unknown>>();
+
+/**
+ * Sync a collection that fell behind, or wait for the sync of it already running (a Canvas's
+ * change and the housekeeping job, several Canvases on one collection): one request to the
+ * service, not one each. A sync the user asks for (new settings) always runs on its own.
+ */
+export async function catchUp(ctx: Ctx, c: Collection) {
+  let running = catchingUp.get(c.id);
+  if (!running) {
+    running = syncCollection(ctx, c).finally(() => catchingUp.delete(c.id));
+    catchingUp.set(c.id, running);
+  }
+  await running;
 }
 
 export function needsSync(c: Collection, now = new Date()): boolean {
