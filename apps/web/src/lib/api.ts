@@ -395,6 +395,9 @@ export const thumbUrl = (imageId: number) => `/api/images/${imageId}/thumb`;
 export const immichThumb = (assetId: string, size: 'thumbnail' | 'preview' = 'thumbnail') =>
   `/api/immich/assets/${assetId}/thumbnail?size=${size}`;
 export const renderUrl = (hash: string) => `/api/renders/${hash}`;
+/** The welcome picture (logo, name, QR) a Canvas shows first; the query only keys the browser cache. */
+export const welcomeUrl = (f: Pick<Frame, 'id' | 'name' | 'width' | 'height' | 'orientation'> & { rotate?: number }) =>
+  `/api/frames/${f.id}/welcome?${new URLSearchParams({ w: String(f.width), h: String(f.height), o: f.orientation, r: String(f.rotate ?? 0), n: f.name })}`;
 
 /** A settings field a provider asks for; Settings draws it from this. */
 export interface AiProviderField {

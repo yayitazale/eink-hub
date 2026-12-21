@@ -92,6 +92,24 @@ describe('Virtual frames', () => {
     expect(shown).toMatchObject({ diagonal: null, diagonalSource: null, width: 1875, height: 3838, resolutionReported: true });
   });
 
+  it('shows the welcome picture in the UI before any screen has connected', async () => {
+    const f = await addVirtual({ name: 'Hall' });
+    expect(row(f.id).currentRender).toBeNull();
+    const res = await app.inject({ url: `/api/frames/${f.id}/welcome` });
+    expect(res.statusCode).toBe(200);
+    expect(res.headers['content-type']).toMatch(/^image\//);
+    const meta = await sharp(res.rawPayload).metadata();
+    const landscape = row(f.id).orientation === 'landscape';
+    expect([meta.width, meta.height]).toEqual(landscape ? [row(f.id).height, row(f.id).width] : [row(f.id).width, row(f.id).height]);
+    // Unsaved sizes (the Canvas settings preview) are drawn too; nothing on the Canvas changes.
+    const sized = await app.inject({ url: `/api/frames/${f.id}/welcome?w=600&h=800` });
+    const small = await sharp(sized.rawPayload).metadata();
+    expect(Math.min(small.width!, small.height!)).toBe(600);
+    expect(row(f.id).welcomeShown).toBe(false);
+    expect(row(f.id).currentRender).toBeNull();
+    expect((await app.inject({ url: '/api/frames/99999/welcome' })).statusCode).toBe(404);
+  });
+
   it('pairs the first browser only, and serves nobody else', async () => {
     const f = await addVirtual({ name: 'Kitchen <tablet>' });
     const a = screen(f.upstreamToken);
