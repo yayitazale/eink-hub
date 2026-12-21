@@ -10,6 +10,20 @@ Generated automatically from commit messages. The 0.1.0 entry is written by
 hand: it summarises everything before the first release. Notes under
 Unreleased are also written by hand and move into the next release.
 
+## [1.3.0] - 2026-12-21
+
+### Added
+
+- Rename Canvases and schedules from their title, automatic collections first ([ff47e4b6](https://github.com/yayitazale/eink-hub/commit/ff47e4b699d087da5c152c44713bbb896e98fa30))
+
+### Fixed
+
+- One picture change and one sync after the hub was stalled ([c85ca831](https://github.com/yayitazale/eink-hub/commit/c85ca83149e385b75da797ff4a816e5925a1cfc7))
+
+### Maintenance
+
+- Weather unit test draws the test forecast, not the live one ([a65209db](https://github.com/yayitazale/eink-hub/commit/a65209dbbe8569025b9b1ad34e018d5e32ecc1d7))
+
 ## [1.2.0] - 2026-12-17
 
 ### Added
