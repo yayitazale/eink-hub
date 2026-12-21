@@ -234,7 +234,13 @@ describe('weather report collection', () => {
 
   it("draws in the hub's unit, set with the weather source", async () => {
     expect((await app.inject({ url: '/api/settings/weather' })).json().unit).toBe('c');
-    const draw = async () => (await app.inject({ method: 'POST', url: '/api/weather/report-preview', payload: { config: {} } })).rawPayload;
+    // The forecast of the tests, never the live one: without network both answers are the same error.
+    vi.stubGlobal('fetch', async () => ({ ok: true, status: 200, text: async () => JSON.stringify(answer) }));
+    const draw = async () => {
+      const res = await app.inject({ method: 'POST', url: '/api/weather/report-preview', payload: { config: {} } });
+      expect([res.statusCode, res.headers['content-type']]).toEqual([200, 'image/png']);
+      return res.rawPayload;
+    };
     const celsius = await draw();
     expect((await app.inject({ method: 'PUT', url: '/api/settings/weather', payload: { unit: 'f' } })).statusCode).toBe(200);
     expect((await app.inject({ url: '/api/settings/weather' })).json().unit).toBe('f');
