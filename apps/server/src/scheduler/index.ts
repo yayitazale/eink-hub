@@ -5,7 +5,7 @@ import { DeviceError } from '../device/client.js';
 import { describeKind } from '../device/drivers/index.js';
 import { purgeSessions } from '../auth/index.js';
 import { sourceEnabled, sources, typeEnabled } from '../lib/sources/index.js';
-import { needsSync, prepareCollection, syncCollection } from '../lib/collections.js';
+import { catchUp, needsSync, prepareCollection } from '../lib/collections.js';
 import type { Ctx } from '../lib/context.js';
 import { assignmentOptions, chooseNextImage, deliverQueued, dueAssignment, getAssignments, markOnline, pushImage } from '../lib/display.js';
 import { fillImmichSizes, getImage, renderFor } from '../lib/images.js';
@@ -15,6 +15,7 @@ import { withWake } from '../lib/wake.js';
 import { resumeExpiredPlans } from '../lib/pause.js';
 import { refreshFrame } from '../routes/frames.js';
 import { recordServiceError } from '../lib/servicelog.js';
+import { watchStalls } from '../lib/stall.js';
 
 /**
  * Push-mode rotation + housekeeping. Pull-mode frames are driven by their own wake-ups
@@ -70,7 +71,7 @@ export async function tick(ctx: Ctx, now = new Date()) {
 
 export async function housekeeping(ctx: Ctx) {
   for (const c of ctx.db.select().from(schema.collections).all()) {
-    if (typeEnabled(ctx.db, c.type) && needsSync(c)) await syncCollection(ctx, c);
+    if (typeEnabled(ctx.db, c.type) && needsSync(c)) await catchUp(ctx, c);
   }
   // Photos imported by bare id before sizes were looked up: a few hundred small JSON requests at most.
   await fillImmichSizes(ctx, { max: 200 });
@@ -112,5 +113,9 @@ export function startScheduler(ctx: Ctx) {
     new Cron('*/15 * * * *', { protect: true }, guard('housekeeping', () => housekeeping(ctx))),
   ];
   setTimeout(guard('housekeeping', () => housekeeping(ctx)), 5000);
-  return () => jobs.forEach((j) => j.stop());
+  const stopWatching = watchStalls(ctx.log);
+  return () => {
+    jobs.forEach((j) => j.stop());
+    stopWatching();
+  };
 }

@@ -30,12 +30,33 @@ export interface PullResult {
   next: Date;
 }
 
+/** The pull each Canvas is being answered, so the next one waits for it. */
+const pulling = new Map<number, Promise<unknown>>();
+
 /**
  * The decision every pull protocol shares (BLOOMIN8 Schedule Pull, Open Frame, TRMNL):
  * queued photo > welcome picture (first contact / "Clear") > scheduled rotation > nothing.
  * Records the visit, the battery and the history row; the caller only formats the answer.
+ *
+ * A Canvas's pulls are answered one at a time. A frame retries while the hub does not answer
+ * (the hub paused, its disk stalled), and those retries can reach it all at once: answered side
+ * by side, each would find the change still due and change the picture, hundreds of times.
  */
-export async function servePull(ctx: Ctx, frame: Frame, req: PullRequest): Promise<PullResult> {
+export function servePull(ctx: Ctx, frame: Frame, req: PullRequest): Promise<PullResult> {
+  const run = (pulling.get(frame.id) ?? Promise.resolve()).then(() => {
+    // What the pull before this one left (the change done, the queued photo sent).
+    const current = ctx.db.select().from(schema.frames).where(eq(schema.frames.id, frame.id)).get();
+    return decide(ctx, current ? { ...current, ...req.seen } : frame, req);
+  });
+  const done = run.catch(() => undefined);
+  pulling.set(frame.id, done);
+  void done.then(() => {
+    if (pulling.get(frame.id) === done) pulling.delete(frame.id);
+  });
+  return run;
+}
+
+async function decide(ctx: Ctx, frame: Frame, req: PullRequest): Promise<PullResult> {
   const now = req.now ?? new Date();
   const battery = req.battery != null && Number.isFinite(req.battery) ? Math.round(req.battery) : null;
   ctx.db

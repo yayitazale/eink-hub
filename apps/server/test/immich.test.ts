@@ -4,6 +4,7 @@ import path from 'node:path';
 import Fastify from 'fastify';
 import sharp from 'sharp';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { eq } from 'drizzle-orm';
 import type { ImmichAsset } from '../src/immich/client.js';
 
 process.env.DATA_DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'b8hub-immich-'));
@@ -42,11 +43,16 @@ describe('orientation helpers', () => {
 
 describe('album sync against a fake Immich', () => {
   const immich = Fastify();
+  /** Album searches Immich answered, and how long each one takes (a slow Immich). */
+  let metadataCalls = 0;
+  let metadataDelay = 0;
   const db = (ensureDirs(), openDb(config.dbPath));
   let app: Awaited<ReturnType<typeof buildApp>>['app'];
 
   beforeAll(async () => {
     immich.post<{ Body: { albumIds?: string[]; page: number; size: number } }>('/api/search/metadata', async (req) => {
+      metadataCalls++;
+      if (metadataDelay) await new Promise((r) => setTimeout(r, metadataDelay));
       const items = req.body.albumIds?.includes('album-1') ? ALBUM : [];
       const start = (req.body.page - 1) * req.body.size;
       const page = items.slice(start, start + req.body.size);
@@ -136,6 +142,51 @@ describe('album sync against a fake Immich', () => {
     expect([next.getHours(), next.getMinutes()]).toEqual([0, 0]);
     const img = await app.inject({ url: new URL(pull.data.image_url).pathname });
     expect(img.statusCode).toBe(200);
+  });
+
+  it('a burst of pulls after the hub was stalled changes the picture once and syncs Immich once', async () => {
+    const col = await create();
+    const frameId = db
+      .insert(schema.frames)
+      .values({ name: 'Ráfaga', host: '127.0.0.1:1', upstreamToken: 'burst-token', mode: 'pull', welcomeShown: true, createdAt: Date.now() })
+      .returning()
+      .get().id;
+    await app.inject({ method: 'PUT', url: `/api/frames/${frameId}/assignment`, payload: { collectionId: col.id, schedule: { kind: 'days', days: 1, at: '00:30' } } });
+    // Overdue change and a stale album: what a frame finds after retrying for hours against a paused hub.
+    db.update(schema.assignments).set({ nextChange: Date.now() - 3 * 3600_000 }).where(eq(schema.assignments.frameId, frameId)).run();
+    db.update(schema.collections).set({ lastSync: null }).where(eq(schema.collections.id, col.id)).run();
+
+    metadataCalls = 0;
+    metadataDelay = 150;
+    try {
+      // All the retries queued while the hub was paused reach it at once.
+      const answers = await Promise.all(
+        Array.from({ length: 8 }, (_, i) => app.inject({ url: `/eink_pull?pull_id=burst-${i}`, headers: { 'x-access-token': 'burst-token' } }).then((r) => r.json())),
+      );
+      expect(answers.filter((a) => a.status === 200)).toHaveLength(1);
+      expect(answers.filter((a) => a.status === 204)).toHaveLength(7);
+      // Every answer sends the frame back at the next change, not at once.
+      for (const a of answers) expect(new Date(a.data.next_cron_time).getTime()).toBeGreaterThan(Date.now());
+    } finally {
+      metadataDelay = 0;
+    }
+    expect(metadataCalls).toBe(1);
+    expect(db.select().from(schema.history).where(eq(schema.history.frameId, frameId)).all()).toHaveLength(1);
+  });
+
+  it('automatic catch-ups of a collection share the sync already running', async () => {
+    const { prepareCollection } = await import('../src/lib/collections.js');
+    const col = await create();
+    db.update(schema.collections).set({ lastSync: null }).where(eq(schema.collections.id, col.id)).run();
+    metadataCalls = 0;
+    metadataDelay = 150;
+    try {
+      const ctx = { db, log: app.log } as Parameters<typeof prepareCollection>[0];
+      await Promise.all(Array.from({ length: 5 }, () => prepareCollection(ctx, col.id)));
+    } finally {
+      metadataDelay = 0;
+    }
+    expect(metadataCalls).toBe(1);
   });
 
   it('detects the public URL from the LAN address the UI is browsed at, unless one is saved', async () => {
