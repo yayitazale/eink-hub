@@ -10,6 +10,17 @@ Generated automatically from commit messages. The 0.1.0 entry is written by
 hand: it summarises everything before the first release. Notes under
 Unreleased are also written by hand and move into the next release.
 
+## [1.4.0] - 2026-12-23
+
+### Added
+
+- Show the welcome picture on Canvases that have shown nothing yet ([44b60f5e](https://github.com/yayitazale/eink-hub/commit/44b60f5e41f5e4dd27d5eb656954035e7a70c3dd))
+- Pick the orientation when adding a Virtual Canvas ([24c704fb](https://github.com/yayitazale/eink-hub/commit/24c704fba6f32a9afa039e7afe03838b5f4cf9ab))
+
+### Documentation
+
+- Orientation of a new Virtual frame, welcome picture before connecting ([b4663966](https://github.com/yayitazale/eink-hub/commit/b4663966b04f166dcf2e55a4f270fd7e04a7653c))
+
 ## [1.3.0] - 2026-12-21
 
 ### Added
