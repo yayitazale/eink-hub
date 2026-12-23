@@ -4,7 +4,7 @@ A **Virtual frame** shows a Canvas in a web browser. An old tablet, a kiosk scre
 
 ## Adding it and pairing a screen
 
-1. **Add Canvas → Add manually → Virtual frame**, with a name if you like. The hub opens its **Connection** tab.
+1. **Add Canvas → Add manually → Virtual frame**, with a name if you like and the orientation it starts in (landscape unless you change it). The hub opens its **Connection** tab.
 2. Open the **kiosk link** (`…/v/<token>`) in the browser of the screen that will show the Canvas, **within the hour**.
 3. The first browser to open it is **paired**: from then on it is the frame's screen, and the link shows nothing anywhere else.
 
