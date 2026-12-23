@@ -22,11 +22,11 @@ To rename a Canvas, an admin opens it and clicks its name, or changes it in its 
 
 ## Orientation
 
-You choose how the frame hangs, **portrait** or **landscape** (a DIY frame takes it from the width and height you give it, a Virtual frame from the window showing it). You can change it later in the frame's **Settings**.
+You choose how the frame hangs, **portrait** or **landscape** (a DIY frame takes it from the width and height you give it; a Virtual frame starts with the one you choose, then follows the window showing it unless its size is set by hand). You can change it later in the frame's **Settings**.
 
 ## Welcome picture
 
-The first time a frame connects it shows a welcome picture with a QR code that opens the hub, laid out for the way the frame hangs. If you change the orientation while the welcome picture is on screen, the hub sends it again the right way round. The QR code opens the hub's [external URL](/guide/addresses#external-url-external-url), or its local one.
+The first time a frame connects it shows a welcome picture with a QR code that opens the hub, laid out for the way the frame hangs. Until then, the hub shows that same picture as the preview of the Canvas. If you change the orientation while the welcome picture is on screen, the hub sends it again the right way round. The QR code opens the hub's [external URL](/guide/addresses#external-url-external-url), or its local one.
 
 ## Order
 
