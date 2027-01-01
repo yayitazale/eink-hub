@@ -13,7 +13,8 @@ info:
       Accounts have a role: `admin` can do everything; `member` gets `403` on hub settings, adding or configuring
       frames, logs and accounts.
   license:
-    name: MIT
+    name: AGPL-3.0-or-later
+    identifier: AGPL-3.0-or-later
 servers:
   - url: http://192.168.1.10:8080
     description: Your hub

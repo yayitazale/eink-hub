@@ -16,6 +16,7 @@ export const zhTW: Catalogue = {
   'layout.toggle_theme': '切換主題',
   'about.docs': '文件',
   'about.repo': '原始碼',
+  'about.license': '授權條款',
   'update.available': '新版本：{version}',
   'update.whats_new': '新功能',
 

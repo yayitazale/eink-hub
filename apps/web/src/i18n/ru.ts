@@ -16,6 +16,7 @@ export const ru: Catalogue = {
   'layout.toggle_theme': 'Сменить тему',
   'about.docs': 'Документация',
   'about.repo': 'Исходный код',
+  'about.license': 'Лицензия',
   'update.available': 'Новая версия: {version}',
   'update.whats_new': 'Что нового',
 

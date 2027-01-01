@@ -10,3 +10,5 @@ and only redraws when the hub has a new picture.
 
 Libraries: [GxEPD2](https://github.com/ZinggJM/GxEPD2) for the panel, [ArduinoJson](https://arduinojson.org) for the reply.
 Any panel GxEPD2 supports works: change the display class in `src/main.cpp`.
+
+This example is under the [MIT License](../LICENSE), unlike the hub itself.

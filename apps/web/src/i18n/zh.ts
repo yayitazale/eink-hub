@@ -16,6 +16,7 @@ export const zh: Catalogue = {
   'layout.toggle_theme': '切换主题',
   'about.docs': '文档',
   'about.repo': '源代码',
+  'about.license': '许可证',
   'update.available': '新版本：{version}',
   'update.whats_new': '新功能',
 

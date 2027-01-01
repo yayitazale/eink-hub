@@ -1,5 +1,5 @@
 // Copyright (c) 2026 Joseba Egia
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: AGPL-3.0-or-later
 
 /**
  * Cuts a release: syncs the version, regenerates the changelog, commits and

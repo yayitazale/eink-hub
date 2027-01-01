@@ -12,3 +12,5 @@ HUB_URL=http://192.168.1.10:8080 FRAME_TOKEN=… .venv/bin/python openframe.py
 ```
 
 Run it as a service with `openframe.service`.
+
+This example is under the [MIT License](../LICENSE), unlike the hub itself.

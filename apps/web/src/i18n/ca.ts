@@ -16,6 +16,7 @@ export const ca: Catalogue = {
   'layout.toggle_theme': 'Canvia el tema',
   'about.docs': 'Documentació',
   'about.repo': 'Codi font',
+  'about.license': 'Llicència',
   'update.available': 'Nova versió: {version}',
   'update.whats_new': 'Novetats',
 

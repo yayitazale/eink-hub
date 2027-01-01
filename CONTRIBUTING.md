@@ -89,5 +89,8 @@ font with the right glyphs in the `Dockerfile`.
 
 ## License
 
-By contributing you agree that your contributions are licensed under the
-[MIT License](LICENSE) of this project.
+By contributing you agree that your contributions are licensed under
+[AGPL-3.0-or-later](LICENSE), the license of this project, and you confirm that
+you have the right to submit them under it. Contributions to
+[`examples/`](examples) are licensed under the [MIT License](examples/LICENSE)
+instead. You keep the copyright of what you write.

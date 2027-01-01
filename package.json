@@ -2,7 +2,7 @@
   "name": "eink-hub",
   "private": true,
   "version": "1.5.0",
-  "license": "MIT",
+  "license": "AGPL-3.0-or-later",
   "workspaces": ["apps/server", "apps/web"],
   "scripts": {
     "dev:server": "npm run dev -w apps/server",

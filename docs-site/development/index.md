@@ -16,6 +16,8 @@ For a larger change, opening an issue first lets us agree on the approach before
 4. Check that `npm run build` and `npm test` pass.
 5. Open the pull request against `main`. Say what it changes and why, and how you tested it: on which frame model, or with a Virtual frame or the `fake-frame` simulator.
 
+Contributions come in under the license of the project, [AGPL-3.0-or-later](https://github.com/yayitazale/eink-hub/blob/main/LICENSE), or MIT for the code in `examples/`. The pull request template asks you to confirm it.
+
 Don't change version numbers or edit `CHANGELOG.md`: that happens when we cut a release.
 
 ### What the pull request checks

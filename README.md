@@ -4,7 +4,7 @@
 [![Release](https://img.shields.io/github/v/release/yayitazale/eink-hub?sort=semver)](https://github.com/yayitazale/eink-hub/releases/latest)
 [![Docker image](https://img.shields.io/badge/ghcr.io-yayitazale%2Feink--hub-2496ED?logo=docker&logoColor=white)](https://github.com/yayitazale/eink-hub/pkgs/container/eink-hub)
 [![Docs](https://img.shields.io/badge/docs-yayitazale.github.io-0A7BBB?logo=readthedocs&logoColor=white)](https://yayitazale.github.io/eink-hub/)
-[![License: MIT](https://img.shields.io/github/license/yayitazale/eink-hub)](LICENSE)
+[![License: AGPL-3.0-or-later](https://img.shields.io/github/license/yayitazale/eink-hub)](LICENSE)
 [![Last commit](https://img.shields.io/github/last-commit/yayitazale/eink-hub/main)](https://github.com/yayitazale/eink-hub/commits/main)
 
 Self-hosted control center for e-ink photo frames, with **Immich** integration. A single Docker container (Node + SQLite) with a mobile-friendly web UI.
@@ -62,4 +62,8 @@ The website lives in [`docs-site/`](docs-site) (VitePress). Contributions are we
 
 ## License
 
-[MIT](LICENSE) © 2026 [Joseba Egia](https://josebaegia.me/). Third-party components are listed in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md). Not affiliated with BLOOMIN8, SwitchBot or TRMNL.
+[AGPL-3.0-or-later](LICENSE) © 2026 [Joseba Egia](https://josebaegia.me/) and contributors. You can run and modify the hub freely; if you distribute a modified version, or let others use it over a network, you have to offer them its source code under the same license.
+
+Releases up to v1.5.0 were published under the MIT License, and code from that time keeps its [MIT notice](LICENSES/MIT.txt). The DIY examples in [`examples/`](examples) are still [MIT](examples/LICENSE).
+
+Third-party components are listed in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md). Not affiliated with BLOOMIN8, SwitchBot or TRMNL.

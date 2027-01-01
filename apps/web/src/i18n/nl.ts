@@ -16,6 +16,7 @@ export const nl: Catalogue = {
   'layout.toggle_theme': 'Thema wisselen',
   'about.docs': 'Documentatie',
   'about.repo': 'Broncode',
+  'about.license': 'Licentie',
   'update.available': 'Nieuwe versie: {version}',
   'update.whats_new': 'Wat is er nieuw',
 

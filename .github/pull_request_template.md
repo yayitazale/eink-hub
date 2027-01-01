@@ -14,3 +14,4 @@
 - [ ] `npm run build` and `npm test` pass
 - [ ] New UI strings are added to every language in `apps/web/src/i18n` (and `apps/server/src/locales` for API messages)
 - [ ] No version bump or `CHANGELOG.md` edit (the release script does that)
+- [ ] I have the right to submit this code, and I license it under [AGPL-3.0-or-later](https://github.com/yayitazale/eink-hub/blob/main/LICENSE) (MIT for changes in `examples/`)
