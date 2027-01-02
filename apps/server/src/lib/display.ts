@@ -4,6 +4,7 @@ import type { Assignment, DisplayOptions, Frame, Image } from '../db/schema.js';
 import { DeviceError } from '../device/client.js';
 import { driverFor, renderTarget } from '../device/drivers/index.js';
 import { HttpError, qrUrl, type Ctx } from './context.js';
+import { writeWhole } from './files.js';
 import { getImage, renderFor, type Rendered } from './images.js';
 import { renderWelcome } from '../imaging/welcome.js';
 import { convertRender, formatExt } from '../imaging/pipeline.js';
@@ -173,7 +174,7 @@ export async function renderWelcomeFor(db: DB, frame: Frame, hubUrl: string): Pr
     buf = await fs.readFile(file);
   } catch {
     buf = await convertRender(await renderWelcome({ ...params, rotate }), target.format);
-    await fs.writeFile(file, buf);
+    await writeWhole(file, buf);
   }
   return { hash, file, deviceName, buf, ext };
 }
