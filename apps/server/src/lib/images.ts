@@ -12,6 +12,7 @@ import { isDefaultPill, resolvePill } from '../imaging/pill.js';
 import { aspectKey, formatExt, probeImage, renderForFrame, thumbnail, type CropRect } from '../imaging/pipeline.js';
 import { renderTarget } from '../device/drivers/index.js';
 import { HttpError, immichFor, type Ctx } from './context.js';
+import { writeWhole } from './files.js';
 import { reverseGeocode } from './geo.js';
 import { frameLocation, homeCountry } from './location.js';
 import { cleanWeatherLabel, weatherLabelText } from './weather/caption.js';
@@ -57,7 +58,7 @@ export async function saveLocalUpload(db: DB, buf: Buffer, originalName: string,
   const rel = path.join('local', `${hash}${ext}`);
   const abs = path.join(config.originalsDir, rel);
   await fs.mkdir(path.dirname(abs), { recursive: true });
-  if (!(await exists(abs))) await fs.writeFile(abs, buf);
+  if (!(await exists(abs))) await writeWhole(abs, buf);
   return db
     .insert(schema.images)
     .values({
@@ -158,7 +159,7 @@ export async function loadSource(ctx: Ctx, img: Image): Promise<Buffer> {
     try {
       const buf = Buffer.from(await (await attempt()).arrayBuffer());
       if (await decodable(buf)) {
-        await fs.writeFile(cached, buf);
+        await writeWhole(cached, buf);
         return buf;
       }
     } catch (err) {
@@ -178,7 +179,7 @@ export async function imageThumbnail(ctx: Ctx, img: Image): Promise<Buffer> {
   } else {
     buf = await thumbnail(await loadSource(ctx, img));
   }
-  await fs.writeFile(file, buf);
+  await writeWhole(file, buf);
   return buf;
 }
 
@@ -459,7 +460,7 @@ export async function renderFor(ctx: Ctx, img: Image, frame: Frame, opts: Displa
     pill,
     format: target.format,
   });
-  await fs.writeFile(file, buf);
+  await writeWhole(file, buf);
   return { hash, file, deviceName, ext, buf };
 }
 
