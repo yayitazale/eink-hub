@@ -136,8 +136,8 @@ export default defineConfig({
     editLink: { pattern: `${repo}/edit/main/docs-site/:path`, text: 'Edit this page on GitHub' },
     search: { provider: 'local' },
     footer: {
-      message: `Released under the <a href="${repo}/blob/main/LICENSE">MIT License</a>. Not affiliated with BLOOMIN8, SwitchBot or TRMNL.`,
-      copyright: '© 2026 <a href="https://josebaegia.me/">Joseba Egia</a>',
+      message: `Released under the <a href="${repo}/blob/main/LICENSE">AGPL-3.0-or-later</a>. Not affiliated with BLOOMIN8, SwitchBot or TRMNL.`,
+      copyright: '© 2026 <a href="https://josebaegia.me/">Joseba Egia</a> and contributors',
     },
   },
 });

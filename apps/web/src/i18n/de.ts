@@ -16,6 +16,7 @@ export const de: Catalogue = {
   'layout.toggle_theme': 'Design wechseln',
   'about.docs': 'Dokumentation',
   'about.repo': 'Quellcode',
+  'about.license': 'Lizenz',
   'update.available': 'Neue Version: {version}',
   'update.whats_new': 'Neuerungen',
 

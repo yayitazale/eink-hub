@@ -16,6 +16,7 @@ export const cs: Catalogue = {
   'layout.toggle_theme': 'Přepnout motiv',
   'about.docs': 'Dokumentace',
   'about.repo': 'Zdrojový kód',
+  'about.license': 'Licence',
   'update.available': 'Nová verze: {version}',
   'update.whats_new': 'Co je nového',
 

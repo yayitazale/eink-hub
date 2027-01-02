@@ -16,6 +16,7 @@ export const ko: Catalogue = {
   'layout.toggle_theme': '테마 전환',
   'about.docs': '문서',
   'about.repo': '소스 코드',
+  'about.license': '라이선스',
   'update.available': '새 버전: {version}',
   'update.whats_new': '새로운 기능',
 

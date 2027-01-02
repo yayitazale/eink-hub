@@ -43,6 +43,9 @@ COPY --from=build /app/apps/server/geo ./apps/server/geo
 # Manrope for text drawn on pictures (SIL OFL).
 COPY --from=build /app/apps/server/assets ./apps/server/assets
 COPY --from=build /app/apps/web/dist ./apps/web/dist
+# The licenses have to travel with every copy of the hub.
+COPY LICENSE THIRD-PARTY-NOTICES.md ./
+COPY LICENSES ./LICENSES
 VOLUME /data
 EXPOSE 8080
 HEALTHCHECK --interval=30s --timeout=5s CMD node -e "fetch('http://127.0.0.1:'+process.env.PORT+'/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"

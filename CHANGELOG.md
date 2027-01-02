@@ -10,6 +10,12 @@ Generated automatically from commit messages. The 0.1.0 entry is written by
 hand: it summarises everything before the first release. Notes under
 Unreleased are also written by hand and move into the next release.
 
+## [Unreleased]
+
+### License
+
+- **E-Ink Hub is now licensed under AGPL-3.0-or-later** instead of MIT ([#106](https://github.com/yayitazale/eink-hub/issues/106)). Nothing changes if you run the hub for yourself. If you distribute a modified version, or let others use it over a network, you have to offer them its source code under the same license. Releases up to v1.5.0 stay under MIT, and so does the code in `examples/`.
+
 ## [1.5.0] - 2027-01-01
 
 ### Added

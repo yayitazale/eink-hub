@@ -16,6 +16,7 @@ export const ja: Catalogue = {
   'layout.toggle_theme': 'テーマを切り替え',
   'about.docs': 'ドキュメント',
   'about.repo': 'ソースコード',
+  'about.license': 'ライセンス',
   'update.available': '新しいバージョン：{version}',
   'update.whats_new': '新機能',
 

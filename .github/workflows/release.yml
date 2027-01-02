@@ -82,6 +82,7 @@ jobs:
           labels: |
             org.opencontainers.image.source=https://github.com/yayitazale/eink-hub
             org.opencontainers.image.version=${{ github.ref_name }}
+            org.opencontainers.image.licenses=AGPL-3.0-or-later
           tags: |
             ${{ env.GHCR_IMAGE }}:${{ github.ref_name }}
             ${{ env.GHCR_IMAGE }}:latest

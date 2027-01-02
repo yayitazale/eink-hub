@@ -15,6 +15,7 @@ export const es = {
   'layout.toggle_theme': 'Cambiar tema',
   'about.docs': 'Documentación',
   'about.repo': 'Código fuente',
+  'about.license': 'Licencia',
   'update.available': 'Nueva versión: {version}',
   'update.whats_new': 'Novedades',
 

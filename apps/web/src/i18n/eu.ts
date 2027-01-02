@@ -16,6 +16,7 @@ export const eu: Messages = {
   'layout.toggle_theme': 'Gaia aldatu',
   'about.docs': 'Dokumentazioa',
   'about.repo': 'Iturburu-kodea',
+  'about.license': 'Lizentzia',
   'update.available': 'Bertsio berria: {version}',
   'update.whats_new': 'Berritasunak',
 

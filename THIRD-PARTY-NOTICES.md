@@ -1,6 +1,8 @@
 # Third-party notices
 
-E-Ink Hub is MIT-licensed (see [LICENSE](LICENSE)). It is built on open-source
+E-Ink Hub is licensed under AGPL-3.0-or-later (see [LICENSE](LICENSE)). It
+includes code published under the MIT License, up to v1.5.0, whose notice is in
+[LICENSES/MIT.txt](LICENSES/MIT.txt). It is built on open-source
 components that keep their own licenses; the full list of npm dependencies and
 their licenses is in `package-lock.json` (and `docs-site/package-lock.json`) and
 each package's `node_modules` folder.
@@ -30,7 +32,8 @@ Not part of the Docker image; used only to build and show the documentation.
 
 ## Used by the DIY examples (`examples/`)
 
-The example code is MIT like the rest of the project. It is not included in the
+The example code is under the [MIT License](examples/LICENSE), unlike the rest of
+the project. It is not included in the
 Docker image; these libraries are downloaded when you build or install the
 examples, under their own licenses.
 

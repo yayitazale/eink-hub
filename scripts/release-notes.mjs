@@ -1,5 +1,5 @@
 // Copyright (c) 2026 Joseba Egia
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: AGPL-3.0-or-later
 
 /**
  * Prints the body of a GitHub release: the image to pull and that version's

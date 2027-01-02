@@ -38,21 +38,28 @@ function GitHubMark(props: SVGProps<SVGSVGElement>) {
 
 const link = 'text-muted transition hover:text-ink';
 
-/** Version (→ changelog), docs and repository; `compact` for the collapsed sidebar. */
+/** Version (→ changelog), docs, and the source and license of the version running here; `compact` for the collapsed sidebar. */
 export function AboutLinks({ compact, className }: { compact?: boolean; className?: string }) {
   const { t } = useI18n();
   const u = useUpdate().data;
+  const repo = u?.repoUrl ?? REPO_URL;
+  const tag = `v${u?.current ?? APP_VERSION}`;
   return (
     <div className={cx('flex items-center text-[11px] font-semibold', compact ? 'flex-col gap-2' : 'gap-3', className)}>
       <a href={u?.changelogUrl ?? CHANGELOG_URL} target="_blank" rel="noreferrer" className={cx(link, 'opacity-80')}>
-        v{u?.current ?? APP_VERSION}
+        {tag}
       </a>
       <a href={u?.docsUrl ?? DOCS_URL} target="_blank" rel="noreferrer" className={link} title={t('about.docs')} aria-label={t('about.docs')}>
         <BookOpen className="size-3.5" />
       </a>
-      <a href={u?.repoUrl ?? REPO_URL} target="_blank" rel="noreferrer" className={link} title={t('about.repo')} aria-label={t('about.repo')}>
+      <a href={`${repo}/tree/${tag}`} target="_blank" rel="noreferrer" className={link} title={t('about.repo')} aria-label={t('about.repo')}>
         <GitHubMark className="size-3.5" />
       </a>
+      {!compact && (
+        <a href={`${repo}/blob/${tag}/LICENSE`} target="_blank" rel="noreferrer" className={cx(link, 'opacity-80')} title={t('about.license')}>
+          AGPL-3.0
+        </a>
+      )}
     </div>
   );
 }

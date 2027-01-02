@@ -16,6 +16,7 @@ export const gl: Catalogue = {
   'layout.toggle_theme': 'Cambiar o tema',
   'about.docs': 'Documentación',
   'about.repo': 'Código fonte',
+  'about.license': 'Licenza',
   'update.available': 'Nova versión: {version}',
   'update.whats_new': 'Novidades',
 

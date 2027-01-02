@@ -16,6 +16,7 @@ export const en: Messages = {
   'layout.toggle_theme': 'Toggle theme',
   'about.docs': 'Documentation',
   'about.repo': 'Source code',
+  'about.license': 'License',
   'update.available': 'New version: {version}',
   'update.whats_new': 'What’s new',
 

@@ -1,5 +1,5 @@
 // Copyright (c) 2026 Joseba Egia
-// SPDX-License-Identifier: MIT
+// SPDX-License-Identifier: AGPL-3.0-or-later
 
 /**
  * Fails if any commit in a range doesn't follow Conventional Commits. The

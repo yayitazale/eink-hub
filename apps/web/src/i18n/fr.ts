@@ -16,6 +16,7 @@ export const fr: Catalogue = {
   'layout.toggle_theme': 'Changer de thème',
   'about.docs': 'Documentation',
   'about.repo': 'Code source',
+  'about.license': 'Licence',
   'update.available': 'Nouvelle version : {version}',
   'update.whats_new': 'Nouveautés',
 
