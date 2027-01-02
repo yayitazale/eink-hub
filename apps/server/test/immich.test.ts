@@ -163,8 +163,9 @@ describe('album sync against a fake Immich', () => {
       const answers = await Promise.all(
         Array.from({ length: 8 }, (_, i) => app.inject({ url: `/eink_pull?pull_id=burst-${i}`, headers: { 'x-access-token': 'burst-token' } }).then((r) => r.json())),
       );
-      expect(answers.filter((a) => a.status === 200)).toHaveLength(1);
-      expect(answers.filter((a) => a.status === 204)).toHaveLength(7);
+      // The frame waits for the last one only, so every answer has the picture, and it is the same one.
+      expect(answers.map((a) => a.status)).toEqual(Array(8).fill(200));
+      expect(new Set(answers.map((a) => a.data.image_url)).size).toBe(1);
       // Every answer sends the frame back at the next change, not at once.
       for (const a of answers) expect(new Date(a.data.next_cron_time).getTime()).toBeGreaterThan(Date.now());
     } finally {

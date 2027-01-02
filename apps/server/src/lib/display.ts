@@ -125,11 +125,15 @@ export function chooseNextImage(db: DB, frame: Frame, a: Assignment): number | n
   return pickNext(pool, recent, a.orderMode);
 }
 
+/** The last picture handed to each pulling Canvas, and until when it can have it again (see pull.ts). */
+export const handed = new Map<number, { historyId: number; rendered: Omit<Rendered, 'buf'>; imageId: number; until: number }>();
+
 /** Put a picture on screen now (frame must be awake, or behind a cloud that queues it). */
 export async function pushImage(ctx: Ctx, frame: Frame, img: Image, opts: DisplayOptions) {
   const rendered = await renderFor(ctx, img, frame, opts);
   const driver = driverFor(ctx.db, frame, ctx.log);
   await driver.show!(rendered);
+  handed.delete(frame.id);
   // A cloud only says it took the order; pollStatus confirms once the frame shows it.
   const success = driver.wakeModel === 'cloud' ? null : true;
   ctx.db.insert(schema.history).values({ frameId: frame.id, imageId: img.id, shownAt: Date.now(), method: 'push', success }).run();
@@ -182,6 +186,7 @@ export async function renderWelcomeFor(db: DB, frame: Frame, hubUrl: string): Pr
 export async function pushWelcome(ctx: Ctx, frame: Frame, hubUrl: string) {
   const r = await renderWelcomeFor(ctx.db, frame, hubUrl);
   await driverFor(ctx.db, frame, ctx.log).show!(r);
+  handed.delete(frame.id);
   markOnline(ctx.db, frame.id, true, { welcomeShown: true, currentImageId: null, currentRender: r.hash });
   ctx.log.info({ frame: frame.id }, `welcome picture shown on ${frame.name}`);
 }

@@ -106,6 +106,7 @@ describe('upstream pull protocol', () => {
   });
 
   it('an early wake does not change the photo and keeps the scheduled time', async () => {
+    await app.inject({ url: '/eink_signal?pull_id=p2&success=1', headers: { 'x-access-token': token } });
     const before = (await app.inject({ url: `/api/frames/${frameId}` })).json().assignment.nextChange;
     const body = (await app.inject({ url: '/eink_pull?pull_id=p3', headers: { 'x-access-token': token } })).json();
     expect(body.status).toBe(204);
